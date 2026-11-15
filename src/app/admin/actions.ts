@@ -16,6 +16,9 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
+  if (error?.code === "email_not_confirmed") {
+    return { error: "이메일 인증이 끝나지 않은 계정이에요. Supabase에서 계정을 확인(Confirm)해 주세요.", email };
+  }
   if (error || !data.user) {
     return { error: "이메일 또는 비밀번호가 맞지 않아요.", email };
   }
