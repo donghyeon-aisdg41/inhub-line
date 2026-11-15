@@ -1,26 +1,48 @@
-// 모든 페이지 하단: 아시안허브 연락처, 오픈채팅, 개인정보 처리방침 (디자인은 3-1단계에서)
+// 모든 페이지 하단: 아시안허브 연락처, 오픈채팅, 개인정보 처리방침
 import Link from "next/link";
 import { SITE_CONTACT } from "@/lib/constants/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-200 px-4 py-6 text-sm text-gray-600">
-      <div className="mx-auto flex max-w-screen-sm flex-col gap-1">
-        <p className="font-semibold">{SITE_CONTACT.orgName}</p>
-        <p>
-          전화 <a href={`tel:${SITE_CONTACT.phone}`}>{SITE_CONTACT.phone}</a>
-        </p>
-        <p>
-          이메일 <a href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a>
-        </p>
-        <p>
-          <a href={SITE_CONTACT.openChatUrl} target="_blank" rel="noopener noreferrer">
-            오픈채팅으로 문의하기
-          </a>
-        </p>
-        <Link href="/privacy" className="underline">
-          개인정보 처리방침
-        </Link>
+    <footer className="mt-12 border-t border-line bg-surface">
+      <div className="mx-auto flex max-w-screen-md flex-col gap-4 px-4 py-8 text-sm text-ink-muted">
+        <div className="flex flex-col gap-1">
+          <p className="text-base font-bold text-ink">{SITE_CONTACT.orgName}</p>
+          <p>수업 문의는 아래 연락처나 오픈채팅으로 편하게 연락 주세요.</p>
+        </div>
+
+        <ul className="flex flex-col gap-1">
+          <li>
+            전화{" "}
+            <a href={`tel:${SITE_CONTACT.phone}`} className="font-medium text-ink underline-offset-2 hover:underline">
+              {SITE_CONTACT.phone}
+            </a>
+          </li>
+          <li>
+            이메일{" "}
+            <a href={`mailto:${SITE_CONTACT.email}`} className="font-medium text-ink underline-offset-2 hover:underline">
+              {SITE_CONTACT.email}
+            </a>
+          </li>
+        </ul>
+
+        <a
+          href={SITE_CONTACT.openChatUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit items-center rounded-xl bg-[#FEE500] px-4 py-2.5 text-base font-bold text-[#191919]"
+        >
+          오픈채팅으로 문의하기
+        </a>
+
+        <div className="flex gap-4 border-t border-line pt-4">
+          <Link href="/privacy" className="font-bold text-ink hover:underline">
+            개인정보 처리방침
+          </Link>
+          <Link href="/admin" className="hover:underline">
+            관리자
+          </Link>
+        </div>
       </div>
     </footer>
   );
