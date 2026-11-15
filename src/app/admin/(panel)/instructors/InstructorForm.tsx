@@ -3,7 +3,8 @@
 // 강사 프로필 작성·수정 폼. 순서는 기획안 질문 리스트 그대로:
 // 닉네임 → 한 줄 소개 → 키워드 → 국적 → 수업 분야 → 수업 방식·대상 → 지역 → 활동 경력 → 자격증
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
+import { useFieldErrors } from "@/lib/useFieldErrors";
 import { saveInstructor, type InstructorFormState, type InstructorValues } from "./actions";
 import PhotoUpload from "./PhotoUpload";
 import { buttonClass, Button } from "@/components/ui/Button";
@@ -37,27 +38,14 @@ export default function InstructorForm({ instructor }: { instructor?: Instructor
   const attempt = state.attempt ?? 0;
 
   // 오류가 난 칸을 고치기 시작하면 그 칸의 오류 문구는 바로 숨긴다
-  const [edited, setEdited] = useState<{ attempt: number; names: Set<string> }>({ attempt: 0, names: new Set() });
-  const editedNames = edited.attempt === attempt ? edited.names : new Set<string>();
-  const e = Object.fromEntries(
-    Object.entries(state.fieldErrors ?? {}).filter(([name]) => !editedNames.has(name)),
-  ) as NonNullable<InstructorFormState["fieldErrors"]>;
+  const { errors: e, onChange } = useFieldErrors(attempt, state.fieldErrors);
 
   return (
     <form
       // 저장 시도마다 폼을 새로 그린다. 그래야 선택칸(국적 등)까지 방금 입력한 값으로 정확히 되살아난다.
       key={attempt}
       action={formAction}
-      onChange={(event) => {
-        const target = event.target as EventTarget;
-        const name = "name" in target && typeof target.name === "string" ? target.name : "";
-        if (!name) return;
-        setEdited((prev) => {
-          const names = new Set(prev.attempt === attempt ? prev.names : []);
-          names.add(name);
-          return { attempt, names };
-        });
-      }}
+      onChange={onChange}
       className="flex flex-col gap-6"
     >
       {instructor && <input type="hidden" name="id" value={instructor.id} />}

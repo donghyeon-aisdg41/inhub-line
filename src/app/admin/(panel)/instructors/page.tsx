@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { setInstructorVisibility } from "./actions";
 import { ButtonLink } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/Notice";
 import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { COUNTRIES, FIELDS, labelOf } from "@/lib/constants/options";
@@ -113,13 +114,5 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
         </ul>
       )}
     </main>
-  );
-}
-
-function Notice({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="rounded-xl bg-brand-soft px-4 py-3 text-sm font-medium text-brand-strong" role="status">
-      {children}
-    </p>
   );
 }
