@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { COUNTRIES, FIELDS, REGIONS, TARGETS, labelOf } from "@/lib/constants/options";
 import { formatDate } from "@/lib/dates";
 import { listJobsForBoard, parseFilter, type BoardJob, type JobBoardFilter } from "./data";
+import { DeadlineBadge } from "./DeadlineBadge";
 
 export const metadata: Metadata = { title: "일자리 게시판" };
 
@@ -146,25 +147,6 @@ function JobCard({ job }: { job: BoardJob }) {
         {job.closed ? "마감된 공고예요" : "자세히 보기 →"}
       </span>
     </Link>
-  );
-}
-
-function DeadlineBadge({ job }: { job: BoardJob }) {
-  if (job.closed) {
-    return <span className="rounded-full bg-canvas px-3 py-1 text-sm font-bold text-ink-muted">마감</span>;
-  }
-  if (job.daysLeft === null) {
-    return <span className="rounded-full bg-brand-soft px-3 py-1 text-sm font-bold text-brand-strong">모집 중</span>;
-  }
-  return (
-    <span
-      className={cn(
-        "rounded-full px-3 py-1 text-sm font-bold",
-        job.daysLeft <= 3 ? "bg-accent text-white" : "bg-accent-soft text-accent",
-      )}
-    >
-      {job.daysLeft === 0 ? "오늘 마감" : `마감 D-${job.daysLeft}`}
-    </span>
   );
 }
 

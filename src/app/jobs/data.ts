@@ -1,5 +1,6 @@
 // 일자리 공고 DB 읽기 (방문자·강사용). 공개(is_public)된 공고만 읽힌다 (DB 보안 규칙 RLS).
 import "server-only";
+import { isUuid } from "@/lib/data/instructors";
 import { FIELDS, REGIONS, TARGETS, valuesOf } from "@/lib/constants/options";
 import { daysUntil, todayInSeoul } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
@@ -48,11 +49,23 @@ export async function listJobsForBoard(filter: JobBoardFilter): Promise<BoardJob
   if (error) throw new Error(`공고 목록을 불러오지 못했어요: ${error.message}`);
 
   const today = todayInSeoul();
-  const jobs = (data as JobPost[]).map((job) => {
-    const daysLeft = job.deadline ? daysUntil(job.deadline, today) : null;
-    return { ...job, daysLeft, closed: job.is_closed || (daysLeft !== null && daysLeft < 0) };
-  });
+  const jobs = (data as JobPost[]).map((job) => withDeadline(job, today));
 
   // 정렬은 안정적이라 같은 그룹 안에서는 최신순이 그대로 유지된다
   return jobs.sort((a, b) => Number(a.closed) - Number(b.closed));
+}
+
+/** 공고 하나 (상세 페이지). 없거나 숨긴 공고면 null */
+export async function getJobForBoard(id: string): Promise<BoardJob | null> {
+  if (!isUuid(id)) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("job_posts").select("*").eq("id", id).eq("is_public", true).maybeSingle();
+  if (error) throw new Error(`공고를 불러오지 못했어요: ${error.message}`);
+  return data ? withDeadline(data as JobPost) : null;
+}
+
+/** 마감일까지 남은 날과 마감 여부를 붙인다 */
+function withDeadline(job: JobPost, today = todayInSeoul()): BoardJob {
+  const daysLeft = job.deadline ? daysUntil(job.deadline, today) : null;
+  return { ...job, daysLeft, closed: job.is_closed || (daysLeft !== null && daysLeft < 0) };
 }
