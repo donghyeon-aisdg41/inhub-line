@@ -34,12 +34,21 @@ export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isAdminArea = pathname === "/admin" || pathname.startsWith("/admin/");
 
-  if (isAdminArea && pathname !== ADMIN_LOGIN_PATH && !isAdmin) {
+  const redirectTo = (path: string) => {
     const url = request.nextUrl.clone();
-    url.pathname = ADMIN_LOGIN_PATH;
+    url.pathname = path;
     url.search = "";
-    return NextResponse.redirect(url);
-  }
+    const redirect = NextResponse.redirect(url);
+    // 갱신된 로그인 쿠키를 잃지 않도록 함께 넘긴다
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    return redirect;
+  };
+
+  // 이미 로그인한 관리자가 로그인 화면에 오면 대시보드로
+  if (pathname === ADMIN_LOGIN_PATH && isAdmin) return redirectTo("/admin");
+
+  // 관리자가 아니면 로그인 화면으로
+  if (isAdminArea && pathname !== ADMIN_LOGIN_PATH && !isAdmin) return redirectTo(ADMIN_LOGIN_PATH);
 
   return response;
 }
