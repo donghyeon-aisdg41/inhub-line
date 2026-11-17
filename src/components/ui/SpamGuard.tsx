@@ -20,7 +20,8 @@ export function SpamGuard() {
           <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
-      <input ref={startedAt} type="hidden" name={STARTED_AT_FIELD} defaultValue="" />
+      {/* defaultValue 를 넣지 말 것: 화면을 다시 그릴 때 React 가 그 값으로 되돌려서 기록한 시간이 지워진다 */}
+      <input ref={startedAt} type="hidden" name={STARTED_AT_FIELD} />
     </>
   );
 }
