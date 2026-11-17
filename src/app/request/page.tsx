@@ -18,6 +18,7 @@ import {
 import { getPublicInstructor } from "@/lib/data/public-instructors";
 import { formatDate } from "@/lib/dates";
 import { answersToQuery, isComplete, parseAnswers, type FindAnswers } from "@/lib/find-answers";
+import { formStartedAt } from "@/lib/spam-fields";
 
 export const metadata: Metadata = { title: "강의 요청" };
 
@@ -96,7 +97,8 @@ async function RequestContent({ answers, instructorId }: { answers: FindAnswers;
         </dl>
       </Card>
 
-      <RequestForm answersQuery={query} instructorId={instructor?.id ?? null} />
+      {/* 폼을 만든 시각을 서버가 적어 준다. 이 화면은 주소(searchParams)를 읽어서 요청마다 새로 그려진다. */}
+      <RequestForm answersQuery={query} instructorId={instructor?.id ?? null} startedAt={formStartedAt()} />
     </>
   );
 }

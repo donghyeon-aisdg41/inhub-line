@@ -11,7 +11,16 @@ import { Notice } from "@/components/ui/Notice";
 import { SpamGuard } from "@/components/ui/SpamGuard";
 import { useFieldErrors } from "@/lib/useFieldErrors";
 
-export default function RequestForm({ answersQuery, instructorId }: { answersQuery: string; instructorId: string | null }) {
+export default function RequestForm({
+  answersQuery,
+  instructorId,
+  startedAt,
+}: {
+  answersQuery: string;
+  instructorId: string | null;
+  /** 서버가 폼을 만든 시각 (스팸 방지용) */
+  startedAt: number;
+}) {
   const [state, formAction, pending] = useActionState<RequestFormState, FormData>(submitRequest, {});
   const v = state.values;
   const attempt = state.attempt ?? 0;
@@ -21,7 +30,7 @@ export default function RequestForm({ answersQuery, instructorId }: { answersQue
     <form action={formAction} onChange={onChange} className="relative" noValidate>
       <input type="hidden" name="answers" value={answersQuery} />
       {instructorId && <input type="hidden" name="instructor_id" value={instructorId} />}
-      <SpamGuard />
+      <SpamGuard startedAt={startedAt} />
 
       {/* 제출할 때마다 key 가 바뀌어서 입력칸이 서버가 돌려준 값으로 다시 채워진다 */}
       <div key={attempt} className="flex flex-col gap-6">
