@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const NAV = [
   { href: "/find", label: "강사 찾기" },
-  { href: "/jobs", label: "일자리" },
+  { href: "/jobs", label: "일자리 찾기" },
 ] as const;
 
 export default function Header() {
