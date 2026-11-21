@@ -17,6 +17,9 @@ export async function proxy(request: NextRequest) {
 
   const first = pathname.split("/")[1];
 
+  // 공유 미리보기 이미지는 Next.js 가 /ko/... 주소로 만들어 주므로 그대로 보여준다
+  if (first === DEFAULT_LOCALE && pathname.includes("/opengraph-image")) return NextResponse.next();
+
   // /ko/jobs → /jobs (한국어 주소는 하나로)
   if (first === DEFAULT_LOCALE) {
     const url = request.nextUrl.clone();

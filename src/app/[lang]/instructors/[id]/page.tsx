@@ -17,10 +17,14 @@ import { getPublicInstructor } from "@/lib/data/public-instructors";
 import { answersToQuery, isComplete, parseAnswers } from "@/lib/find-answers";
 import { nameInitial } from "@/lib/initial";
 import { photoUrl } from "@/lib/photos";
+import ShareProfile from "./ShareProfile";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { m } = await getI18n();
-  return { title: m.instructor.metaTitle };
+export async function generateMetadata({ params }: PageProps<"/[lang]/instructors/[id]">): Promise<Metadata> {
+  const [{ m }, { id }] = await Promise.all([getI18n(), params]);
+  const instructor = await getPublicInstructor(id);
+  if (!instructor) return { title: m.instructor.metaTitle };
+  // 카카오톡 등에 링크를 보내면 강사 이름·소개와 프로필 카드(opengraph-image)가 보인다
+  return { title: instructor.nickname, description: instructor.intro ?? m.instructor.metaTitle };
 }
 
 export default async function InstructorPage({ params, searchParams }: PageProps<"/[lang]/instructors/[id]">) {
@@ -92,6 +96,7 @@ async function InstructorDetail({ id, query }: { id: string; query: Record<strin
             ))}
           </div>
         )}
+        <ShareProfile instructorId={instructor.id} nickname={instructor.nickname} />
       </section>
 
       <KoreanContentNote />
