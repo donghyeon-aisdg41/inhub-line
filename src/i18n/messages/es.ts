@@ -52,11 +52,13 @@ const es: Messages = {
     activitiesTitle: "Vea fotos y opiniones de las clases que han dado nuestros instructores",
     aboutTitle: "Sobre Asian Hub",
     aboutBody:
-      "Asian Hub es una empresa social especializada en multiculturalidad, fundada en 2013. Valoramos las lenguas y culturas de los migrantes como fortalezas y les ayudamos a crecer como profesionales en Corea a través de la educación y el empleo. InHub continúa estos valores conectando a migrantes con instituciones educativas para crecer juntos.",
+      "Asian Hub es una empresa especializada en contenidos de educación multicultural, fundada en 2013.\n\nFormamos y apoyamos a mujeres migrantes para que conviertan su idioma y su experiencia cultural en una profesión y crezcan como expertas en distintos campos: instructoras de educación multicultural, instructoras bilingües, traductoras e intérpretes, autoras de libros ilustrados y más.\n\nAdemás, colaboramos con escuelas, instituciones públicas, centros familiares y bibliotecas para ofrecer programas de educación en diversidad cultural y de experiencia de culturas del mundo, y conectamos a profesionales migrantes con los espacios educativos.",
+    aboutTagline: "Un lugar donde las diferentes culturas se convierten en educación y las diversas experiencias, en conocimiento para la sociedad. Asian Hub está contigo.",
     aboutTiles: [
-      { title: "Formación de expertos migrantes", body: "Apoyo a instructores y autores de libros ilustrados que aprovechan su lengua y cultura" },
-      { title: "Educación multicultural", body: "Conexión con clases extraescolares, festivales multiculturales y más" },
-      { title: "Interpretación y traducción", body: "Servicios de interpretación y traducción con expertos migrantes" },
+      { title: "Formación de expertas migrantes", body: "Formación de instructoras multiculturales, instructoras bilingües, traductoras e intérpretes, y autoras de libros ilustrados" },
+      { title: "Educación en diversidad cultural", body: "Programas educativos y de experiencia con escuelas, instituciones públicas, bibliotecas y centros familiares" },
+      { title: "Traducción e interpretación", body: "Servicio profesional de traducción e interpretación con expertas migrantes de muchos idiomas" },
+      { title: "Contenidos multiculturales y edición", body: "Libros ilustrados multilingües, materiales didácticos y contenidos sobre diversidad cultural" },
     ],
     homepage: "Sitio web de Asian Hub (asianhub.kr)",
     contact: "¿Quiere registrarse como instructor o tiene preguntas? Contacte con Asian Hub",

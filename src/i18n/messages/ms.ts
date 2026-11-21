@@ -52,11 +52,13 @@ const ms: Messages = {
     activitiesTitle: "Lihat gambar dan ulasan kelas yang diajar oleh pengajar kami",
     aboutTitle: "Tentang Asian Hub",
     aboutBody:
-      "Asian Hub ialah perusahaan sosial pelbagai budaya yang ditubuhkan pada 2013. Kami melihat bahasa dan budaya migran sebagai kekuatan, dan membantu mereka berkembang sebagai profesional di Korea melalui pendidikan dan pekerjaan. InHub meneruskan nilai ini dengan menghubungkan migran dengan institusi pendidikan untuk berkembang bersama.",
+      "Asian Hub ialah syarikat yang pakar dalam kandungan pendidikan pelbagai budaya, ditubuhkan pada 2013.\n\nKami melatih dan menyokong wanita migran untuk menjadikan bahasa dan pengalaman budaya mereka sebagai kepakaran, supaya mereka dapat berkembang menjadi pakar dalam pelbagai bidang seperti pengajar pelbagai budaya, pengajar dwibahasa, penterjemah dan jurubahasa, serta penulis buku bergambar.\n\nKami juga bekerjasama dengan sekolah, agensi awam, pusat keluarga dan perpustakaan untuk menjalankan pendidikan kepelbagaian budaya dan program pengalaman budaya dunia, serta menghubungkan pakar migran dengan tempat pembelajaran.",
+    aboutTagline: "Tempat di mana budaya yang berbeza menjadi pendidikan, dan pengalaman yang pelbagai menjadi kepakaran untuk masyarakat. Asian Hub bersama anda.",
     aboutTiles: [
-      { title: "Melatih pakar migran", body: "Menyokong pengajar dan penulis buku bergambar yang menggunakan bahasa ibunda dan budaya mereka" },
-      { title: "Pendidikan pelbagai budaya", body: "Menghubungkan kelas selepas sekolah, festival pelbagai budaya dan lain-lain" },
-      { title: "Jurubahasa & terjemahan", body: "Perkhidmatan jurubahasa dan terjemahan bersama pakar migran" },
+      { title: "Melatih pakar migran", body: "Melatih pengajar pelbagai budaya, pengajar dwibahasa, penterjemah dan jurubahasa, serta penulis buku bergambar" },
+      { title: "Pendidikan kepelbagaian budaya", body: "Program pendidikan dan pengalaman bersama sekolah, agensi awam, perpustakaan dan pusat keluarga" },
+      { title: "Perkhidmatan terjemahan", body: "Terjemahan dan jurubahasa profesional bersama pakar migran pelbagai bahasa" },
+      { title: "Kandungan pelbagai budaya & penerbitan", body: "Membangunkan buku bergambar pelbagai bahasa, bahan pengajaran dan kandungan kepelbagaian budaya" },
     ],
     homepage: "Laman web Asian Hub (asianhub.kr)",
     contact: "Ingin mendaftar sebagai pengajar atau ada soalan? Hubungi Asian Hub",

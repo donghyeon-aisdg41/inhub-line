@@ -87,9 +87,14 @@ export default async function Home() {
             <h2 id="about-title" className="text-xl font-extrabold">
               {h.aboutTitle}
             </h2>
-            <p className="text-[15px] leading-relaxed text-ink-muted">{h.aboutBody}</p>
+            <p className="text-[15px] leading-relaxed whitespace-pre-line text-ink-muted">
+              {h.aboutBody}
+              {"\n\n"}
+              {/* 마지막 한 줄(슬로건)만 진하게. 같은 문단 안에 두어서 다른 문단과 간격이 같다. */}
+              <strong className="font-bold text-ink">{h.aboutTagline}</strong>
+            </p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             {h.aboutTiles.map((t) => (
               <div key={t.title} className="flex flex-col gap-1 rounded-[10px] bg-raised p-4">
                 <b>{t.title}</b>
