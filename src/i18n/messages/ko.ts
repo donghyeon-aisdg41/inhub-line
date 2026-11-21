@@ -416,7 +416,7 @@ const ko = {
     pickSub: "고른 나라의 언어로 안내해 드려요. 언제든 바꿀 수 있어요.",
     korea: "한국",
     otherCountry: "그 밖의 나라",
-    coach: { language: "여기서 언어를 바꿔요", browse: "질문 없이 강사 둘러보기", find: "기관·학교는 여기서 강사 찾기", jobs: "이주민 강사는 여기서 일자리 찾기", scroll: "아래로 내리면 분야·나라별 강사와 수업 현장이 있어요", done: "알겠어요" },
+    coach: { language: "여기서 언어를 바꿔요", browse: "질문 없이 강사 둘러보기", find: "기관·학교는 여기서 강사 찾기", jobs: "이주민 강사는 여기서 일자리 찾기", scroll: "아래로 내리면 분야·나라별 강사와 수업 현장이 있어요", done: "알겠어요", overviewTitle: "한눈에 보기", fields: "분야별로 강사 보기", countries: "나라별·추천 강사", activities: "수업 현장 사진", footer: "연락처·카톡 문의, 사용 방법 다시 보기" },
     label: "사용 방법",
     skip: "건너뛰기",
     next: "다음",

@@ -377,7 +377,7 @@ const es: Messages = {
     pickSub: "Le guiaremos en su idioma. Puede cambiarlo cuando quiera.",
     korea: "Corea",
     otherCountry: "Otros países",
-    coach: { language: "Cambie el idioma aquí", browse: "Explore instructores sin preguntas", find: "Escuelas e instituciones: busquen instructores aquí", jobs: "Instructores migrantes: busquen trabajo aquí", scroll: "Desplácese hacia abajo para ver instructores por tema y país, y fotos de clases", done: "Entendido" },
+    coach: { language: "Cambie el idioma aquí", browse: "Explore instructores sin preguntas", find: "Escuelas e instituciones: busquen instructores aquí", jobs: "Instructores migrantes: busquen trabajo aquí", scroll: "Desplácese hacia abajo para ver instructores por tema y país, y fotos de clases", done: "Entendido", overviewTitle: "De un vistazo", fields: "Instructores por tema", countries: "Por país y recomendados", activities: "Fotos de clases", footer: "Contacto, KakaoTalk y esta guía" },
     label: "Cómo usar",
     skip: "Omitir",
     next: "Siguiente",

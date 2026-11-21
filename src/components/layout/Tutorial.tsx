@@ -3,12 +3,11 @@
 // 처음 방문 안내 (3단계)
 //   1) 국적 고르기 → 그 나라 언어로 사이트가 바뀐다 (🇻🇳 → 베트남어, 🇲🇽 → 스페인어 …)
 //   2) 사용 방법 4장 (좌우로 넘기기, 고른 언어로)
-//   3) 실제 메인 화면 위에 화살표 안내 (코치마크): 🌐 언어 버튼, 강사 찾기 메뉴, 기관용·강사용 카드
+//   3) 한눈에 보기: 메인 화면 전체를 작게 줄여 보여주고, 옆에 휜 화살표로 기능을 짧게 소개 (마지막 화면)
 // - 메인 화면의 <TutorialAutoOpen /> 이 '아직 안 본 사람'에게 띄운다 (이 기기의 localStorage 에 기억)
 // - 하단 '사용 방법 보기'(<TutorialOpenButton />)로 2)·3)을 다시 볼 수 있다
-// - 화살표가 가리키는 곳은 화면에 data-coach="language|browse|find|jobs" 로 표시해 둔 요소들이다
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n/client";
 import { LOCALE_NAMES, optionName, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
@@ -118,12 +117,11 @@ export default function Tutorial() {
         onSkip={finish}
         onDone={() => {
           setFlag(SEEN_KEY);
-          // 메인 화면이면 실제 화면 위 화살표 안내로, 다른 화면이면 그냥 닫기
-          setStage(document.querySelector("[data-coach]") ? "coach" : null);
+          setStage("coach");
         }}
       />
     );
-  if (stage === "coach") return <CoachMarks onDone={finish} />;
+  if (stage === "coach") return <Overview onDone={finish} />;
   return null;
 }
 
@@ -297,29 +295,22 @@ function Overlay({ label, onBackdrop, children }: { label: string; onBackdrop?: 
   );
 }
 
-/* ---------- 3) 실제 화면 위 화살표 안내 (코치마크) ---------- */
+/* ---------- 3) 한눈에 보기: 메인 화면 전체를 작게 + 화살표 설명 (튜토리얼 마지막 화면) ---------- */
 
-type Box = { left: number; top: number; width: number; height: number };
-type CoachKey = "language" | "browse" | "find" | "jobs";
+/** 작게 그린 메인 화면의 원래 폭(px). 실제 휴대폰 화면 폭 정도 */
+const MOCK_W = 360;
+const GAP = 10;
 
-function CoachMarks({ onDone }: { onDone: () => void }) {
+type Part = { id: string; h: number; node: ReactNode };
+
+function Overview({ onDone }: { onDone: () => void }) {
   const { m } = useI18n();
   const c = m.tutorial.coach;
-  const [boxes, setBoxes] = useState<Partial<Record<CoachKey, Box>>>({});
-  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [view, setView] = useState({ w: 0, h: 0 });
   const doneButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-    const measure = () => {
-      const next: Partial<Record<CoachKey, Box>> = {};
-      document.querySelectorAll<HTMLElement>("[data-coach]").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0) next[el.dataset.coach as CoachKey] = { left: r.left, top: r.top, width: r.width, height: r.height };
-      });
-      setBoxes(next);
-      setSize({ w: window.innerWidth, h: window.innerHeight });
-    };
+    const measure = () => setView({ w: window.innerWidth, h: window.innerHeight });
     const frame = requestAnimationFrame(measure);
     window.addEventListener("resize", measure);
     doneButton.current?.focus();
@@ -332,116 +323,256 @@ function CoachMarks({ onDone }: { onDone: () => void }) {
     };
   }, [onDone]);
 
-  const pad = 6;
-  const holes = Object.values(boxes).filter(Boolean) as Box[];
-  const lang = boxes.language;
-  const browse = boxes.browse;
+  // 메인 화면을 위에서 아래까지 순서대로 (높이는 작게 그린 화면 기준 px)
+  const parts: Part[] = [
+    { id: "header", h: 44, node: <MockHeader /> },
+    { id: "hero", h: 104, node: <MockHero /> },
+    { id: "find", h: 92, node: <MockCard tone="green" /> },
+    { id: "jobs", h: 92, node: <MockCard tone="orange" /> },
+    { id: "fields", h: 118, node: <MockFields /> },
+    { id: "countries", h: 46, node: <MockCountries /> },
+    { id: "recommended", h: 160, node: <MockTiles /> },
+    { id: "activities", h: 136, node: <MockActivities /> },
+    { id: "about", h: 84, node: <MockBox lines={4} /> },
+    { id: "footer", h: 92, node: <MockFooter /> },
+  ];
+  const tops: Record<string, number> = {};
+  let y = 0;
+  for (const p of parts) {
+    tops[p.id] = y;
+    y += p.h + GAP;
+  }
+  const mockH = y - GAP;
+  const center = (id: string) => tops[id] + (parts.find((p) => p.id === id)?.h ?? 0) / 2;
 
-  // 위쪽 메뉴(🌐, 강사 찾기)는 아래에 말풍선 + 위로 휜 화살표
-  const labelBelow = (b: Box, dy: number, side: "start" | "end") => {
-    const top = b.top + b.height + dy;
-    const anchorX = b.left + b.width / 2;
-    const style =
-      side === "end"
-        ? { top, right: Math.max(12, size.w - (b.left + b.width) - 4) }
-        : { top, left: Math.max(12, Math.min(anchorX - 40, size.w - 220)) };
-    // 말풍선 위쪽 가장자리에서 시작해 버튼 아래로 휘어 올라가는 화살표
-    const fromX = side === "end" ? Math.min(anchorX + 24, size.w - 30) : Math.max(anchorX - 24, 30);
-    const from = { x: fromX, y: top - 4 };
-    const to = { x: anchorX, y: b.top + b.height + pad + 4 };
-    return { style, from, to };
-  };
+  // 화면에 맞게 줄이는 비율: 위아래(제목·버튼 자리 빼고)와 옆(설명 자리 빼고) 모두 들어가게
+  const labelW = view.w < 640 ? Math.max(118, view.w - 32 - 28 - MOCK_W * 0.5) : 230;
+  const scale = view.w ? Math.min((view.h - 160) / mockH, (view.w - 32 - 28 - labelW) / MOCK_W, 0.75) : 0;
 
-  const marks = [
-    lang && { key: "language", text: c.language, ...labelBelow(lang, 70, "end") },
-    browse && { key: "browse", text: c.browse, ...labelBelow(browse, 140, "start") },
-  ].filter(Boolean) as { key: string; text: string; style: CSSProperties; from: { x: number; y: number }; to: { x: number; y: number } }[];
+  // 설명과 가리키는 곳 (x 는 작게 그린 화면 안의 위치)
+  const notes = [
+    { text: c.language, x: MOCK_W - 22, y: 22 },
+    { text: c.browse, x: 214, y: 22 },
+    { text: c.find, x: MOCK_W - 16, y: center("find") },
+    { text: c.jobs, x: MOCK_W - 16, y: center("jobs") },
+    { text: c.fields, x: MOCK_W - 16, y: center("fields") },
+    { text: c.countries, x: MOCK_W - 16, y: tops.countries + 20 },
+    { text: c.activities, x: MOCK_W - 16, y: center("activities") },
+    { text: c.footer, x: MOCK_W - 16, y: center("footer") },
+  ];
+  // 설명끼리 겹치지 않게 아래로 밀기
+  const ROW = 54;
+  let prev = -Infinity;
+  const placed = notes.map((n) => {
+    const target = n.y * scale;
+    const labelY = Math.max(target, prev + ROW, 14);
+    prev = labelY;
+    return { ...n, tx: n.x * scale, ty: target, ly: labelY };
+  });
+  const mockW = MOCK_W * scale;
+  const labelX = mockW + 28;
+  const boxH = Math.max(mockH * scale, prev + 30);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={m.tutorial.label} className="fixed inset-0 z-50" onClick={onDone}>
-      {/* 어둡게 덮고, 가리키는 곳만 뚫어서 밝게 */}
-      <svg className="absolute inset-0 size-full" aria-hidden>
-        <defs>
-          <mask id="coach-holes">
-            <rect width="100%" height="100%" fill="white" />
-            {holes.map((b, i) => (
-              <rect key={i} x={b.left - pad} y={b.top - pad} width={b.width + pad * 2} height={b.height + pad * 2} rx="16" fill="black" />
-            ))}
-          </mask>
-          <marker id="coach-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="#00d936" />
-          </marker>
-        </defs>
-        <rect width="100%" height="100%" fill="rgba(0,0,0,0.78)" mask="url(#coach-holes)" />
-        {holes.map((b, i) => (
-          <rect
-            key={i}
-            x={b.left - pad}
-            y={b.top - pad}
-            width={b.width + pad * 2}
-            height={b.height + pad * 2}
-            rx="16"
-            fill="none"
-            stroke="#00d936"
-            strokeWidth="2.5"
-            strokeDasharray="6 5"
-          />
-        ))}
-        {marks.map((mk) => (
-          <path
-            key={mk.key}
-            d={`M ${mk.from.x} ${mk.from.y} Q ${(mk.from.x + mk.to.x) / 2 + (mk.key === "language" ? 30 : -30)} ${(mk.from.y + mk.to.y) / 2} ${mk.to.x} ${mk.to.y}`}
-            fill="none"
-            stroke="#00d936"
-            strokeWidth="2.5"
-            markerEnd="url(#coach-arrow)"
-          />
-        ))}
-      </svg>
-
-      {marks.map((mk) => (
-        <p
-          key={mk.key}
-          style={mk.style}
-          className="absolute max-w-[210px] rounded-xl bg-green px-3 py-2 text-sm leading-snug font-bold text-on-brand shadow-lg"
-        >
-          {mk.text}
-        </p>
-      ))}
-
-      {/* 카드는 테두리 + 카드 위 말풍선 */}
-      {(["find", "jobs"] as const).map((key) => {
-        const b = boxes[key];
-        if (!b) return null;
-        return (
-          <p
-            key={key}
-            style={{ top: b.top - pad - 14, left: b.left + 12, maxWidth: b.width - 24 }}
-            className={cn(
-              "absolute rounded-xl px-3 py-1.5 text-sm font-bold shadow-lg",
-              key === "find" ? "bg-green text-on-brand" : "bg-orange text-on-brand",
-            )}
-          >
-            👉 {key === "find" ? c.find : c.jobs}
-          </p>
-        );
-      })}
-
-      {/* 아래쪽: 스크롤 안내 + 닫기 */}
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 px-4 pb-6">
-        <p className="flex items-center gap-2 rounded-xl bg-black/70 px-3 py-2 text-center text-sm text-white">
-          <span aria-hidden className="animate-bounce">↓</span>
-          {c.scroll}
-        </p>
-        <button
-          ref={doneButton}
-          type="button"
-          onClick={onDone}
-          className="min-h-12 w-full max-w-sm rounded-2xl bg-green text-lg font-bold text-on-brand"
-        >
-          {c.done}
-        </button>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={c.overviewTitle}
+      className="fixed inset-0 z-50 flex flex-col items-center bg-black/90 px-4 pt-4 pb-5 backdrop-blur-sm"
+    >
+      <div className="flex w-full max-w-3xl items-center justify-between">
+        <h2 className="text-xl font-extrabold text-green">{c.overviewTitle}</h2>
+        <span className="text-sm font-bold text-ink-muted">✓</span>
       </div>
+
+      {scale > 0 && (
+        <div dir="ltr" className="relative mt-3 flex-1" style={{ width: labelX + labelW, height: boxH }}>
+          {/* 작게 줄인 메인 화면 */}
+          <div
+            className="absolute top-0 left-0 overflow-hidden rounded-xl border border-line shadow-2xl"
+            style={{ width: mockW, height: mockH * scale }}
+          >
+            <div
+              className="flex flex-col bg-canvas"
+              style={{ width: MOCK_W, gap: GAP, transform: `scale(${scale})`, transformOrigin: "top left" }}
+            >
+              {parts.map((p) => (
+                <div key={p.id} style={{ height: p.h }} className="overflow-hidden">
+                  {p.node}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 휜 화살표 */}
+          <svg className="pointer-events-none absolute inset-0" width={labelX + labelW} height={boxH} aria-hidden>
+            <defs>
+              <marker id="ov-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#ffffff" />
+              </marker>
+            </defs>
+            {placed.map((n, i) => (
+              <g key={i}>
+                <circle cx={n.tx} cy={n.ty} r="5" fill="none" stroke="#00d936" strokeWidth="2" />
+                <path
+                  d={`M ${labelX - 6} ${n.ly} C ${labelX - 24} ${n.ly}, ${n.tx + 30} ${n.ty}, ${n.tx + 9} ${n.ty}`}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth="1.6"
+                  markerEnd="url(#ov-arrow)"
+                />
+              </g>
+            ))}
+          </svg>
+
+          {/* 설명 */}
+          {placed.map((n, i) => (
+            <p
+              key={i}
+              className="absolute text-[13px] leading-snug font-bold text-white sm:text-sm"
+              style={{ left: labelX, top: n.ly - 9, width: labelW }}
+            >
+              {n.text}
+            </p>
+          ))}
+        </div>
+      )}
+
+      <button
+        ref={doneButton}
+        type="button"
+        onClick={onDone}
+        className="mt-3 min-h-12 w-full max-w-sm shrink-0 rounded-2xl bg-green text-lg font-bold text-on-brand"
+      >
+        {c.done}
+      </button>
+    </div>
+  );
+}
+
+/* 작게 그린 메인 화면의 조각들 (실제 화면을 단순하게 흉내) */
+
+function MockHeader() {
+  const { m } = useI18n();
+  return (
+    <div className="flex h-full items-center justify-between bg-black px-3">
+      <span className="text-base font-extrabold">
+        <span className="text-white">In</span>
+        <span className="text-pink">Hub</span>
+      </span>
+      <span className="flex items-center gap-3 text-[11px] text-ink-muted">
+        <span className="rounded bg-green/15 px-1.5 py-1 text-green">{m.nav.findInstructor}</span>
+        <span>{m.nav.findJobs}</span>
+        <span className="text-sm text-white">🌐</span>
+      </span>
+    </div>
+  );
+}
+
+function MockHero() {
+  const { m } = useI18n();
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center">
+      <p className="text-[19px] leading-tight font-extrabold">{m.home.heroTitle}</p>
+      <p className="text-[19px] leading-tight font-extrabold text-green">{m.home.heroTitleEm}</p>
+      <span className="mt-1.5 h-1.5 w-3/4 rounded-full bg-line" />
+      <span className="h-1.5 w-2/3 rounded-full bg-line" />
+    </div>
+  );
+}
+
+function MockCard({ tone }: { tone: "green" | "orange" }) {
+  const { m } = useI18n();
+  const t = tone === "green" ? m.home.find : m.home.jobs;
+  return (
+    <div className={cn("mx-3 flex h-full flex-col gap-1 rounded-2xl px-4 py-3 text-on-brand", tone === "green" ? "bg-green" : "bg-orange")}>
+      <span className="text-[10px] font-bold">{t.label}</span>
+      <span className="text-lg leading-tight font-extrabold">
+        {t.title} {t.titleEm}
+      </span>
+      <span className="mt-auto w-fit rounded-full bg-on-brand px-3 py-1 text-[10px] font-bold text-white">{t.cta} →</span>
+    </div>
+  );
+}
+
+function MockFields() {
+  return (
+    <div className="flex h-full flex-col gap-2 px-3">
+      <span className="h-2.5 w-1/2 rounded-full bg-line" />
+      <div className="grid grid-cols-4 gap-2">
+        {[...FIELDS.map((f) => FIELD_ICONS[f.value]), "›"].map((icon, i) => (
+          <span key={i} className="flex h-10 items-center justify-center rounded-xl bg-surface text-lg">
+            {icon}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MockCountries() {
+  return (
+    <div className="flex h-full flex-col gap-2 px-3">
+      <span className="h-2.5 w-1/3 rounded-full bg-line" />
+      <div className="flex gap-1.5">
+        {["🇻🇳", "🇲🇳", "🇺🇿", "🇹🇭"].map((f) => (
+          <span key={f} className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs">
+            {f}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MockTiles() {
+  return (
+    <div className="flex h-full flex-col gap-2 px-3">
+      <span className="h-2.5 w-2/5 rounded-full bg-line" />
+      <div className="flex gap-2">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="flex w-1/3 flex-col gap-1 rounded-xl bg-surface p-1.5">
+            <span className="h-24 rounded-lg bg-raised" />
+            <span className="h-1.5 w-3/4 rounded-full bg-line" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MockActivities() {
+  return (
+    <div className="flex h-full flex-col gap-2 px-3">
+      <span className="h-2.5 w-2/5 rounded-full bg-line" />
+      <div className="flex gap-2">
+        {[0, 1].map((i) => (
+          <div key={i} className="flex w-3/5 shrink-0 flex-col gap-1">
+            <span className="flex h-20 items-center justify-center rounded-xl bg-raised text-2xl">📷</span>
+            <span className="h-1.5 w-4/5 rounded-full bg-line" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MockBox({ lines }: { lines: number }) {
+  return (
+    <div className="mx-3 flex h-full flex-col justify-center gap-1.5 rounded-xl border border-line bg-surface px-3">
+      {Array.from({ length: lines }, (_, i) => (
+        <span key={i} className="h-1.5 rounded-full bg-line" style={{ width: `${90 - i * 12}%` }} />
+      ))}
+    </div>
+  );
+}
+
+function MockFooter() {
+  return (
+    <div className="flex h-full flex-col gap-1.5 border-t border-line px-3 pt-3">
+      <span className="h-2 w-1/3 rounded-full bg-line" />
+      <span className="h-1.5 w-2/3 rounded-full bg-raised" />
+      <span className="mt-1 w-fit rounded-lg bg-[#FEE500] px-3 py-1.5 text-[10px] font-bold text-[#191919]">KakaoTalk</span>
     </div>
   );
 }

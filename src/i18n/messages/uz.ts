@@ -377,7 +377,7 @@ const uz: Messages = {
     pickSub: "Sizga oʻz tilingizda koʻrsatamiz. Istalgan vaqtda oʻzgartirish mumkin.",
     korea: "Koreya",
     otherCountry: "Boshqa mamlakatlar",
-    coach: { language: "Tilni shu yerda oʻzgartiring", browse: "Savolsiz oʻqituvchilarni koʻrish", find: "Tashkilot · maktablar shu yerda oʻqituvchi topadi", jobs: "Migrant oʻqituvchilar shu yerda ish topadi", scroll: "Pastga tushsangiz, yoʻnalish va mamlakat boʻyicha oʻqituvchilar va dars rasmlari bor", done: "Tushundim" },
+    coach: { language: "Tilni shu yerda oʻzgartiring", browse: "Savolsiz oʻqituvchilarni koʻrish", find: "Tashkilot · maktablar shu yerda oʻqituvchi topadi", jobs: "Migrant oʻqituvchilar shu yerda ish topadi", scroll: "Pastga tushsangiz, yoʻnalish va mamlakat boʻyicha oʻqituvchilar va dars rasmlari bor", done: "Tushundim", overviewTitle: "Qisqacha", fields: "Yoʻnalish boʻyicha oʻqituvchilar", countries: "Mamlakat boʻyicha · tavsiya", activities: "Dars rasmlari", footer: "Aloqa, KakaoTalk, yoʻriqnomani qayta koʻrish" },
     label: "Qanday foydalaniladi",
     skip: "Oʻtkazib yuborish",
     next: "Keyingi",

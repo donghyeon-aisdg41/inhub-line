@@ -377,7 +377,7 @@ const tr: Messages = {
     pickSub: "Size kendi dilinizde yol göstereceğiz. İstediğiniz zaman değiştirebilirsiniz.",
     korea: "Kore",
     otherCountry: "Diğer ülkeler",
-    coach: { language: "Dili buradan değiştirin", browse: "Soru sormadan eğitmenlere göz atın", find: "Kurum ve okullar: eğitmeni buradan bulun", jobs: "Göçmen eğitmenler: işi buradan bulun", scroll: "Aşağı kaydırın: alana ve ülkeye göre eğitmenler, ders fotoğrafları", done: "Anladım" },
+    coach: { language: "Dili buradan değiştirin", browse: "Soru sormadan eğitmenlere göz atın", find: "Kurum ve okullar: eğitmeni buradan bulun", jobs: "Göçmen eğitmenler: işi buradan bulun", scroll: "Aşağı kaydırın: alana ve ülkeye göre eğitmenler, ders fotoğrafları", done: "Anladım", overviewTitle: "Bir bakışta", fields: "Alana göre eğitmenler", countries: "Ülkeye göre · önerilen", activities: "Ders fotoğrafları", footer: "İletişim, KakaoTalk ve bu rehber" },
     label: "Nasıl kullanılır",
     skip: "Atla",
     next: "İleri",
