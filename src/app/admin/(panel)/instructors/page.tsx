@@ -29,7 +29,7 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
   const instructors = await listInstructorsForAdmin(filter);
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">강사 프로필</h1>
         <ButtonLink href="/admin/instructors/new">+ 새 강사</ButtonLink>
