@@ -382,7 +382,7 @@ const vi: Messages = {
     next: "Tiếp",
     start: "Bắt đầu",
     open: "Xem cách sử dụng",
-    langHint: "Đổi ngôn ngữ bằng nút 🌐 ở trên cùng",
+    langHint: "Nhấn nút 🌐 này để đổi ngôn ngữ",
     slides: [
       { title: "Chào mừng đến với InHub", body: "Chúng tôi kết nối giảng viên di trú của Asian Hub với trường học, thư viện và cơ quan cần lớp học." },
       { title: "Xem mà không cần trả lời câu hỏi", body: "Chạm vào lĩnh vực hoặc quốc gia để xem giảng viên ngay, ưng ý thì gửi yêu cầu luôn." },

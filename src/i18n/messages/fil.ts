@@ -378,7 +378,7 @@ const fil: Messages = {
     next: "Susunod",
     start: "Magsimula",
     open: "Paano gamitin",
-    langHint: "Palitan ang wika gamit ang 🌐 button sa itaas",
+    langHint: "Pindutin ang 🌐 button na ito para palitan ang wika",
     slides: [
       { title: "Maligayang pagdating sa InHub", body: "Ikinokonekta namin ang mga migranteng instruktor ng Asian Hub sa mga paaralan, aklatan at organisasyon." },
       { title: "Mag-browse nang walang tanong", body: "Pindutin ang paksa o bansa para makita agad ang mga instruktor, at humiling ng klase kapag may nagustuhan." },

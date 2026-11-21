@@ -378,7 +378,7 @@ const ms: Messages = {
     next: "Seterusnya",
     start: "Mula",
     open: "Lihat cara guna",
-    langHint: "Tukar bahasa dengan butang 🌐 di atas",
+    langHint: "Ketik butang 🌐 ini untuk menukar bahasa",
     slides: [
       { title: "Selamat datang ke InHub", body: "Kami menghubungkan pengajar migran Asian Hub dengan sekolah, perpustakaan dan organisasi." },
       { title: "Lihat tanpa soalan", body: "Ketik bidang atau negara untuk terus melihat pengajar, dan mohon kelas jika berkenan." },

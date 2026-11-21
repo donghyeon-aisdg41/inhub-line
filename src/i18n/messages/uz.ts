@@ -378,7 +378,7 @@ const uz: Messages = {
     next: "Keyingi",
     start: "Boshlash",
     open: "Foydalanish yoʻriqnomasi",
-    langHint: "Tilni yuqoridagi 🌐 tugmasi bilan oʻzgartiring",
+    langHint: "Tilni oʻzgartirish uchun shu 🌐 tugmasini bosing",
     slides: [
       { title: "InHub’ga xush kelibsiz", body: "Biz Asian Hub migrant oʻqituvchilarini maktab, kutubxona va tashkilotlar bilan bogʻlaymiz." },
       { title: "Savolsiz koʻrib chiqing", body: "Yoʻnalish yoki mamlakatni bosib oʻqituvchilarni darhol koʻring va yoqsa, darhol dars soʻrang." },

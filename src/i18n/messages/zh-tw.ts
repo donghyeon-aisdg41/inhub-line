@@ -377,7 +377,7 @@ const zhTw: Messages = {
     next: "下一步",
     start: "開始使用",
     open: "查看使用方法",
-    langHint: "點選上方的 🌐 按鈕可切換語言",
+    langHint: "點這個 🌐 按鈕就能切換語言",
     slides: [
       { title: "歡迎來到 InHub", body: "我們為需要課程的學校、圖書館和機構媒合 Asian Hub 的移民講師。" },
       { title: "不用回答問題，直接瀏覽", body: "點選課程領域或國家即可查看講師，滿意就直接申請課程。" },
