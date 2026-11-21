@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 const STYLES: Record<SubmissionStatus, string> = {
   received: "bg-accent-soft text-accent",
-  contacted: "bg-blue-50 text-blue-700",
+  contacted: "bg-info-soft text-info",
   matched: "bg-brand-soft text-brand-strong",
   rejected: "bg-canvas text-ink-muted",
 };

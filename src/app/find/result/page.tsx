@@ -127,7 +127,7 @@ function InstructorCard({ match, query }: { match: Match<PublicInstructor>; quer
   return (
     <Link
       href={`/instructors/${i.id}?${query}`}
-      className="flex gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm transition-colors hover:border-brand"
+      className="flex gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-brand"
     >
       <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-canvas">
         {src ? (

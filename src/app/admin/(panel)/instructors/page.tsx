@@ -46,7 +46,7 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
             aria-current={filter === f.value ? "page" : undefined}
             className={cn(
               "rounded-full px-4 py-2 text-sm font-bold",
-              filter === f.value ? "bg-ink text-white" : "bg-surface text-ink-muted hover:text-ink",
+              filter === f.value ? "bg-ink text-canvas" : "bg-surface text-ink-muted hover:text-ink",
             )}
           >
             {f.label}

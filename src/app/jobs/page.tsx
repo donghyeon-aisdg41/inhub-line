@@ -115,7 +115,7 @@ function JobCard({ job }: { job: BoardJob }) {
     <Link
       href={`/jobs/${job.id}`}
       className={cn(
-        "flex flex-col gap-3 rounded-2xl border-2 bg-surface p-5 shadow-sm transition-colors",
+        "flex flex-col gap-3 rounded-2xl border-2 bg-surface p-5 transition-colors",
         job.closed ? "border-line opacity-70" : "border-transparent hover:border-brand",
       )}
     >

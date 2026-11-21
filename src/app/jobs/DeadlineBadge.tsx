@@ -13,7 +13,7 @@ export function DeadlineBadge({ job }: { job: Pick<BoardJob, "closed" | "daysLef
     <span
       className={cn(
         "rounded-full px-3 py-1 text-sm font-bold",
-        job.daysLeft <= 3 ? "bg-accent text-white" : "bg-accent-soft text-accent",
+        job.daysLeft <= 3 ? "bg-accent text-on-brand" : "bg-accent-soft text-accent",
       )}
     >
       {job.daysLeft === 0 ? "오늘 마감" : `마감 D-${job.daysLeft}`}
