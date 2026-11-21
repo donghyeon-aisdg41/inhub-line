@@ -9,5 +9,5 @@ export const SITE_CONTACT = {
    * 카카오톡 채널 채팅 주소. 채널 관리자센터의 '채널 URL'(예: https://pf.kakao.com/_abcde/chat)을 넣으면
    * 버튼을 눌렀을 때 바로 채팅방이 열린다. 비어 있으면 '카카오톡에서 @아시안허브 검색' 안내로 보인다.
    */
-  kakaoChatUrl: "",
+  kakaoChatUrl: "https://pf.kakao.com/_qPPxlM/chat",
 } as const;
