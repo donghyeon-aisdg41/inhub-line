@@ -21,7 +21,7 @@ export default async function AdminApplicationDetailPage({ params }: PageProps<"
   const instructors = await listInstructorChoices(a.nationality);
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 md:mx-0 md:px-0 md:py-2">
       <div className="flex flex-col gap-2">
         <Link href="/admin/applications" className="text-sm text-ink-muted hover:underline">
           ← 지원자 목록

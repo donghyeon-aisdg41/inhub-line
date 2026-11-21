@@ -19,7 +19,7 @@ export default async function AdminRequestsPage({ searchParams }: PageProps<"/ad
   const back = status ? `/admin/requests?status=${status}` : "/admin/requests";
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8 md:mx-0 md:px-0 md:py-2">
       <h1 className="text-2xl font-bold">강의 요청</h1>
 
       {params.deleted === "1" && <Notice>요청을 삭제했어요.</Notice>}

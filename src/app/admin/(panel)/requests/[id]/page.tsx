@@ -40,7 +40,7 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
     .join(" ");
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 md:mx-0 md:px-0 md:py-2">
       <div className="flex flex-col gap-2">
         <Link href="/admin/requests" className="text-sm text-ink-muted hover:underline">
           ← 강의 요청 목록

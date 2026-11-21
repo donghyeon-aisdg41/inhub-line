@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "내 계정" };
 export default async function AccountPage() {
   const admin = await requireAdmin();
   return (
-    <main className="mx-auto flex w-full max-w-screen-sm flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-sm flex-col gap-6 px-4 py-8 md:mx-0 md:px-0 md:py-2">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold">내 계정</h1>
         {admin.email && <p className="text-sm text-ink-muted">{admin.email}</p>}
