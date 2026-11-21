@@ -1,5 +1,6 @@
 // 강사 활동 사진·후기 DB 읽기. 관리자용은 전부, 방문자용은 공개된 것만 (DB 보안 규칙 RLS).
 import "server-only";
+import { connection } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { isUuid } from "@/lib/data/instructors";
 import { createClient } from "@/lib/supabase/server";
@@ -52,6 +53,7 @@ const PUBLIC_COLUMNS =
 
 /** 공개된 활동 (instructorId 를 주면 그 강사 것만) */
 export async function listPublicActivities(instructorId?: string): Promise<PublicActivity[]> {
+  await connection(); // 방문할 때마다 새로 읽기 (Next.js 16 미리 그리기 경고 방지)
   if (instructorId !== undefined && !isUuid(instructorId)) return [];
   const supabase = await createClient();
   let query = supabase
