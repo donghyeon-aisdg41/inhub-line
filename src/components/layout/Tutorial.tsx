@@ -431,6 +431,7 @@ function Overview({ onDone }: { onDone: () => void }) {
             {/* 화면은 어둡게, 가리키는 곳만 뚫어서 밝게 + 점선 테두리 + 잇는 선 */}
             <svg className="absolute inset-0" width={OV_W} height={OV_H} aria-hidden>
               <defs>
+                <PencilFilter id="pencil-in" />
                 <mask id="ov-holes">
                   <rect width={OV_W} height={OV_H} fill="white" />
                   {notes.map((n, i) => (
@@ -454,8 +455,16 @@ function Overview({ onDone }: { onDone: () => void }) {
                   />
                   {!wide && (
                     <>
-                      <path d={`M ${n.line[0]} ${n.line[1]} L ${n.line[2]} ${n.line[3]}`} stroke="#00d936" strokeWidth="1.4" />
-                      <circle cx={n.line[0]} cy={n.line[1]} r="3.2" fill="#00d936" />
+                      <g filter="url(#pencil-in)">
+                        <path
+                          d={`M ${n.line[0]} ${n.line[1]} L ${n.line[2]} ${n.line[3]}`}
+                          stroke="#ffffff"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeDasharray="4 3.5"
+                        />
+                        <circle cx={n.line[0]} cy={n.line[1]} r="3" fill="#ffffff" />
+                      </g>
                     </>
                   )}
                 </g>
@@ -493,6 +502,16 @@ function Overview({ onDone }: { onDone: () => void }) {
   );
 }
 
+/** 연필로 그린 듯 선을 살짝 떨리게 하는 효과 (SVG 필터) */
+function PencilFilter({ id }: { id: string }) {
+  return (
+    <filter id={id} filterUnits="userSpaceOnUse" x="-50" y="-50" width="4000" height="4000">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  );
+}
+
 /** 넓은 화면: 그림 왼쪽 빈 공간에 설명을 세로로 늘어놓고, 흰 화살표로 버튼과 잇는다 (형광 초록 버튼 앞에서도 잘 보이게 흰색) */
 function SideNotes({ notes, scale, side, gap }: { notes: Note[]; scale: number; side: number; gap: number }) {
   const ROW = 58;
@@ -519,26 +538,45 @@ function SideNotes({ notes, scale, side, gap }: { notes: Note[]; scale: number; 
   }
   const height = Math.max(OV_H * scale, (placed.at(-1)?.ly ?? 0) + 30);
   const r = 14; // 꺾이는 곳 둥글게
-  const pathOf = (n: (typeof placed)[number]) =>
-    n.enter?.from === "bottom"
-      ? // 옆으로 가다가 둥글게 꺾어서 위로 → 버튼 아래
-        `M ${side + 4} ${n.ly} H ${n.ax - r} Q ${n.ax} ${n.ly} ${n.ax} ${n.ly - r} V ${n.ay}`
-      : `M ${side + 4} ${n.ly} C ${side + gap} ${n.ly}, ${n.ax - 40} ${n.ay}, ${n.ax} ${n.ay}`;
+  const sx = side + 6; // 설명 쪽 출발점
+  const pathOf = (n: (typeof placed)[number]) => {
+    if (n.enter?.from === "bottom") {
+      // 옆으로 가다가 둥글게 꺾어서 위로 → 버튼 아래
+      return `M ${sx} ${n.ly} H ${n.ax - r} Q ${n.ax} ${n.ly} ${n.ax} ${n.ly - r} V ${n.ay}`;
+    }
+    const top = n.target.y * scale + 4;
+    const bottom = (n.target.y + n.target.h) * scale - 4;
+    // 설명 높이가 버튼 높이 안에 들어가면 경사 없이 똑바로
+    if (n.ly >= top && n.ly <= bottom) return `M ${sx} ${n.ly} H ${n.ax}`;
+    // 아니면 양 끝은 수평이고 가운데만 부드럽게 휘는 S자
+    const mid = (sx + n.ax) / 2;
+    return `M ${sx} ${n.ly} C ${mid} ${n.ly}, ${mid} ${n.ay}, ${n.ax} ${n.ay}`;
+  };
 
   return (
     <>
       <svg className="pointer-events-none absolute top-0 left-0 z-10 overflow-visible" width={left + OV_W * scale} height={height} aria-hidden>
         <defs>
-          <marker id="side-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="#ffffff" />
+          {/* 손으로 그린 듯한 열린 꺾쇠(>) 화살촉 */}
+          <marker id="side-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 1.5 L9.5 6 L2 10.5" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </marker>
+          <PencilFilter id="pencil-side" />
         </defs>
         {placed.map((n, i) => (
-          <g key={i}>
-            {/* 잘 보이게 검은 테두리를 먼저 깔고 흰 선 */}
-            <path d={pathOf(n)} fill="none" stroke="rgba(0,0,0,0.65)" strokeWidth="4.5" strokeLinecap="round" />
-            <path d={pathOf(n)} fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#side-arrow)" />
-            <circle cx={side + 4} cy={n.ly} r="4" fill="#ffffff" />
+          <g key={i} filter="url(#pencil-side)">
+            {/* 잘 보이게 검은 테두리를 먼저 깔고 흰 점선 (연필로 그린 느낌) */}
+            <path d={pathOf(n)} fill="none" stroke="rgba(0,0,0,0.6)" strokeWidth="4.5" strokeLinecap="round" strokeDasharray="7 6" />
+            <path
+              d={pathOf(n)}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray="7 6"
+              markerEnd="url(#side-arrow)"
+            />
+            <circle cx={sx} cy={n.ly} r="3.5" fill="#ffffff" />
           </g>
         ))}
       </svg>
