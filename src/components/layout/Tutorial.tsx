@@ -335,10 +335,14 @@ function Overview({ onDone }: { onDone: () => void }) {
     };
   }, [onDone]);
 
-  // 넓은 화면(PC·태블릿)은 그림 왼쪽 빈 공간에 설명을 쓰고 선으로 잇는다. 휴대폰은 그림 안에 설명.
-  const wide = view.w >= 720;
-  const SIDE = wide ? Math.min(300, Math.max(220, view.w * 0.28)) : 0;
-  const GAPX = wide ? 36 : 0;
+  // 그림 옆에 빈 공간이 충분하면(설명 너비 + 화살표 자리) 그 공간에 설명을 쓰고 화살표로 잇는다.
+  // 휴대폰처럼 옆 공간이 없으면 그림 안에 설명.
+  const byHeight = Math.min((view.h - 132) / OV_H, 1.1);
+  const GAP_SIDE = 36;
+  const leftover = view.w - 24 - OV_W * byHeight;
+  const wide = view.w > 0 && leftover >= 200 + GAP_SIDE;
+  const SIDE = wide ? Math.min(300, leftover - GAP_SIDE) : 0;
+  const GAPX = wide ? GAP_SIDE : 0;
   const scale = view.w
     ? Math.min((view.h - 132) / OV_H, (view.w - 24 - SIDE - GAPX) / OV_W, wide ? 1.1 : 1.25)
     : 0;
@@ -527,7 +531,7 @@ function SideNotes({ notes, scale, side, gap }: { notes: Note[]; scale: number; 
       {placed.map((n, i) => (
         <div key={i} className="absolute flex flex-col items-end text-end" style={{ left: 0, width: side - 8, top: n.ly - 20 }}>
           <span className="line-clamp-1 text-xs leading-tight text-white/70">{n.desc}</span>
-          <span className="line-clamp-1 text-base leading-snug font-extrabold text-white">{n.title}</span>
+          <span className="line-clamp-2 text-base leading-snug font-extrabold text-white">{n.title}</span>
         </div>
       ))}
     </>
