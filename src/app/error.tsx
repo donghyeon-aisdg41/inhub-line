@@ -14,7 +14,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
     <main className="mx-auto flex w-full max-w-screen-sm flex-1 flex-col items-center gap-3 px-4 py-16 text-center">
       <h1 className="text-2xl font-bold">잠시 문제가 생겼어요</h1>
       <p className="text-base text-ink-muted">
-        다시 시도해 주세요. 계속 안 되면 아시안허브({SITE_CONTACT.phone})나 오픈채팅으로 알려 주세요.
+        다시 시도해 주세요. 계속 안 되면 아시안허브({SITE_CONTACT.phone})나 카카오톡 채널 {SITE_CONTACT.kakaoChannel}로 알려 주세요.
       </p>
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
         <Button size="lg" onClick={() => retry()}>

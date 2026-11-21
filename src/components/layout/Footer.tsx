@@ -1,5 +1,6 @@
-// 모든 페이지 하단: 아시안허브 연락처, 오픈채팅, 개인정보 처리방침
+// 모든 페이지 하단: 아시안허브 연락처, 카카오톡 채널, 개인정보 처리방침
 import Link from "next/link";
+import { KakaoContact } from "./KakaoContact";
 import { SITE_CONTACT } from "@/lib/constants/site";
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-start sm:justify-between sm:px-8">
         <div className="flex flex-col gap-2">
           <p className="text-base font-bold text-ink">운영 · {SITE_CONTACT.orgName}</p>
-          <p>수업 문의는 아래 연락처나 오픈채팅으로 편하게 연락 주세요.</p>
+          <p>수업 문의는 아래 연락처나 카카오톡 채널로 편하게 연락 주세요.</p>
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
             <li>
               전화{" "}
@@ -26,14 +27,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-start gap-3 sm:items-end">
-          <a
-            href={SITE_CONTACT.openChatUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center rounded-[10px] bg-[#FEE500] px-4 py-2.5 text-sm font-bold text-[#191919]"
-          >
-            오픈채팅으로 문의하기
-          </a>
+          <KakaoContact />
           <div className="flex gap-4">
             <Link href="/privacy" className="font-bold text-ink hover:underline">
               개인정보 처리방침

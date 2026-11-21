@@ -1,5 +1,6 @@
-// 지원 완료: '결과는 아시안허브가 연락드려요' 안내 + 오픈채팅·전화 (지원 결과는 사이트에서 조회하지 않는다)
+// 지원 완료: '결과는 아시안허브가 연락드려요' 안내 + 카카오톡 채널·전화 (지원 결과는 사이트에서 조회하지 않는다)
 import type { Metadata } from "next";
+import { KakaoContact } from "@/components/layout/KakaoContact";
 import { ButtonLink } from "@/components/ui/Button";
 import { SITE_CONTACT } from "@/lib/constants/site";
 
@@ -45,14 +46,7 @@ export default function ApplyDonePage() {
 
       <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
         <p className="text-base">궁금한 점이 있거나 연락이 오지 않으면 편하게 물어보세요.</p>
-        <a
-          href={SITE_CONTACT.openChatUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-14 items-center justify-center rounded-xl bg-[#FEE500] px-6 text-lg font-bold text-[#191919]"
-        >
-          오픈채팅으로 물어보기
-        </a>
+        <KakaoContact size="lg" className="w-full" />
         <a
           href={`tel:${SITE_CONTACT.phone}`}
           className="inline-flex min-h-14 items-center justify-center rounded-xl border-2 border-line px-6 text-lg font-bold"

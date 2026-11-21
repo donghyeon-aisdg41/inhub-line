@@ -1,4 +1,5 @@
-// 요청 완료: 다음에 무슨 일이 일어나는지 + 오픈채팅·연락처 안내
+// 요청 완료: 다음에 무슨 일이 일어나는지 + 카카오톡 채널·연락처 안내
+import { KakaoContact } from "@/components/layout/KakaoContact";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -38,14 +39,7 @@ export default function RequestDonePage() {
       <Card className="flex flex-col gap-3">
         <h2 className="text-lg font-bold">급하게 문의할 게 있으신가요?</h2>
         <div className="flex flex-wrap gap-2">
-          <a
-            href={SITE_CONTACT.openChatUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-xl bg-[#FEE500] px-4 font-bold text-[#191919]"
-          >
-            오픈채팅으로 문의하기
-          </a>
+          <KakaoContact />
           <a
             href={`tel:${SITE_CONTACT.phone}`}
             className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 font-bold text-ink"
