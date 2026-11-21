@@ -1,5 +1,6 @@
 // 강사 상세: 이름, 한 문장 소개, 키워드 태그, 국적, 경력, 자격증, 전문 분야, 수업 방식, 대상, 수업 가능 지역
 // 추천 결과에서 들어오면 주소에 질문 답변이 붙어 있고, '이 강사에게 요청하기'로 강의 요청 폼에 그대로 넘긴다.
+import { nameInitial } from "@/lib/initial";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -52,7 +53,7 @@ async function InstructorDetail({ id, query }: { id: string; query: Record<strin
             <Image src={src} alt={`${instructor.nickname} 강사 사진`} fill sizes="144px" className="object-cover" priority />
           ) : (
             <span className="flex size-full items-center justify-center text-5xl font-bold text-ink-muted">
-              {instructor.nickname.slice(0, 1)}
+              {nameInitial(instructor.nickname)}
             </span>
           )}
         </div>
