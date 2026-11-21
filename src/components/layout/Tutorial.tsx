@@ -514,7 +514,7 @@ function PencilFilter({ id }: { id: string }) {
 
 /** 넓은 화면: 그림 왼쪽 빈 공간에 설명을 세로로 늘어놓고, 흰 화살표로 버튼과 잇는다 (형광 초록 버튼 앞에서도 잘 보이게 흰색) */
 function SideNotes({ notes, scale, side, gap }: { notes: Note[]; scale: number; side: number; gap: number }) {
-  const ROW = 58;
+  const ROW = 50;
   const left = side + gap; // 그림 왼쪽 끝 (화면 좌표)
   const sorted = notes
     .map((n) => {
@@ -522,7 +522,7 @@ function SideNotes({ notes, scale, side, gap }: { notes: Note[]; scale: number; 
         // 버튼 아래 가운데로 들어간다: 설명은 버튼보다 아래에
         const ax = left + (n.target.x + n.enter.x) * scale;
         const ay = (n.target.y + n.target.h) * scale + 6;
-        return { ...n, ax, ay, want: ay + 26 };
+        return { ...n, ax, ay, want: ay + 22 };
       }
       // 버튼 왼쪽 가운데로 들어간다
       const ax = left + n.target.x * scale - 6;
@@ -548,9 +548,19 @@ function SideNotes({ notes, scale, side, gap }: { notes: Note[]; scale: number; 
     const bottom = (n.target.y + n.target.h) * scale - 4;
     // 설명 높이가 버튼 높이 안에 들어가면 경사 없이 똑바로
     if (n.ly >= top && n.ly <= bottom) return `M ${sx} ${n.ly} H ${n.ax}`;
-    // 아니면 양 끝은 수평이고 가운데만 부드럽게 휘는 S자
-    const mid = (sx + n.ax) / 2;
-    return `M ${sx} ${n.ly} C ${mid} ${n.ly}, ${mid} ${n.ay}, ${n.ax} ${n.ay}`;
+    // 아니면 대각선 대신 꺾인 직선: 옆으로 → 위(아래)로 → 버튼 쪽으로 (모서리만 둥글게)
+    const endY = Math.min(Math.max(n.ly, top), bottom);
+    const turnX = n.ax - 22;
+    const k = Math.min(10, Math.abs(endY - n.ly) / 2);
+    const dir = endY < n.ly ? -1 : 1;
+    return [
+      `M ${sx} ${n.ly}`,
+      `H ${turnX - k}`,
+      `Q ${turnX} ${n.ly} ${turnX} ${n.ly + dir * k}`,
+      `V ${endY - dir * k}`,
+      `Q ${turnX} ${endY} ${turnX + k} ${endY}`,
+      `H ${n.ax}`,
+    ].join(" ");
   };
 
   return (
