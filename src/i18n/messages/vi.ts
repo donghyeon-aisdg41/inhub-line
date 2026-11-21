@@ -377,6 +377,11 @@ const vi: Messages = {
     },
   },
   tutorial: {
+    pickTitle: "Bạn đến từ nước nào?",
+    pickSub: "Chúng tôi sẽ hướng dẫn bằng ngôn ngữ của bạn. Có thể đổi bất cứ lúc nào.",
+    korea: "Hàn Quốc",
+    otherCountry: "Nước khác",
+    coach: { language: "Đổi ngôn ngữ ở đây", browse: "Xem giảng viên không cần câu hỏi", find: "Cơ quan · trường học: tìm giảng viên ở đây", jobs: "Giảng viên di trú: tìm việc ở đây", scroll: "Kéo xuống để xem giảng viên theo lĩnh vực, quốc gia và ảnh lớp học", done: "Đã hiểu" },
     label: "Cách sử dụng",
     skip: "Bỏ qua",
     next: "Tiếp",

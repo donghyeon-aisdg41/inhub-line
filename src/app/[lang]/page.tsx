@@ -41,6 +41,7 @@ export default async function Home() {
                 <Link
                   key={e.href}
                   href={e.href}
+                  data-coach={e.key}
                   style={{ ["--tilt" as string]: e.tilt }}
                   className={`home-entry relative flex min-h-[185px] flex-col items-start overflow-hidden rounded-[22px] px-6 py-[22px] text-on-brand sm:min-h-[244px] sm:rounded-[26px] sm:px-8 sm:py-[26px] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink ${e.tone}`}
                 >

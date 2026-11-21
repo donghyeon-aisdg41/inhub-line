@@ -373,6 +373,11 @@ const fil: Messages = {
     },
   },
   tutorial: {
+    pickTitle: "Taga-saang bansa ka?",
+    pickSub: "Gagabayan ka namin sa iyong wika. Puwedeng palitan anumang oras.",
+    korea: "Korea",
+    otherCountry: "Ibang bansa",
+    coach: { language: "Palitan ang wika dito", browse: "Tingnan ang mga instruktor nang walang tanong", find: "Organisasyon · paaralan: maghanap ng instruktor dito", jobs: "Migranteng instruktor: maghanap ng trabaho dito", scroll: "Mag-scroll pababa para sa mga instruktor ayon sa paksa at bansa, at mga larawan ng klase", done: "Sige" },
     label: "Paano gamitin",
     skip: "Laktawan",
     next: "Susunod",

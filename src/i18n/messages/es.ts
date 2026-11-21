@@ -373,6 +373,11 @@ const es: Messages = {
     },
   },
   tutorial: {
+    pickTitle: "¿De dónde es usted?",
+    pickSub: "Le guiaremos en su idioma. Puede cambiarlo cuando quiera.",
+    korea: "Corea",
+    otherCountry: "Otros países",
+    coach: { language: "Cambie el idioma aquí", browse: "Explore instructores sin preguntas", find: "Escuelas e instituciones: busquen instructores aquí", jobs: "Instructores migrantes: busquen trabajo aquí", scroll: "Desplácese hacia abajo para ver instructores por tema y país, y fotos de clases", done: "Entendido" },
     label: "Cómo usar",
     skip: "Omitir",
     next: "Siguiente",

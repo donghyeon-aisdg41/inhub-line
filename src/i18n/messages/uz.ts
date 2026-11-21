@@ -373,6 +373,11 @@ const uz: Messages = {
     },
   },
   tutorial: {
+    pickTitle: "Qaysi mamlakatdansiz?",
+    pickSub: "Sizga oʻz tilingizda koʻrsatamiz. Istalgan vaqtda oʻzgartirish mumkin.",
+    korea: "Koreya",
+    otherCountry: "Boshqa mamlakatlar",
+    coach: { language: "Tilni shu yerda oʻzgartiring", browse: "Savolsiz oʻqituvchilarni koʻrish", find: "Tashkilot · maktablar shu yerda oʻqituvchi topadi", jobs: "Migrant oʻqituvchilar shu yerda ish topadi", scroll: "Pastga tushsangiz, yoʻnalish va mamlakat boʻyicha oʻqituvchilar va dars rasmlari bor", done: "Tushundim" },
     label: "Qanday foydalaniladi",
     skip: "Oʻtkazib yuborish",
     next: "Keyingi",
