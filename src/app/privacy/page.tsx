@@ -110,7 +110,7 @@ export default function PrivacyPage() {
               title: "강의 요청·일자리 지원",
               body: (
                 <>
-                  매칭이 끝나거나 반려된 날부터 <Blank>보관 기간 (예: 1년)</Blank> 동안 보관한 뒤 지워요.
+                  매칭과 관련 업무가 끝난 날부터 1년 동안 보관한 뒤 지워요.
                 </>
               ),
             },
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
               title: "강사 프로필",
               body: (
                 <>
-                  강사가 아시안허브 활동을 그만두거나 삭제를 요청하면 바로 지워요. <Blank>그 밖의 보관 기준이 있는지</Blank>
+                  강사가 아시안허브 활동을 그만두거나 삭제를 요청하면 바로 지워요.
                 </>
               ),
             },
@@ -202,9 +202,9 @@ export default function PrivacyPage() {
               title: "개인정보 보호책임자",
               body: (
                 <>
-                  이름·직책: <Blank>이름과 직책</Blank>
+                  이름·직책: 오종문 이사
                   <br />
-                  연락처: <Blank>전화번호와 이메일</Blank>
+                  연락처: 02-6713-3028 · angeloh@asianhub.kr
                 </>
               ),
             },
