@@ -381,7 +381,7 @@ const vi: Messages = {
     pickSub: "Chúng tôi sẽ hướng dẫn bằng ngôn ngữ của bạn. Có thể đổi bất cứ lúc nào.",
     korea: "Hàn Quốc",
     otherCountry: "Nước khác",
-    coach: { language: "Đổi ngôn ngữ ở đây", browse: "Xem giảng viên không cần câu hỏi", find: "Cơ quan · trường học: tìm giảng viên ở đây", jobs: "Giảng viên di trú: tìm việc ở đây", scroll: "Kéo xuống để xem giảng viên theo lĩnh vực, quốc gia và ảnh lớp học", done: "Đã hiểu" },
+    coach: { language: "Đổi ngôn ngữ ở đây", browse: "Xem giảng viên không cần câu hỏi", find: "Cơ quan · trường học: tìm giảng viên ở đây", jobs: "Giảng viên di trú: tìm việc ở đây", scroll: "Kéo xuống để xem giảng viên theo lĩnh vực, quốc gia và ảnh lớp học", done: "Đã hiểu", overviewTitle: "Tổng quan", fields: "Giảng viên theo lĩnh vực", countries: "Theo quốc gia & đề xuất", activities: "Ảnh lớp học", footer: "Liên hệ, KakaoTalk, xem lại hướng dẫn" },
     label: "Cách sử dụng",
     skip: "Bỏ qua",
     next: "Tiếp",

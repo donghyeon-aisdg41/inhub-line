@@ -377,7 +377,7 @@ const ms: Messages = {
     pickSub: "Kami akan memandu dalam bahasa anda. Boleh ditukar bila-bila masa.",
     korea: "Korea",
     otherCountry: "Negara lain",
-    coach: { language: "Tukar bahasa di sini", browse: "Lihat pengajar tanpa soalan", find: "Organisasi · sekolah: cari pengajar di sini", jobs: "Pengajar migran: cari kerja di sini", scroll: "Skrol ke bawah untuk pengajar mengikut bidang, negara dan gambar kelas", done: "Faham" },
+    coach: { language: "Tukar bahasa di sini", browse: "Lihat pengajar tanpa soalan", find: "Organisasi · sekolah: cari pengajar di sini", jobs: "Pengajar migran: cari kerja di sini", scroll: "Skrol ke bawah untuk pengajar mengikut bidang, negara dan gambar kelas", done: "Faham", overviewTitle: "Sekilas pandang", fields: "Pengajar mengikut bidang", countries: "Mengikut negara · disyorkan", activities: "Gambar kelas", footer: "Hubungi, KakaoTalk & panduan ini" },
     label: "Cara guna",
     skip: "Langkau",
     next: "Seterusnya",

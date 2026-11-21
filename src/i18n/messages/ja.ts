@@ -376,7 +376,7 @@ const ja: Messages = {
     pickSub: "選んだ国の言語でご案内します。いつでも変えられます。",
     korea: "韓国",
     otherCountry: "その他の国",
-    coach: { language: "ここで言語を変えられます", browse: "質問なしで講師を見る", find: "機関・学校はここで講師を探す", jobs: "移住者講師はここで仕事を探す", scroll: "下にスクロールすると分野・国別の講師と授業の様子があります", done: "わかりました" },
+    coach: { language: "ここで言語を変えられます", browse: "質問なしで講師を見る", find: "機関・学校はここで講師を探す", jobs: "移住者講師はここで仕事を探す", scroll: "下にスクロールすると分野・国別の講師と授業の様子があります", done: "わかりました", overviewTitle: "ひと目でわかる", fields: "分野別に講師を見る", countries: "国別・おすすめ講師", activities: "授業の様子の写真", footer: "連絡先・カカオトーク、使い方をもう一度" },
     label: "使い方",
     skip: "スキップ",
     next: "次へ",
