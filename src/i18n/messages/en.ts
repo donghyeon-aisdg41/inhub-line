@@ -65,7 +65,8 @@ const en: Messages = {
     activitiesTitle: "See photos and reviews of classes our instructors have taught",
     aboutTitle: "About Asian Hub",
     aboutBody:
-      "Asian Hub is a company specializing in multicultural education content, founded in 2013.\n\nWe train and support migrant women to turn their own languages and cultural experiences into professional expertise, so they can grow into experts in many fields: multicultural instructors, bilingual instructors, translators and interpreters, picture book authors, and more.\n\nWe also work with schools, public institutions, family centers and libraries to run cultural diversity education and world culture programs, and we connect migrant experts with places of learning.\n\nA place where different cultures become education, and diverse experiences become expertise for society. Asian Hub is with you.",
+      "Asian Hub is a company specializing in multicultural education content, founded in 2013.\n\nWe train and support migrant women to turn their own languages and cultural experiences into professional expertise, so they can grow into experts in many fields: multicultural instructors, bilingual instructors, translators and interpreters, picture book authors, and more.\n\nWe also work with schools, public institutions, family centers and libraries to run cultural diversity education and world culture programs, and we connect migrant experts with places of learning.",
+    aboutTagline: "A place where different cultures become education, and diverse experiences become expertise for society. Asian Hub is with you.",
     aboutTiles: [
       { title: "Training migrant experts", body: "Training multicultural instructors, bilingual instructors, translators and interpreters, and picture book authors" },
       { title: "Cultural diversity education", body: "Education and hands-on programs with schools, public institutions, libraries and family centers" },

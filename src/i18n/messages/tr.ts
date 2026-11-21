@@ -52,7 +52,8 @@ const tr: Messages = {
     activitiesTitle: "Eğitmenlerimizin verdiği dersleri fotoğraf ve yorumlarla görün",
     aboutTitle: "Asian Hub hakkında",
     aboutBody:
-      "Asian Hub, 2013'te kurulan ve çok kültürlü eğitim içeriklerinde uzmanlaşmış bir şirkettir.\n\nGöçmen kadınların kendi dillerini ve kültürel deneyimlerini mesleki uzmanlığa dönüştürmeleri ve çok kültürlü eğitmen, iki dilli eğitmen, çevirmen, resimli kitap yazarı gibi farklı alanlarda uzman olarak gelişmeleri için eğitim ve destek veriyoruz.\n\nAyrıca okullar, kamu kurumları, aile merkezleri ve kütüphanelerle iş birliği yaparak kültürel çeşitlilik eğitimi ve dünya kültürlerini tanıma programları düzenliyor, göçmen uzmanları eğitim ortamlarıyla buluşturuyoruz.\n\nFarklı kültürlerin eğitime, çeşitli deneyimlerin topluma uzmanlık olarak dönüştüğü yer. Asian Hub yanınızda.",
+      "Asian Hub, 2013'te kurulan ve çok kültürlü eğitim içeriklerinde uzmanlaşmış bir şirkettir.\n\nGöçmen kadınların kendi dillerini ve kültürel deneyimlerini mesleki uzmanlığa dönüştürmeleri ve çok kültürlü eğitmen, iki dilli eğitmen, çevirmen, resimli kitap yazarı gibi farklı alanlarda uzman olarak gelişmeleri için eğitim ve destek veriyoruz.\n\nAyrıca okullar, kamu kurumları, aile merkezleri ve kütüphanelerle iş birliği yaparak kültürel çeşitlilik eğitimi ve dünya kültürlerini tanıma programları düzenliyor, göçmen uzmanları eğitim ortamlarıyla buluşturuyoruz.",
+    aboutTagline: "Farklı kültürlerin eğitime, çeşitli deneyimlerin topluma uzmanlık olarak dönüştüğü yer. Asian Hub yanınızda.",
     aboutTiles: [
       { title: "Göçmen uzman yetiştirme", body: "Çok kültürlü eğitmen, iki dilli eğitmen, çevirmen ve resimli kitap yazarı yetiştirme" },
       { title: "Kültürel çeşitlilik eğitimi", body: "Okullar, kamu kurumları, kütüphaneler ve aile merkezleriyle eğitim ve deneyim programları" },
