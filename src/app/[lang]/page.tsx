@@ -89,8 +89,7 @@ export default async function Home() {
             </h2>
             <p className="text-[15px] leading-relaxed whitespace-pre-line text-ink-muted">{h.aboutBody}</p>
           </div>
-          <h3 className="text-sm font-bold text-ink-muted">{h.aboutTilesTitle}</h3>
-          <div className="-mt-2 grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {h.aboutTiles.map((t) => (
               <div key={t.title} className="flex flex-col gap-1 rounded-[10px] bg-raised p-4">
                 <b>{t.title}</b>
