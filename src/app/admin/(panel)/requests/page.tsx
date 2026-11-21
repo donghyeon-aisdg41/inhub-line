@@ -50,6 +50,10 @@ export default async function AdminRequestsPage({ searchParams }: PageProps<"/ad
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <StatusBadge status={r.status} />
+                    {/* 강사 상세에서 질문 없이 바로 보낸 요청 (분야·형태·강사료가 비어 있음) */}
+                    {r.fields.length === 0 && !r.class_format && !r.budget_range && (
+                      <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent">바로 요청</span>
+                    )}
                     <span className="text-sm text-ink-muted">{formatDateTime(r.created_at)}</span>
                   </div>
                   {r.status === "received" && (
