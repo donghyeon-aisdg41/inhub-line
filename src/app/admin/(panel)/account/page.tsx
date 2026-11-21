@@ -15,7 +15,7 @@ export default async function AccountPage() {
         {admin.email && <p className="text-sm text-ink-muted">{admin.email}</p>}
       </div>
       <Card className="flex flex-col gap-4">
-        <h2 className="text-lg font-bold">비밀번호 바꾸기</h2>
+        <h2 className="text-lg font-bold">비밀번호 변경</h2>
         <PasswordForm />
       </Card>
     </main>
