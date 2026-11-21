@@ -38,7 +38,7 @@ export function StatusFilter({
             aria-current={active ? "page" : undefined}
             className={cn(
               "rounded-full px-4 py-2 text-sm font-bold",
-              active ? "bg-ink text-white" : "bg-surface text-ink-muted hover:text-ink",
+              active ? "bg-ink text-canvas" : "bg-surface text-ink-muted hover:text-ink",
             )}
           >
             {item.label}
