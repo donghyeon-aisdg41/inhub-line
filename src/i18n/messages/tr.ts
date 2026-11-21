@@ -373,6 +373,11 @@ const tr: Messages = {
     },
   },
   tutorial: {
+    pickTitle: "Hangi ülkedensiniz?",
+    pickSub: "Size kendi dilinizde yol göstereceğiz. İstediğiniz zaman değiştirebilirsiniz.",
+    korea: "Kore",
+    otherCountry: "Diğer ülkeler",
+    coach: { language: "Dili buradan değiştirin", browse: "Soru sormadan eğitmenlere göz atın", find: "Kurum ve okullar: eğitmeni buradan bulun", jobs: "Göçmen eğitmenler: işi buradan bulun", scroll: "Aşağı kaydırın: alana ve ülkeye göre eğitmenler, ders fotoğrafları", done: "Anladım" },
     label: "Nasıl kullanılır",
     skip: "Atla",
     next: "İleri",

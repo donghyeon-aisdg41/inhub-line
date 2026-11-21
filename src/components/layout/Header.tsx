@@ -48,6 +48,7 @@ function NavLinks({ pathname }: { pathname: string | null }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
+            data-coach={item.key === "findInstructor" ? "browse" : undefined}
             className={cn(
               "px-2 py-2 text-sm font-medium whitespace-nowrap text-ink-muted transition-colors sm:px-3 sm:text-[15px]",
               item.hover,
@@ -98,6 +99,7 @@ function LanguagePicker({ path }: { path: string | null }) {
   return (
     <details ref={ref} className="relative">
       <summary
+        data-coach="language"
         aria-label={m.nav.language}
         className="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-lg px-2 text-sm font-medium text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden"
       >

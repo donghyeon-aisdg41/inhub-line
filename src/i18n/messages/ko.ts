@@ -412,6 +412,11 @@ const ko = {
     },
   },
   tutorial: {
+    pickTitle: "어느 나라에서 오셨나요?",
+    pickSub: "고른 나라의 언어로 안내해 드려요. 언제든 바꿀 수 있어요.",
+    korea: "한국",
+    otherCountry: "그 밖의 나라",
+    coach: { language: "여기서 언어를 바꿔요", browse: "질문 없이 강사 둘러보기", find: "기관·학교는 여기서 강사 찾기", jobs: "이주민 강사는 여기서 일자리 찾기", scroll: "아래로 내리면 분야·나라별 강사와 수업 현장이 있어요", done: "알겠어요" },
     label: "사용 방법",
     skip: "건너뛰기",
     next: "다음",

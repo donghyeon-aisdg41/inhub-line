@@ -372,6 +372,11 @@ const zh: Messages = {
     },
   },
   tutorial: {
+    pickTitle: "您来自哪个国家？",
+    pickSub: "我们会用您的语言为您介绍，随时可以更改。",
+    korea: "韩国",
+    otherCountry: "其他国家",
+    coach: { language: "在这里切换语言", browse: "无需回答问题即可浏览讲师", find: "机构·学校在这里找讲师", jobs: "移民讲师在这里找工作", scroll: "向下滑动可查看按领域、国家分类的讲师和课堂现场", done: "知道了" },
     label: "使用方法",
     skip: "跳过",
     next: "下一步",
