@@ -85,6 +85,19 @@ export default function Home() {
       </section>
 
       <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-4 pt-4">
+        <Link
+          href="/activities"
+          className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 hover:border-green"
+        >
+          <span className="flex flex-col gap-0.5">
+            <span className="text-xs font-bold text-green">수업 현장</span>
+            <span className="font-bold">강사들이 다녀온 수업, 사진과 후기로 먼저 보세요</span>
+          </span>
+          <span aria-hidden className="text-xl text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-green">
+            →
+          </span>
+        </Link>
+
         <section className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6" aria-labelledby="about-title">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-bold text-ink-muted">ABOUT</span>
