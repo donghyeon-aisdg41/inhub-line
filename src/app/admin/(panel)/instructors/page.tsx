@@ -1,4 +1,5 @@
 // 강사 프로필 목록: 공개 여부로 걸러 보기, 공개/비공개 바로 바꾸기
+import { nameInitial } from "@/lib/initial";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -72,7 +73,7 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
                       <Image src={src} alt="" fill sizes="64px" className="object-cover" />
                     ) : (
                       <span className="flex size-full items-center justify-center text-xl font-bold text-ink-muted">
-                        {instructor.nickname.slice(0, 1)}
+                        {nameInitial(instructor.nickname)}
                       </span>
                     )}
                   </div>

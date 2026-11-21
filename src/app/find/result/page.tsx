@@ -1,5 +1,6 @@
 // 추천 결과: 답변과 강사 프로필을 비교해서 맞는 강사를 위에서부터 보여준다.
 // 맞는 강사가 0명이면 조건을 완화한 추천과 문의 방법(오픈채팅, 연락처)을 안내한다.
+import { nameInitial } from "@/lib/initial";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -133,7 +134,7 @@ function InstructorCard({ match, query }: { match: Match<PublicInstructor>; quer
           <Image src={src} alt={`${i.nickname} 강사 사진`} fill sizes="80px" className="object-cover" />
         ) : (
           <span className="flex size-full items-center justify-center text-2xl font-bold text-ink-muted">
-            {i.nickname.slice(0, 1)}
+            {nameInitial(i.nickname)}
           </span>
         )}
       </div>
