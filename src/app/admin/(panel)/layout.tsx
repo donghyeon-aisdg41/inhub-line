@@ -16,7 +16,7 @@ export default function AdminPanelLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex flex-1 flex-col">
       {/* 휴대폰·태블릿: 위쪽 메뉴 */}
-      <div className="border-b border-line bg-surface md:hidden">
+      <div className="border-b border-line bg-surface sm:hidden">
         <div className="flex items-center justify-between gap-2 px-4 pt-3">
           <p className="text-sm font-bold text-ink-muted">관리자 페이지</p>
           <div className="flex items-center gap-1">
@@ -33,9 +33,9 @@ export default function AdminPanelLayout({ children }: LayoutProps<"/admin">) {
         <AdminNav layout="top" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1200px] flex-1 items-start gap-6 md:px-4 md:py-6">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-1 items-start gap-6 sm:px-4 sm:py-6">
         {/* 넓은 화면: 왼쪽 메뉴 */}
-        <aside className="sticky top-[72px] hidden w-52 shrink-0 flex-col gap-2 rounded-xl border border-line bg-surface p-2.5 md:flex">
+        <aside className="sticky top-[72px] hidden w-48 shrink-0 flex-col gap-2 rounded-xl border border-line bg-surface p-2.5 sm:flex lg:w-52">
           <p className="px-3 pt-2 pb-3 font-bold">아시안허브 관리자</p>
           <AdminNav layout="side" />
           <div className="mt-2 flex flex-col gap-0.5 border-t border-line pt-2">

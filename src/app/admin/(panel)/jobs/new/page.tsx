@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "새 공고" };
 export default async function NewJobPage() {
   await requireAdmin();
   return (
-    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 md:mx-0 md:px-0 md:py-2">
+    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-1">
         <Link href="/admin/jobs" className="text-sm text-ink-muted hover:underline">
           ← 공고 목록

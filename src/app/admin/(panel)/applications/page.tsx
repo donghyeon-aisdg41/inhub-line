@@ -32,7 +32,7 @@ export default async function AdminApplicationsPage({ searchParams }: PageProps<
   const back = query.toString() ? `/admin/applications?${query}` : "/admin/applications";
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8 md:mx-0 md:px-0 md:py-2">
+    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold">지원자</h1>
         {job && (
