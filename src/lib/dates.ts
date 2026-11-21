@@ -6,16 +6,24 @@ export function todayInSeoul() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(new Date());
 }
 
-/** 'YYYY-MM-DD' → '11월 20일 (목)' */
-export function formatDate(date: string | null | undefined) {
+/** 'YYYY-MM-DD' → '11월 20일 (목)'. 다른 언어면 intlLocale 을 넘긴다 (예: 'en-US' → 'Thu, November 20') */
+export function formatDate(date: string | null | undefined, intlLocale = "ko-KR") {
   if (!date) return "";
   // 날짜만 있는 값은 한국 자정으로 해석
-  return new Intl.DateTimeFormat("ko-KR", {
+  return new Intl.DateTimeFormat(intlLocale, {
     timeZone: TIME_ZONE,
     month: "long",
     day: "numeric",
     weekday: "short",
   }).format(new Date(`${date}T00:00:00+09:00`));
+}
+
+/** 'YYYY-MM-DD' → '2026년 10월' (활동 사진 등) */
+export function formatYearMonth(date: string | null | undefined, intlLocale = "ko-KR") {
+  if (!date) return "";
+  return new Intl.DateTimeFormat(intlLocale, { timeZone: TIME_ZONE, year: "numeric", month: "long" }).format(
+    new Date(`${date}T00:00:00+09:00`),
+  );
 }
 
 /** 시간까지 있는 값(timestamptz) → '2026. 11. 16. 오후 3:20' */
