@@ -1,6 +1,5 @@
-// 개인정보 처리방침 (초안)
-// ⚠️ <Blank> 로 표시한 곳은 대표님 확인 후 채워야 한다. 채운 뒤 <Blank> 를 지우고 글자만 남기면 된다.
-// 항목은 개인정보 보호법 제30조(처리방침에 넣어야 하는 내용)를 기준으로 정리했다. 공개 전에 대표님·필요하면 전문가 확인을 받을 것.
+// 개인정보 처리방침 (대표님 확인 내용 반영, 2026년 12월 3일 시행). 날짜·내용을 바꾸면 11번 시행일도 함께 고칠 것.
+// 항목은 개인정보 보호법 제30조(처리방침에 넣어야 하는 내용)를 기준으로 정리했다. 필요하면 전문가 확인을 받을 것.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DEFAULT_LOCALE } from "@/i18n/config";
@@ -10,13 +9,6 @@ import { SITE_CONTACT } from "@/lib/constants/site";
 export async function generateMetadata(): Promise<Metadata> {
   const { m } = await getI18n();
   return { title: m.privacy.metaTitle };
-}
-
-/** 아직 정하지 않은 내용. 화면에 주황색으로 보여서 빠뜨리지 않게 한다. */
-function Blank({ children }: { children: ReactNode }) {
-  return (
-    <mark className="rounded bg-accent-soft px-1 font-bold text-accent">[대표님 확인 필요: {children}]</mark>
-  );
 }
 
 function Section({ no, title, children }: { no: number; title: string; children: ReactNode }) {
@@ -240,7 +232,7 @@ export default async function PrivacyPage() {
 
       <Section no={11} title="처리방침의 변경">
         <p>
-          이 처리방침은 <Blank>시행일 (예: 2026년 12월 1일)</Blank>부터 적용돼요. 내용이 바뀌면 이 페이지에서 미리 알려
+          이 처리방침은 2026년 12월 3일부터 적용돼요. 내용이 바뀌면 이 페이지에서 미리 알려
           드려요.
         </p>
       </Section>
