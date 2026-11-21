@@ -372,6 +372,20 @@ const tr: Messages = {
       },
     },
   },
+  tutorial: {
+    label: "Nasıl kullanılır",
+    skip: "Atla",
+    next: "İleri",
+    start: "Başla",
+    open: "Nasıl kullanılır",
+    langHint: "Dili üstteki 🌐 düğmesiyle değiştirin",
+    slides: [
+      { title: "InHub’a hoş geldiniz", body: "Asian Hub’ın göçmen eğitmenlerini okul, kütüphane ve kurumlarla buluşturuyoruz." },
+      { title: "Soru sormadan göz atın", body: "Eğitmenleri hemen görmek için alan veya ülkeye dokunun, beğendiğinizde doğrudan ders talep edin." },
+      { title: "Birkaç soruyla öneri alın", body: "Sohbet gibi birkaç soruyu yanıtlayın, size uygun eğitmenleri önerelim." },
+      { title: "Göçmen eğitmenseniz", body: "İlanlara bakıp üye olmadan başvurun. Sonucu Asian Hub telefonla bildirir." },
+    ],
+  },
   privacy: { metaTitle: "Gizlilik politikası", title: "Gizlilik politikası", koreanOnly: "Gizlilik politikasının resmî sürümü Korece metindir." },
   options: {
     fields: {

@@ -372,6 +372,20 @@ const uz: Messages = {
       },
     },
   },
+  tutorial: {
+    label: "Qanday foydalaniladi",
+    skip: "Oʻtkazib yuborish",
+    next: "Keyingi",
+    start: "Boshlash",
+    open: "Foydalanish yoʻriqnomasi",
+    langHint: "Tilni yuqoridagi 🌐 tugmasi bilan oʻzgartiring",
+    slides: [
+      { title: "InHub’ga xush kelibsiz", body: "Biz Asian Hub migrant oʻqituvchilarini maktab, kutubxona va tashkilotlar bilan bogʻlaymiz." },
+      { title: "Savolsiz koʻrib chiqing", body: "Yoʻnalish yoki mamlakatni bosib oʻqituvchilarni darhol koʻring va yoqsa, darhol dars soʻrang." },
+      { title: "Bir necha savol bilan tavsiya", body: "Chatdagidek bir necha savolga javob bering — mos oʻqituvchini tavsiya qilamiz." },
+      { title: "Agar migrant oʻqituvchi boʻlsangiz", body: "Eʼlonlarni koʻrib, roʻyxatdan oʻtmasdan ariza bering. Natijani Asian Hub telefon orqali aytadi." },
+    ],
+  },
   privacy: { metaTitle: "Maxfiylik siyosati", title: "Maxfiylik siyosati", koreanOnly: "Maxfiylik siyosatining rasmiy matni — koreys tilidagi asl nusxa." },
   options: {
     fields: {

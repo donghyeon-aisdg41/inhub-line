@@ -372,6 +372,20 @@ const es: Messages = {
       },
     },
   },
+  tutorial: {
+    label: "Cómo usar",
+    skip: "Omitir",
+    next: "Siguiente",
+    start: "Empezar",
+    open: "Cómo usar InHub",
+    langHint: "Cambie el idioma con el botón 🌐 de arriba",
+    slides: [
+      { title: "Bienvenido a InHub", body: "Conectamos a los instructores migrantes de Asian Hub con escuelas, bibliotecas e instituciones." },
+      { title: "Explore sin preguntas", body: "Toque un tema o un país para ver instructores al instante y solicite una clase cuando le guste uno." },
+      { title: "Recomendaciones con pocas preguntas", body: "Responda unas preguntas tipo chat y le recomendaremos instructores ideales." },
+      { title: "Si es instructor migrante", body: "Vea las ofertas y postúlese sin registrarse. Asian Hub le llamará con el resultado." },
+    ],
+  },
   privacy: {
     metaTitle: "Política de privacidad",
     title: "Política de privacidad",

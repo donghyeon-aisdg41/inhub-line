@@ -372,6 +372,20 @@ const ms: Messages = {
       },
     },
   },
+  tutorial: {
+    label: "Cara guna",
+    skip: "Langkau",
+    next: "Seterusnya",
+    start: "Mula",
+    open: "Lihat cara guna",
+    langHint: "Tukar bahasa dengan butang 🌐 di atas",
+    slides: [
+      { title: "Selamat datang ke InHub", body: "Kami menghubungkan pengajar migran Asian Hub dengan sekolah, perpustakaan dan organisasi." },
+      { title: "Lihat tanpa soalan", body: "Ketik bidang atau negara untuk terus melihat pengajar, dan mohon kelas jika berkenan." },
+      { title: "Cadangan melalui beberapa soalan", body: "Jawab beberapa soalan seperti berbual, kami akan cadangkan pengajar yang sesuai." },
+      { title: "Jika anda pengajar migran", body: "Lihat iklan kerja dan mohon tanpa mendaftar. Asian Hub akan menelefon untuk memaklumkan keputusan." },
+    ],
+  },
   privacy: { metaTitle: "Dasar privasi", title: "Dasar privasi", koreanOnly: "Versi rasmi dasar privasi ialah teks asal dalam bahasa Korea." },
   options: {
     fields: {

@@ -372,6 +372,20 @@ const fil: Messages = {
       },
     },
   },
+  tutorial: {
+    label: "Paano gamitin",
+    skip: "Laktawan",
+    next: "Susunod",
+    start: "Magsimula",
+    open: "Paano gamitin",
+    langHint: "Palitan ang wika gamit ang 🌐 button sa itaas",
+    slides: [
+      { title: "Maligayang pagdating sa InHub", body: "Ikinokonekta namin ang mga migranteng instruktor ng Asian Hub sa mga paaralan, aklatan at organisasyon." },
+      { title: "Mag-browse nang walang tanong", body: "Pindutin ang paksa o bansa para makita agad ang mga instruktor, at humiling ng klase kapag may nagustuhan." },
+      { title: "Rekomendasyon sa ilang tanong", body: "Sagutin ang ilang tanong na parang chat at magrerekomenda kami ng angkop na instruktor." },
+      { title: "Kung migranteng instruktor ka", body: "Tingnan ang mga job post at mag-apply nang walang sign-up. Tatawagan ka ng Asian Hub para sa resulta." },
+    ],
+  },
   privacy: { metaTitle: "Patakaran sa privacy", title: "Patakaran sa privacy", koreanOnly: "Ang orihinal na bersyong Korean ng patakaran sa privacy ang opisyal." },
   options: {
     fields: {

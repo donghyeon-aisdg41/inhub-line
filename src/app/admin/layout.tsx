@@ -28,7 +28,7 @@ export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
       <body className="flex min-h-full flex-col">
         <Header />
         <div className="flex flex-1 flex-col">{children}</div>
-        <Footer />
+        <Footer tutorial={false} />
       </body>
     </html>
   );

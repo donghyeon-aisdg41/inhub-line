@@ -371,6 +371,20 @@ const zh: Messages = {
       },
     },
   },
+  tutorial: {
+    label: "使用方法",
+    skip: "跳过",
+    next: "下一步",
+    start: "开始使用",
+    open: "查看使用方法",
+    langHint: "点击顶部的 🌐 按钮可切换语言",
+    slides: [
+      { title: "欢迎来到 InHub", body: "我们为需要课程的学校、图书馆和机构对接 Asian Hub 的移民讲师。" },
+      { title: "无需回答问题，直接浏览", body: "点击课程领域或国家即可查看讲师，满意就直接申请课程。" },
+      { title: "通过几个问题获得推荐", body: "像聊天一样回答几个问题，我们为您推荐合适的讲师。" },
+      { title: "如果您是移民讲师", body: "在“找工作”中查看招聘并申请，无需注册。Asian Hub 会打电话告知结果。" },
+    ],
+  },
   privacy: { metaTitle: "隐私政策", title: "隐私政策", koreanOnly: "隐私政策以韩语原文为准。" },
   options: {
     fields: {
