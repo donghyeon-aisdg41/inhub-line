@@ -11,6 +11,8 @@ import { Card } from "@/components/ui/Card";
 import { Tag } from "@/components/ui/Tag";
 import { CLASS_FORMATS, COUNTRIES, FIELDS, REGIONS, TARGETS, labelOf, type Option } from "@/lib/constants/options";
 import { getPublicInstructor } from "@/lib/data/public-instructors";
+import { ActivityCard } from "@/components/activity/ActivityCard";
+import { listPublicActivities } from "@/lib/data/activities";
 import { answersToQuery, isComplete, parseAnswers } from "@/lib/find-answers";
 import { photoUrl } from "@/lib/photos";
 
@@ -29,7 +31,7 @@ export default function InstructorPage({ params, searchParams }: PageProps<"/ins
 }
 
 async function InstructorDetail({ id, query }: { id: string; query: Record<string, string | string[] | undefined> }) {
-  const instructor = await getPublicInstructor(id);
+  const [instructor, activities] = await Promise.all([getPublicInstructor(id), listPublicActivities(id)]);
   if (!instructor) notFound();
 
   const answers = parseAnswers(query);
@@ -99,6 +101,26 @@ async function InstructorDetail({ id, query }: { id: string; query: Record<strin
             )}
           </dl>
         </Card>
+      )}
+
+      {activities.length > 0 && (
+        <section className="flex flex-col gap-4" aria-labelledby="activities-title">
+          <div className="flex items-end justify-between gap-2">
+            <h2 id="activities-title" className="text-lg font-bold">
+              수업 현장 <span className="text-ink-muted">{activities.length}</span>
+            </h2>
+            <Link href="/activities" className="text-sm text-ink-muted hover:underline">
+              다른 강사 현장 보기 →
+            </Link>
+          </div>
+          <ul className="flex flex-col gap-8">
+            {activities.map((a) => (
+              <li key={a.id}>
+                <ActivityCard activity={a} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <div className="sticky bottom-4 flex flex-col gap-2">

@@ -8,7 +8,7 @@ import { Suspense } from "react";
 import { cn } from "@/lib/cn";
 
 const NAV = [
-  { href: "/find", label: "강사 찾기", match: ["/find", "/request", "/instructors"], on: "text-green bg-[#12301b]", hover: "hover:text-green" },
+  { href: "/find", label: "강사 찾기", match: ["/find", "/request", "/instructors", "/activities"], on: "text-green bg-[#12301b]", hover: "hover:text-green" },
   { href: "/jobs", label: "일자리 찾기", match: ["/jobs"], on: "text-orange bg-[#382510]", hover: "hover:text-orange" },
 ] as const;
 

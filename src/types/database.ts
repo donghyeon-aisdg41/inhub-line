@@ -81,3 +81,19 @@ export type Application = {
   created_at: string;
   updated_at: string;
 };
+
+/** 강사 활동 사진·기관 후기 (instructor_activities) */
+export type InstructorActivity = {
+  id: string;
+  instructor_id: string;
+  title: string;
+  place: string | null;
+  region: string | null;
+  activity_date: string | null;
+  photo_paths: string[];
+  review: string | null;
+  review_by: string | null;
+  is_public: boolean;
+  created_at: string;
+  updated_at: string;
+};

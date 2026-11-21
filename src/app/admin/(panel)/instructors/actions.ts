@@ -166,9 +166,15 @@ export async function deleteInstructor(formData: FormData) {
 
   const supabase = await createClient();
   const { data: before } = await supabase.from("instructor_profiles").select("photo_path").eq("id", id).maybeSingle();
+  // 활동 기록은 프로필과 함께 DB에서 지워지므로(cascade), 사진 파일 목록을 먼저 챙겨 둔다
+  const { data: activities } = await supabase.from("instructor_activities").select("photo_paths").eq("instructor_id", id);
   const { error } = await supabase.from("instructor_profiles").delete().eq("id", id);
   if (error) throw new Error(`삭제하지 못했어요: ${error.message}`);
-  if (before?.photo_path) await supabase.storage.from(PHOTO_BUCKET).remove([before.photo_path]);
+  const files = [
+    ...(before?.photo_path ? [before.photo_path] : []),
+    ...(activities ?? []).flatMap((a: { photo_paths: string[] }) => a.photo_paths),
+  ];
+  if (files.length > 0) await supabase.storage.from(PHOTO_BUCKET).remove(files);
 
   updateTag(INSTRUCTORS_TAG);
   redirect("/admin/instructors?deleted=1");
