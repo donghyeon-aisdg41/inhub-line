@@ -118,12 +118,10 @@ export default function Home() {
         <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-5 py-4">
           <span className="text-sm">강사로 등록하고 싶거나 궁금한 점이 있으면 아시안허브에 문의해 주세요</span>
           <a
-            href={SITE_CONTACT.openChatUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`tel:${SITE_CONTACT.phone}`}
             className="inline-flex min-h-11 items-center rounded-[10px] bg-pink px-5 text-sm font-bold whitespace-nowrap text-[#211522] hover:shadow-[0_0_10px_#f6bffa38,0_0_24px_#f6bffa1f]"
           >
-            문의하기
+            전화 문의 {SITE_CONTACT.phone}
           </a>
         </section>
       </div>

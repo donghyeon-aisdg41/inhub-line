@@ -105,11 +105,11 @@ function ApplyBox({ job }: { job: BoardJob }) {
         이 수업에 지원하기
       </ButtonLink>
       <p className="text-center text-sm text-ink-muted">
-        궁금한 점은{" "}
-        <a href={SITE_CONTACT.openChatUrl} target="_blank" rel="noreferrer" className="font-bold underline">
-          오픈채팅
+        궁금한 점은 아시안허브(
+        <a href={`tel:${SITE_CONTACT.phone}`} className="font-bold underline">
+          {SITE_CONTACT.phone}
         </a>
-        으로 물어보세요.
+        )나 카카오톡 채널 {SITE_CONTACT.kakaoChannel}로 물어보세요.
       </p>
     </section>
   );

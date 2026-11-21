@@ -1,5 +1,6 @@
 // 추천 결과: 답변과 강사 프로필을 비교해서 맞는 강사를 위에서부터 보여준다.
-// 맞는 강사가 0명이면 조건을 완화한 추천과 문의 방법(오픈채팅, 연락처)을 안내한다.
+// 맞는 강사가 0명이면 조건을 완화한 추천과 문의 방법(카카오톡 채널, 연락처)을 안내한다.
+import { KakaoContact } from "@/components/layout/KakaoContact";
 import { nameInitial } from "@/lib/initial";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -82,14 +83,7 @@ async function Result({ answers }: { answers: FindAnswers }) {
             아시안허브에 문의하시면 조건에 맞는 강사를 직접 찾아 드려요.
           </p>
           <div className="flex flex-wrap gap-2">
-            <a
-              href={SITE_CONTACT.openChatUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-xl bg-[#FEE500] px-4 font-bold text-[#191919]"
-            >
-              오픈채팅으로 문의하기
-            </a>
+            <KakaoContact />
             <a
               href={`tel:${SITE_CONTACT.phone}`}
               className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 font-bold text-ink"
