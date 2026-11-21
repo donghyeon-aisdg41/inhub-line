@@ -313,6 +313,8 @@ type Note = {
   line: [number, number, number, number];
   title: string;
   desc: string;
+  /** 넓은 화면 화살표가 들어가는 방향. bottom: 설명에서 옆으로 간 뒤 버튼 아래에서 위로 (다른 버튼을 가로지르지 않게) */
+  enter?: { from: "bottom"; x: number };
 };
 
 function Overview({ onDone }: { onDone: () => void }) {
@@ -352,6 +354,7 @@ function Overview({ onDone }: { onDone: () => void }) {
       target: { x: 316, y: 7, w: 36, h: 30, round: 15 },
       label: { x: 324, y: 92, w: 170, align: "end" },
       line: [334, 112, 334, 42],
+      enter: { from: "bottom", x: 18 },
       title: m.nav.language,
       desc: c.language,
     },
@@ -373,6 +376,7 @@ function Overview({ onDone }: { onDone: () => void }) {
       target: { x: 184, y: 196, w: 164, h: 84, round: 16 },
       label: { x: 188, y: 148, w: 156 },
       line: [202, 186, 202, 196],
+      enter: { from: "bottom", x: 40 },
       title: `${m.home.jobs.title} ${m.home.jobs.titleEm}`,
       desc: c.jobs,
     },
@@ -489,42 +493,52 @@ function Overview({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** 넓은 화면: 그림 왼쪽 빈 공간에 설명을 세로로 늘어놓고, 휜 선(화살표)으로 버튼과 잇는다 */
+/** 넓은 화면: 그림 왼쪽 빈 공간에 설명을 세로로 늘어놓고, 흰 화살표로 버튼과 잇는다 (형광 초록 버튼 앞에서도 잘 보이게 흰색) */
 function SideNotes({ notes, scale, side, gap }: { notes: Note[]; scale: number; side: number; gap: number }) {
   const ROW = 58;
+  const left = side + gap; // 그림 왼쪽 끝 (화면 좌표)
   const sorted = notes
-    .map((n) => ({
-      ...n,
-      // 버튼의 왼쪽 가운데 (화면 좌표)
-      ax: side + gap + n.target.x * scale - 4,
-      ay: (n.target.y + n.target.h / 2) * scale,
-    }))
-    .sort((a, b) => a.ay - b.ay);
+    .map((n) => {
+      if (n.enter?.from === "bottom") {
+        // 버튼 아래 가운데로 들어간다: 설명은 버튼보다 아래에
+        const ax = left + (n.target.x + n.enter.x) * scale;
+        const ay = (n.target.y + n.target.h) * scale + 6;
+        return { ...n, ax, ay, want: ay + 26 };
+      }
+      // 버튼 왼쪽 가운데로 들어간다
+      const ax = left + n.target.x * scale - 6;
+      const ay = (n.target.y + n.target.h / 2) * scale;
+      return { ...n, ax, ay, want: ay };
+    })
+    .sort((a, b) => a.want - b.want);
   // 설명끼리 겹치지 않게 아래로 밀기
   const placed: (typeof sorted[number] & { ly: number })[] = [];
   for (const n of sorted) {
     const before = placed.at(-1);
-    placed.push({ ...n, ly: Math.max(n.ay, before ? before.ly + ROW : 22, 22) });
+    placed.push({ ...n, ly: Math.max(n.want, before ? before.ly + ROW : 22, 22) });
   }
   const height = Math.max(OV_H * scale, (placed.at(-1)?.ly ?? 0) + 30);
+  const r = 14; // 꺾이는 곳 둥글게
+  const pathOf = (n: (typeof placed)[number]) =>
+    n.enter?.from === "bottom"
+      ? // 옆으로 가다가 둥글게 꺾어서 위로 → 버튼 아래
+        `M ${side + 4} ${n.ly} H ${n.ax - r} Q ${n.ax} ${n.ly} ${n.ax} ${n.ly - r} V ${n.ay}`
+      : `M ${side + 4} ${n.ly} C ${side + gap} ${n.ly}, ${n.ax - 40} ${n.ay}, ${n.ax} ${n.ay}`;
+
   return (
     <>
-      <svg className="pointer-events-none absolute top-0 left-0 z-10 overflow-visible" width={side + gap + OV_W * scale} height={height} aria-hidden>
+      <svg className="pointer-events-none absolute top-0 left-0 z-10 overflow-visible" width={left + OV_W * scale} height={height} aria-hidden>
         <defs>
           <marker id="side-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="#00d936" />
+            <path d="M0 0 L10 5 L0 10 z" fill="#ffffff" />
           </marker>
         </defs>
         {placed.map((n, i) => (
           <g key={i}>
-            <circle cx={side + 4} cy={n.ly} r="3.5" fill="#00d936" />
-            <path
-              d={`M ${side + 4} ${n.ly} C ${side + gap} ${n.ly}, ${n.ax - 40} ${n.ay}, ${n.ax} ${n.ay}`}
-              fill="none"
-              stroke="#00d936"
-              strokeWidth="1.8"
-              markerEnd="url(#side-arrow)"
-            />
+            {/* 잘 보이게 검은 테두리를 먼저 깔고 흰 선 */}
+            <path d={pathOf(n)} fill="none" stroke="rgba(0,0,0,0.65)" strokeWidth="4.5" strokeLinecap="round" />
+            <path d={pathOf(n)} fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#side-arrow)" />
+            <circle cx={side + 4} cy={n.ly} r="4" fill="#ffffff" />
           </g>
         ))}
       </svg>
