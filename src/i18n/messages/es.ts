@@ -378,7 +378,7 @@ const es: Messages = {
     next: "Siguiente",
     start: "Empezar",
     open: "Cómo usar InHub",
-    langHint: "Cambie el idioma con el botón 🌐 de arriba",
+    langHint: "Toque este botón 🌐 para cambiar el idioma",
     slides: [
       { title: "Bienvenido a InHub", body: "Conectamos a los instructores migrantes de Asian Hub con escuelas, bibliotecas e instituciones." },
       { title: "Explore sin preguntas", body: "Toque un tema o un país para ver instructores al instante y solicite una clase cuando le guste uno." },

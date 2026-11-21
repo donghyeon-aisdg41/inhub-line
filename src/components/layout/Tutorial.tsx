@@ -169,20 +169,47 @@ export default function Tutorial() {
 
 /* ---------- 장마다 그림 (실제 화면을 작게 흉내 낸 것) ---------- */
 
+/** 첫 장: 사이트 맨 위 검은 메뉴 줄을 작게 그리고, 🌐 버튼을 화살표로 가리킨다 */
 function Welcome() {
   const { m } = useI18n();
   return (
-    <div className="flex flex-col items-center gap-4">
-      <p className="text-5xl font-extrabold tracking-tight">
-        <span className="text-white">In</span>
-        <span className="text-pink">Hub</span>
-      </p>
-      <div className="flex gap-2">
-        <span className="rounded-full bg-green px-3 py-1.5 text-xs font-bold text-on-brand">{m.home.find.label}</span>
-        <span aria-hidden className="text-lg">🤝</span>
-        <span className="rounded-full bg-orange px-3 py-1.5 text-xs font-bold text-on-brand">{m.home.jobs.label}</span>
+    <div className="flex w-full flex-col gap-1.5">
+      {/* 실제 사이트 위쪽 메뉴 모양 */}
+      <div className="flex items-center justify-between rounded-xl border border-line bg-black px-3 py-2">
+        <span className="text-lg font-extrabold tracking-tight">
+          <span className="text-white">In</span>
+          <span className="text-pink">Hub</span>
+        </span>
+        <span className="flex items-center gap-2 text-[10px] text-ink-muted">
+          <span>{m.nav.findInstructor}</span>
+          <span>{m.nav.findJobs}</span>
+          <span className="relative flex size-8 items-center justify-center rounded-full bg-green/15 text-white">
+            {/* 반짝이는 동그라미: 여기를 누르세요 */}
+            <span aria-hidden className="absolute inset-0 animate-ping rounded-full ring-2 ring-green" />
+            <span aria-hidden className="absolute inset-0 rounded-full ring-2 ring-green" />
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+            </svg>
+          </span>
+        </span>
       </div>
-      <p className="text-center text-xs text-ink-muted">{m.tutorial.langHint}</p>
+
+      {/* 🌐 를 가리키는 화살표 + 설명 */}
+      <div className="flex flex-col items-end pe-1.5 text-green">
+        <svg viewBox="0 0 24 24" className="size-7 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+          <path d="M12 20V5M5 11l7-7 7 7" />
+        </svg>
+        <span className="max-w-[85%] rounded-xl bg-green px-3 py-1.5 text-end text-xs leading-snug font-bold text-on-brand">
+          {m.tutorial.langHint}
+        </span>
+      </div>
+
+      <div className="mt-2 flex justify-center gap-2">
+        <span className="rounded-full bg-green/20 px-3 py-1 text-[11px] font-bold text-green">{m.home.find.label}</span>
+        <span aria-hidden className="text-base">🤝</span>
+        <span className="rounded-full bg-orange/20 px-3 py-1 text-[11px] font-bold text-orange">{m.home.jobs.label}</span>
+      </div>
     </div>
   );
 }

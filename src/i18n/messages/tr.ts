@@ -378,7 +378,7 @@ const tr: Messages = {
     next: "İleri",
     start: "Başla",
     open: "Nasıl kullanılır",
-    langHint: "Dili üstteki 🌐 düğmesiyle değiştirin",
+    langHint: "Dili değiştirmek için bu 🌐 düğmesine dokunun",
     slides: [
       { title: "InHub’a hoş geldiniz", body: "Asian Hub’ın göçmen eğitmenlerini okul, kütüphane ve kurumlarla buluşturuyoruz." },
       { title: "Soru sormadan göz atın", body: "Eğitmenleri hemen görmek için alan veya ülkeye dokunun, beğendiğinizde doğrudan ders talep edin." },
