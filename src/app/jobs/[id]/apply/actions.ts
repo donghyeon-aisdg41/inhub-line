@@ -2,8 +2,9 @@
 
 // 일자리 지원 저장 (로그인 없음). 방문자는 등록만 할 수 있고 다시 읽을 수 없어서 .insert() 뒤에 .select() 를 붙이지 않는다.
 import { redirect } from "next/navigation";
-import { COUNTRIES, valuesOf } from "@/lib/constants/options";
+import { COUNTRIES, labelOf, valuesOf } from "@/lib/constants/options";
 import { isUuid } from "@/lib/data/instructors";
+import { notifyAdmin } from "@/lib/notify";
 import { isValidPhone, normalizePhone } from "@/lib/phone";
 import { isCooldownError, isDuplicateError, looksLikeSpam } from "@/lib/spam";
 import { createClient } from "@/lib/supabase/server";
@@ -83,6 +84,18 @@ async function tryApply(formData: FormData): Promise<ApplyFormState> {
     console.error("지원 저장 실패", error);
     return { error: "지원을 저장하지 못했어요. 잠시 뒤에 다시 시도해 주세요.", values: v };
   }
+
+  // 메일에 공고 제목을 넣으려고 읽는다 (공개된 공고라 방문자도 읽을 수 있다)
+  const { data: job } = await supabase.from("job_posts").select("title").eq("id", jobId).maybeSingle();
+  notifyAdmin({
+    subject: `[InHub] 새 지원자: ${v.applicant_name}`,
+    rows: [
+      ["지원자", v.applicant_name],
+      ["국적", labelOf(COUNTRIES, v.nationality)],
+      ["지원한 공고", job?.title ?? "–"],
+    ],
+    link: { label: "관리자 화면에서 확인하기", path: `/admin/applications?job=${jobId}&status=received` },
+  });
 
   redirect(DONE_PATH);
 }
