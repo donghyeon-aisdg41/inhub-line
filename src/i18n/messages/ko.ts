@@ -226,6 +226,18 @@ const ko = {
     filters: { field: "분야", country: "나라", target: "대상", region: "지역" },
   },
   request: {
+    direct: {
+      intro: "{name} 강사에게 바로 요청해요. 확인 후 아시안허브가 연락드려요.",
+      infoTitle: "수업 정보",
+      infoHint: "아는 만큼만 골라 주세요. 비워 둬도 괜찮아요.",
+      date: "희망 날짜",
+      time: "희망 시간",
+      flexible: "아직 미정이에요 / 협의 가능해요",
+      headcount: "예상 인원",
+      region: "수업 지역",
+      target: "수업 대상",
+      none: "고르지 않음",
+    },
     metaTitle: "강의 요청",
     loading: "요청서를 준비하는 중…",
     incompleteTitle: "수업 정보를 먼저 알려 주세요",

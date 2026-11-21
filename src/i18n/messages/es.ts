@@ -197,6 +197,18 @@ const es: Messages = {
     filters: { field: "Tema", country: "País", target: "Público", region: "Región" },
   },
   request: {
+    direct: {
+      intro: "Está enviando una solicitud a {name}. Asian Hub la revisará y le contactará.",
+      infoTitle: "Información de la clase",
+      infoHint: "Rellene solo lo que sepa. Puede dejarlo vacío.",
+      date: "Fecha preferida",
+      time: "Hora preferida",
+      flexible: "Aún sin decidir / flexible",
+      headcount: "Número aproximado de personas",
+      region: "Región",
+      target: "Público",
+      none: "Sin seleccionar",
+    },
     metaTitle: "Solicitud de clase",
     loading: "Preparando la solicitud…",
     incompleteTitle: "Primero cuéntenos sobre la clase",

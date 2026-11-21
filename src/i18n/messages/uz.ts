@@ -197,6 +197,18 @@ const uz: Messages = {
     filters: { field: "Yoʻnalish", country: "Mamlakat", target: "Tinglovchilar", region: "Hudud" },
   },
   request: {
+    direct: {
+      intro: "Siz {name} oʻqituvchiga toʻgʻridan-toʻgʻri soʻrov yuboryapsiz. Asian Hub tekshirib, bogʻlanadi.",
+      infoTitle: "Dars haqida",
+      infoHint: "Bilganingizcha tanlang. Boʻsh qoldirsa ham boʻladi.",
+      date: "Istalgan sana",
+      time: "Istalgan vaqt",
+      flexible: "Hali nomaʼlum / kelishsa boʻladi",
+      headcount: "Taxminiy odamlar soni",
+      region: "Hudud",
+      target: "Tinglovchilar",
+      none: "Tanlanmagan",
+    },
     metaTitle: "Darsga soʻrov",
     loading: "Soʻrov shakli tayyorlanmoqda…",
     incompleteTitle: "Avval dars haqida maʼlumot bering",

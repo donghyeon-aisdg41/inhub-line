@@ -197,6 +197,18 @@ const ar: Messages = {
     filters: { field: "المجال", country: "البلد", target: "الفئة", region: "المنطقة" },
   },
   request: {
+    direct: {
+      intro: "أنت ترسل طلبًا مباشرًا إلى المدرّس {name}. ستراجعه Asian Hub وتتواصل معك.",
+      infoTitle: "معلومات الدرس",
+      infoHint: "املأ ما تعرفه فقط، ويمكن تركه فارغًا.",
+      date: "التاريخ المفضّل",
+      time: "الوقت المفضّل",
+      flexible: "لم يُحدَّد بعد / قابل للتفاوض",
+      headcount: "العدد المتوقع",
+      region: "المنطقة",
+      target: "الفئة",
+      none: "بدون اختيار",
+    },
     metaTitle: "طلب درس",
     loading: "جارٍ تجهيز نموذج الطلب…",
     incompleteTitle: "أخبرنا بمعلومات الدرس أولًا",

@@ -1,5 +1,7 @@
-// 강의 요청 폼: 강사 상세에서 '이 강사에게 요청하기'로 들어온다. 질문 답변과 강사 정보가 자동으로 넘어온다.
+// 강의 요청 폼: 강사 상세에서 '이 강사에게 강의 요청하기'로 들어온다.
+//   맞춤 질문을 거쳐 왔으면 답변이 자동으로 넘어오고, 질문 없이 바로 왔으면(바로 요청) 수업 정보를 아는 만큼만 적는다.
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense, type ReactNode } from "react";
 import RequestForm from "./RequestForm";
 import { ButtonLink } from "@/components/ui/Button";
@@ -11,6 +13,8 @@ import { getPublicInstructor } from "@/lib/data/public-instructors";
 import { formatDate } from "@/lib/dates";
 import { answersToQuery, isComplete, parseAnswers, type FindAnswers } from "@/lib/find-answers";
 import { formStartedAt } from "@/lib/spam-fields";
+import { nameInitial } from "@/lib/initial";
+import { photoUrl } from "@/lib/photos";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { m } = await getI18n();
@@ -41,6 +45,40 @@ async function RequestContent({ answers, instructorId }: { answers: FindAnswers;
   const date = (d: string) => formatDate(d, INTL_LOCALE[locale]);
 
   if (!isComplete(answers)) {
+    // 바로 요청: 강사 상세에서 질문 없이 왔을 때
+    const direct = instructorId ? await getPublicInstructor(instructorId) : null;
+    if (direct) {
+      const src = photoUrl(direct.photo_path);
+      return (
+        <>
+          <section className="flex flex-col gap-1">
+            <h1 className="text-2xl font-bold">{t.title}</h1>
+            <p className="text-base text-ink-muted">{fmt(t.direct.intro, { name: direct.nickname })}</p>
+          </section>
+          <Link
+            href={`/instructors/${direct.id}`}
+            className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:border-brand"
+          >
+            <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-raised">
+              {src ? (
+                <Image src={src} alt="" fill sizes="56px" className="object-cover" />
+              ) : (
+                <span className="flex size-full items-center justify-center text-xl font-bold text-ink-muted">
+                  {nameInitial(direct.nickname)}
+                </span>
+              )}
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="text-sm text-ink-muted">{t.rows.instructor}</span>
+              <span className="truncate font-bold">
+                {direct.nickname} ({optionName(o.countries, direct.nationality)})
+              </span>
+            </span>
+          </Link>
+          <RequestForm answersQuery="" instructorId={direct.id} startedAt={formStartedAt()} direct />
+        </>
+      );
+    }
     return (
       <Card className="flex flex-col items-start gap-4">
         <h1 className="text-xl font-bold">{t.incompleteTitle}</h1>

@@ -150,11 +150,11 @@ async function InstructorDetail({ id, query }: { id: string; query: Record<strin
       )}
 
       <div className="sticky bottom-4 flex flex-col gap-2">
-        <ButtonLink href={fromFind ? requestHref : `/find`} size="lg" full className="shadow-lg">
-          {fromFind ? t.requestThis : t.requestViaFind}
+        {/* 맞춤 질문을 거쳐 왔으면 답변을 들고, 아니면 질문 없이 바로 요청서로 */}
+        <ButtonLink href={requestHref} size="lg" full className="shadow-lg">
+          {t.requestThis}
         </ButtonLink>
       </div>
-      {!fromFind && <p className="-mt-3 text-center text-sm text-ink-muted">{t.requestHint}</p>}
     </>
   );
 }
