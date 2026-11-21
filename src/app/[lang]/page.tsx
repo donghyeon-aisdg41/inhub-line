@@ -1,6 +1,8 @@
-// 메인: 소개 문구 + 기관용(초록)·강사용(주황) 입구 카드 + 수업 현장 + 아시안허브 소개(ABOUT) + 문의
+// 메인: 소개 문구 + 기관용(초록)·강사용(주황) 입구 카드 + 둘러보기(분야·나라·추천 강사·수업 현장) + 아시안허브 소개(ABOUT) + 문의
 // 디자인: 조원 'inhub 중간체크' 메인 화면
+import { Suspense } from "react";
 import Link from "@/i18n/Link";
+import { ActivityRow, FieldGrid, InstructorRows, RowSkeleton } from "./HomeBrowse";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { SITE_CONTACT } from "@/lib/constants/site";
@@ -66,22 +68,15 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-4 pt-4">
-        <Link
-          href="/activities"
-          className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 hover:border-green"
-        >
-          <span className="flex flex-col gap-0.5">
-            <span className="text-xs font-bold text-green">{h.activitiesLabel}</span>
-            <span className="font-bold">{h.activitiesTitle}</span>
-          </span>
-          <span
-            aria-hidden
-            className="text-xl text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-green rtl:-scale-x-100"
-          >
-            →
-          </span>
-        </Link>
+      <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-10 px-4 pt-4">
+        {/* 질문 없이 바로 둘러보기 (숨고 첫 화면 참고) */}
+        <FieldGrid />
+        <Suspense fallback={<RowSkeleton />}>
+          <InstructorRows />
+        </Suspense>
+        <Suspense fallback={<RowSkeleton />}>
+          <ActivityRow />
+        </Suspense>
 
         <section className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6" aria-labelledby="about-title">
           <div className="flex flex-col gap-2">
