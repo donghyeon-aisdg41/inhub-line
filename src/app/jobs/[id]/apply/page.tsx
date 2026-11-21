@@ -7,6 +7,7 @@ import ApplyForm from "./ApplyForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { REGIONS, labelOf } from "@/lib/constants/options";
 import { formatDate } from "@/lib/dates";
+import { formStartedAt } from "@/lib/spam-fields";
 import { getJobForBoard } from "../../data";
 
 export const metadata: Metadata = { title: "지원하기" };
@@ -61,7 +62,8 @@ async function Apply({ id }: { id: string }) {
             아래 내용을 써 주세요. 결과는 사이트에 나오지 않고, <span className="font-bold">아시안허브가 전화로 연락</span>
             드려요.
           </p>
-          <ApplyForm jobId={job.id} />
+          {/* 폼을 만든 시각을 서버가 적어 준다 (스팸 방지). 이 화면은 요청마다 새로 그려진다. */}
+          <ApplyForm jobId={job.id} startedAt={formStartedAt()} />
         </>
       )}
     </>

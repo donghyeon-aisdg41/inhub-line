@@ -2,7 +2,7 @@
 
 // 지원 폼: 이름, 전화번호, 국적, 한 줄 메시지, 개인정보 동의
 import Link from "next/link";
-import { memo, useActionState } from "react";
+import { useActionState } from "react";
 import { applyToJob, type ApplyFormState } from "./actions";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Choice";
@@ -12,11 +12,14 @@ import { SpamGuard } from "@/components/ui/SpamGuard";
 import { COUNTRIES } from "@/lib/constants/options";
 import { useFieldErrors } from "@/lib/useFieldErrors";
 
-// 공용 SpamGuard 는 다시 그려질 때 '폼을 연 시간' 숨김 칸이 비워진다.
-// memo 로 감싸서 처음 한 번만 그리게 하고, 아래 key 로 다시 만드는 부분 밖에 둬서 오류 뒤 다시 제출해도 시간이 유지된다.
-const StableSpamGuard = memo(SpamGuard);
-
-export default function ApplyForm({ jobId }: { jobId: string }) {
+export default function ApplyForm({
+  jobId,
+  startedAt,
+}: {
+  jobId: string;
+  /** 서버가 폼을 만든 시각 (스팸 방지용). 자바스크립트가 늦게 떠도 값이 들어가게 서버에서 넘긴다. */
+  startedAt: number;
+}) {
   const [state, formAction, pending] = useActionState<ApplyFormState, FormData>(applyToJob, {});
   const v = state.values;
   const attempt = state.attempt ?? 0;
@@ -25,7 +28,7 @@ export default function ApplyForm({ jobId }: { jobId: string }) {
   return (
     <form action={formAction} onChange={onChange} className="relative" noValidate>
       <input type="hidden" name="job_post_id" value={jobId} />
-      <StableSpamGuard />
+      <SpamGuard startedAt={startedAt} />
 
       {/* 제출할 때마다 key 가 바뀌어서 입력칸이 서버가 돌려준 값으로 다시 채워진다 */}
       <div key={attempt} className="flex flex-col gap-6">
