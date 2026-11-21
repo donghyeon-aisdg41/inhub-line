@@ -52,11 +52,13 @@ const fil: Messages = {
     activitiesTitle: "Tingnan ang mga larawan at review ng mga klaseng itinuro ng aming mga instruktor",
     aboutTitle: "Tungkol sa Asian Hub",
     aboutBody:
-      "Ang Asian Hub ay isang social enterprise para sa multikultural na komunidad na itinatag noong 2013. Itinuturing naming lakas ang wika at kultura ng mga migrante, at tinutulungan namin silang umunlad bilang propesyonal sa Korea sa pamamagitan ng edukasyon at trabaho. Ipinagpapatuloy ng InHub ang mga pagpapahalagang ito sa pag-uugnay ng mga migrante at institusyong pang-edukasyon.",
+      "Ang Asian Hub ay isang kumpanyang dalubhasa sa nilalaman ng multicultural na edukasyon, na itinatag noong 2013.\n\nTinuturuan at sinusuportahan namin ang mga migranteng kababaihan na gawing propesyon ang sarili nilang wika at karanasang pangkultura, upang maging eksperto sila sa iba't ibang larangan: multicultural instructor, bilingual instructor, tagasalin at interpreter, manunulat ng picture book, at iba pa.\n\nNakikipagtulungan din kami sa mga paaralan, ahensya ng gobyerno, family center at aklatan para magpatakbo ng mga programa sa edukasyon tungkol sa pagkakaiba-iba ng kultura at sa mga kultura ng mundo, at ikinokonekta namin ang mga migranteng eksperto sa mga lugar ng pag-aaral.\n\nIsang lugar kung saan nagiging edukasyon ang iba't ibang kultura, at nagiging kadalubhasaan para sa lipunan ang iba't ibang karanasan. Kasama ninyo ang Asian Hub.",
+    aboutTilesTitle: "Mga pangunahing gawain",
     aboutTiles: [
-      { title: "Paghubog ng migranteng eksperto", body: "Suporta sa mga instruktor at may-akda ng picture book na gumagamit ng sariling wika at kultura" },
-      { title: "Multikultural na edukasyon", body: "Pag-uugnay sa after-school na klase, multikultural na festival at iba pa" },
-      { title: "Interpretasyon at pagsasalin", body: "Serbisyo ng interpretasyon at pagsasalin kasama ang mga migranteng eksperto" },
+      { title: "Pagsasanay ng migranteng eksperto", body: "Pagsasanay ng multicultural instructor, bilingual instructor, tagasalin at interpreter, at manunulat ng picture book" },
+      { title: "Edukasyon sa pagkakaiba-iba ng kultura", body: "Mga programang pang-edukasyon at karanasan kasama ang mga paaralan, ahensya ng gobyerno, aklatan at family center" },
+      { title: "Pagsasalin at interpretasyon", body: "Propesyonal na pagsasalin kasama ang mga migranteng eksperto sa iba't ibang wika" },
+      { title: "Multicultural na nilalaman at paglalathala", body: "Mga picture book sa maraming wika, materyales sa pagtuturo at nilalaman tungkol sa pagkakaiba-iba ng kultura" },
     ],
     homepage: "Website ng Asian Hub (asianhub.kr)",
     contact: "Gusto mong magparehistro bilang instruktor o may tanong? Kontakin ang Asian Hub",

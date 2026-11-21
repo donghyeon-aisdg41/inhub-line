@@ -52,11 +52,13 @@ const vi: Messages = {
     activitiesTitle: "Xem trước ảnh và nhận xét về các lớp học giảng viên đã dạy",
     aboutTitle: "Giới thiệu Asian Hub",
     aboutBody:
-      "Asian Hub là doanh nghiệp xã hội chuyên về đa văn hóa, thành lập năm 2013. Chúng tôi xem ngôn ngữ và văn hóa của người di trú là thế mạnh, và hỗ trợ họ phát triển thành chuyên gia tại Hàn Quốc thông qua giáo dục và việc làm. InHub tiếp nối giá trị đó, kết nối người di trú với các cơ sở giáo dục để cùng nhau phát triển.",
+      "Asian Hub là doanh nghiệp chuyên về nội dung giáo dục đa văn hóa, thành lập năm 2013.\n\nChúng tôi đào tạo và hỗ trợ phụ nữ di cư phát triển ngôn ngữ và trải nghiệm văn hóa của bản thân thành chuyên môn, để trở thành chuyên gia trong nhiều lĩnh vực như giảng viên đa văn hóa, giảng viên song ngữ, biên phiên dịch viên, tác giả sách tranh.\n\nNgoài ra, chúng tôi hợp tác với trường học, cơ quan công, trung tâm gia đình, thư viện để tổ chức các chương trình giáo dục đa dạng văn hóa và trải nghiệm văn hóa thế giới, đồng thời kết nối chuyên gia di cư với môi trường giáo dục.\n\nNơi những nền văn hóa khác nhau trở thành bài học, và những trải nghiệm đa dạng trở thành chuyên môn cho xã hội. Asian Hub luôn đồng hành cùng bạn.",
+    aboutTilesTitle: "Hoạt động chính",
     aboutTiles: [
-      { title: "Đào tạo chuyên gia di trú", body: "Hỗ trợ giảng viên và tác giả sách tranh phát huy tiếng mẹ đẻ và văn hóa" },
-      { title: "Kết nối giáo dục đa văn hóa", body: "Kết nối lớp học sau giờ học, lễ hội đa văn hóa và nhiều hoạt động khác" },
-      { title: "Phiên dịch · Biên dịch", body: "Dịch vụ phiên dịch, biên dịch cùng chuyên gia di trú" },
+      { title: "Đào tạo chuyên gia di cư", body: "Đào tạo giảng viên đa văn hóa, giảng viên song ngữ, biên phiên dịch viên và tác giả sách tranh" },
+      { title: "Giáo dục đa dạng văn hóa", body: "Chương trình giáo dục và trải nghiệm phối hợp với trường học, cơ quan công, thư viện, trung tâm gia đình" },
+      { title: "Dịch vụ biên phiên dịch", body: "Biên phiên dịch chuyên nghiệp cùng chuyên gia di cư thuộc nhiều ngôn ngữ" },
+      { title: "Nội dung đa văn hóa và xuất bản", body: "Phát triển sách tranh đa ngôn ngữ, giáo trình và nội dung đa dạng văn hóa" },
     ],
     homepage: "Trang web Asian Hub (asianhub.kr)",
     contact: "Muốn đăng ký làm giảng viên hoặc có thắc mắc? Hãy liên hệ Asian Hub",

@@ -52,11 +52,13 @@ const uz: Messages = {
     activitiesTitle: "Oʻqituvchilarimiz oʻtgan darslarni rasm va fikrlar orqali koʻring",
     aboutTitle: "Asian Hub haqida",
     aboutBody:
-      "Asian Hub — 2013-yilda tashkil etilgan koʻp madaniyatlilik boʻyicha ijtimoiy korxona. Biz migrantlarning tili va madaniyatini kuch deb bilamiz hamda taʼlim va ish orqali ularning Koreyada mutaxassis boʻlib oʻsishini qoʻllab-quvvatlaymiz. InHub bu qadriyatlarni davom ettirib, migrantlarni taʼlim muassasalari bilan bogʻlaydi.",
+      "Asian Hub — 2013-yilda tashkil etilgan, koʻp madaniyatli taʼlim kontentiga ixtisoslashgan kompaniya.\n\nBiz migrant ayollarga oʻz tili va madaniy tajribasini kasbiy mahoratga aylantirib, koʻp madaniyatli taʼlim oʻqituvchisi, ikki tilli oʻqituvchi, tarjimon, rasmli kitob muallifi kabi turli sohalarda mutaxassis boʻlib yetishishlari uchun taʼlim va koʻmak beramiz.\n\nShuningdek, maktablar, davlat muassasalari, oila markazlari va kutubxonalar bilan hamkorlikda madaniy xilma-xillik taʼlimi va jahon madaniyati bilan tanishtirish dasturlarini oʻtkazamiz hamda migrant mutaxassislarni taʼlim muassasalari bilan bogʻlaymiz.\n\nTurli madaniyatlar taʼlimga, xilma-xil tajribalar esa jamiyat uchun mahoratga aylanadigan joy. Asian Hub siz bilan birga.",
+    aboutTilesTitle: "Asosiy faoliyatimiz",
     aboutTiles: [
-      { title: "Migrant mutaxassislarni tayyorlash", body: "Ona tili va madaniyatidan foydalanadigan oʻqituvchi va rasmli kitob mualliflarini qoʻllab-quvvatlash" },
-      { title: "Koʻp madaniyatli taʼlim", body: "Darsdan keyingi mashgʻulotlar, koʻp madaniyatli festivallar va boshqalar bilan bogʻlash" },
-      { title: "Ogʻzaki va yozma tarjima", body: "Migrant mutaxassislar bilan tarjima xizmatlari" },
+      { title: "Migrant mutaxassislarni tayyorlash", body: "Koʻp madaniyatli oʻqituvchi, ikki tilli oʻqituvchi, tarjimon va rasmli kitob mualliflarini tayyorlash" },
+      { title: "Madaniy xilma-xillik taʼlimi", body: "Maktablar, davlat muassasalari, kutubxonalar va oila markazlari bilan taʼlim va amaliy dasturlar" },
+      { title: "Tarjima xizmatlari", body: "Turli tillardagi migrant mutaxassislar bilan professional ogʻzaki va yozma tarjima" },
+      { title: "Koʻp madaniyatli kontent va nashriyot", body: "Koʻp tilli rasmli kitoblar, oʻquv materiallari va madaniy xilma-xillik kontentini yaratish" },
     ],
     homepage: "Asian Hub sayti (asianhub.kr)",
     contact: "Oʻqituvchi boʻlib roʻyxatdan oʻtmoqchimisiz yoki savolingiz bormi? Asian Hub bilan bogʻlaning",

@@ -52,11 +52,13 @@ const tr: Messages = {
     activitiesTitle: "Eğitmenlerimizin verdiği dersleri fotoğraf ve yorumlarla görün",
     aboutTitle: "Asian Hub hakkında",
     aboutBody:
-      "Asian Hub, 2013'te kurulan çok kültürlülük alanında uzman bir sosyal girişimdir. Göçmenlerin dil ve kültür çeşitliliğini bir güç olarak görür, eğitim ve istihdam yoluyla Kore'de uzman olarak gelişmelerini destekleriz. InHub bu değerleri sürdürerek göçmenleri eğitim kurumlarıyla buluşturur ve birlikte büyüme fırsatları yaratır.",
+      "Asian Hub, 2013'te kurulan ve çok kültürlü eğitim içeriklerinde uzmanlaşmış bir şirkettir.\n\nGöçmen kadınların kendi dillerini ve kültürel deneyimlerini mesleki uzmanlığa dönüştürmeleri ve çok kültürlü eğitmen, iki dilli eğitmen, çevirmen, resimli kitap yazarı gibi farklı alanlarda uzman olarak gelişmeleri için eğitim ve destek veriyoruz.\n\nAyrıca okullar, kamu kurumları, aile merkezleri ve kütüphanelerle iş birliği yaparak kültürel çeşitlilik eğitimi ve dünya kültürlerini tanıma programları düzenliyor, göçmen uzmanları eğitim ortamlarıyla buluşturuyoruz.\n\nFarklı kültürlerin eğitime, çeşitli deneyimlerin topluma uzmanlık olarak dönüştüğü yer. Asian Hub yanınızda.",
+    aboutTilesTitle: "Başlıca faaliyetlerimiz",
     aboutTiles: [
-      { title: "Göçmen uzman yetiştirme", body: "Ana dilini ve kültürünü kullanan eğitmen ve resimli kitap yazarlarına destek" },
-      { title: "Çok kültürlü eğitim", body: "Okul sonrası dersler, çok kültürlü festivaller ve daha fazlasıyla bağlantı" },
-      { title: "Tercümanlık ve çeviri", body: "Göçmen uzmanlarla tercümanlık ve çeviri hizmetleri" },
+      { title: "Göçmen uzman yetiştirme", body: "Çok kültürlü eğitmen, iki dilli eğitmen, çevirmen ve resimli kitap yazarı yetiştirme" },
+      { title: "Kültürel çeşitlilik eğitimi", body: "Okullar, kamu kurumları, kütüphaneler ve aile merkezleriyle eğitim ve deneyim programları" },
+      { title: "Çeviri hizmetleri", body: "Farklı dillerden göçmen uzmanlarla profesyonel sözlü ve yazılı çeviri" },
+      { title: "Çok kültürlü içerik ve yayıncılık", body: "Çok dilli resimli kitaplar, ders materyalleri ve kültürel çeşitlilik içerikleri geliştirme" },
     ],
     homepage: "Asian Hub web sitesi (asianhub.kr)",
     contact: "Eğitmen olarak kaydolmak ya da soru sormak mı istiyorsunuz? Asian Hub ile iletişime geçin",
