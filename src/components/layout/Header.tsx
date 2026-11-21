@@ -10,7 +10,7 @@ import Link from "@/i18n/Link";
 import { cn } from "@/lib/cn";
 
 const NAV = [
-  { href: "/find", key: "findInstructor", match: ["/find", "/request", "/instructors", "/activities"], on: "text-green bg-[#12301b]", hover: "hover:text-green" },
+  { href: "/instructors", key: "findInstructor", match: ["/find", "/request", "/instructors", "/activities"], on: "text-green bg-[#12301b]", hover: "hover:text-green" },
   { href: "/jobs", key: "findJobs", match: ["/jobs"], on: "text-orange bg-[#382510]", hover: "hover:text-orange" },
 ] as const;
 
