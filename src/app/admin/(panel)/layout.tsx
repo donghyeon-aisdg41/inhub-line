@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/admin/actions";
 import AdminNav from "./AdminNav";
@@ -14,11 +15,16 @@ export default function AdminPanelLayout({ children }: LayoutProps<"/admin">) {
       <div className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-screen-lg items-center justify-between gap-2 px-4 pt-3">
           <p className="text-sm font-bold text-ink-muted">관리자 페이지</p>
-          <form action={logout}>
-            <button type="submit" className="rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted hover:bg-canvas">
-              로그아웃
-            </button>
-          </form>
+          <div className="flex items-center gap-1">
+            <Link href="/admin/account" className="rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted hover:bg-canvas">
+              내 계정
+            </Link>
+            <form action={logout}>
+              <button type="submit" className="rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted hover:bg-canvas">
+                로그아웃
+              </button>
+            </form>
+          </div>
         </div>
         <AdminNav />
       </div>

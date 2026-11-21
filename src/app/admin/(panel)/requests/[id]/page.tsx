@@ -90,7 +90,7 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
           </Row>
           <Row label="6. 일시">{schedule || "–"}</Row>
           <Row label="7. 수업 형태">{r.class_format ? labelOf(CLASS_FORMATS, r.class_format) : "–"}</Row>
-          <Row label="8. 예산">
+          <Row label="8. 강사료">
             {r.budget_range ? labelOf(BUDGET_RANGES, r.budget_range) : "–"}
             {r.includes_material_cost && " (재료비 포함)"}
           </Row>
