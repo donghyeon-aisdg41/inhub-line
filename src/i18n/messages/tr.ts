@@ -197,6 +197,18 @@ const tr: Messages = {
     filters: { field: "Alan", country: "Ülke", target: "Hedef kitle", region: "Bölge" },
   },
   request: {
+    direct: {
+      intro: "{name} adlı eğitmene doğrudan talep gönderiyorsunuz. Asian Hub kontrol edip size ulaşacak.",
+      infoTitle: "Ders bilgileri",
+      infoHint: "Yalnızca bildiklerinizi seçin. Boş bırakabilirsiniz.",
+      date: "Tercih edilen tarih",
+      time: "Tercih edilen saat",
+      flexible: "Henüz belli değil / esnek",
+      headcount: "Tahmini kişi sayısı",
+      region: "Bölge",
+      target: "Hedef kitle",
+      none: "Seçilmedi",
+    },
     metaTitle: "Ders talebi",
     loading: "Talep formu hazırlanıyor…",
     incompleteTitle: "Önce ders bilgilerini paylaşın",

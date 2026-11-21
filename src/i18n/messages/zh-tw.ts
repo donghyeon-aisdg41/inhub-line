@@ -197,6 +197,18 @@ const zhTw: Messages = {
     filters: { field: "領域", country: "國家", target: "對象", region: "地區" },
   },
   request: {
+    direct: {
+      intro: "直接向 {name} 講師送出申請。Asian Hub 確認後會聯絡您。",
+      infoTitle: "課程資訊",
+      infoHint: "知道多少填多少，也可以不填。",
+      date: "希望日期",
+      time: "希望時間",
+      flexible: "尚未決定／可以討論",
+      headcount: "預計人數",
+      region: "上課地區",
+      target: "上課對象",
+      none: "不選擇",
+    },
     metaTitle: "課程申請",
     loading: "正在準備申請表…",
     incompleteTitle: "請先告訴我們課程資訊",

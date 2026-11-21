@@ -210,6 +210,18 @@ const en: Messages = {
     filters: { field: "Field", country: "Country", target: "Audience", region: "Region" },
   },
   request: {
+    direct: {
+      intro: "You’re sending a request to {name}. Asian Hub will check it and contact you.",
+      infoTitle: "Class information",
+      infoHint: "Fill in only what you know. You can leave these empty.",
+      date: "Preferred date",
+      time: "Preferred time",
+      flexible: "Not decided yet / flexible",
+      headcount: "Expected group size",
+      region: "Region",
+      target: "Audience",
+      none: "Not selected",
+    },
     metaTitle: "Class request",
     loading: "Preparing the request form…",
     incompleteTitle: "Please tell us about the class first",

@@ -197,6 +197,18 @@ const zh: Messages = {
     filters: { field: "领域", country: "国家", target: "对象", region: "地区" },
   },
   request: {
+    direct: {
+      intro: "直接向 {name} 讲师提交申请。Asian Hub 确认后会联系您。",
+      infoTitle: "课程信息",
+      infoHint: "知道多少填多少，也可以不填。",
+      date: "希望日期",
+      time: "希望时间",
+      flexible: "尚未确定 / 可以商量",
+      headcount: "预计人数",
+      region: "上课地区",
+      target: "上课对象",
+      none: "不选择",
+    },
     metaTitle: "课程申请",
     loading: "正在准备申请表…",
     incompleteTitle: "请先告诉我们课程信息",

@@ -197,6 +197,18 @@ const fil: Messages = {
     filters: { field: "Paksa", country: "Bansa", target: "Mag-aaral", region: "Lugar" },
   },
   request: {
+    direct: {
+      intro: "Direktang humihiling ka kay {name}. Titingnan ito ng Asian Hub at kokontakin ka.",
+      infoTitle: "Impormasyon ng klase",
+      infoHint: "Piliin lang ang alam mo. Puwedeng iwanang blangko.",
+      date: "Gustong petsa",
+      time: "Gustong oras",
+      flexible: "Hindi pa tiyak / puwedeng pag-usapan",
+      headcount: "Tinatayang bilang ng tao",
+      region: "Lugar",
+      target: "Mga mag-aaral",
+      none: "Walang pinili",
+    },
     metaTitle: "Kahilingan ng klase",
     loading: "Inihahanda ang form…",
     incompleteTitle: "Pakisabi muna ang impormasyon ng klase",

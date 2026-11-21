@@ -197,6 +197,18 @@ const ja: Messages = {
     filters: { field: "分野", country: "国", target: "対象", region: "地域" },
   },
   request: {
+    direct: {
+      intro: "{name} 講師に直接依頼します。Asian Hub が確認してご連絡します。",
+      infoTitle: "授業の情報",
+      infoHint: "分かる範囲で選んでください。空欄でも大丈夫です。",
+      date: "希望日",
+      time: "希望時間",
+      flexible: "未定です / 相談可能です",
+      headcount: "予定人数",
+      region: "授業の地域",
+      target: "授業の対象",
+      none: "選ばない",
+    },
     metaTitle: "授業の依頼",
     loading: "依頼フォームを準備しています…",
     incompleteTitle: "先に授業の情報を教えてください",

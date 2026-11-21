@@ -197,6 +197,18 @@ const vi: Messages = {
     filters: { field: "Lĩnh vực", country: "Quốc gia", target: "Đối tượng", region: "Khu vực" },
   },
   request: {
+    direct: {
+      intro: "Bạn đang gửi yêu cầu trực tiếp đến giảng viên {name}. Asian Hub sẽ kiểm tra và liên lạc.",
+      infoTitle: "Thông tin lớp học",
+      infoHint: "Chỉ chọn những gì bạn biết. Có thể để trống.",
+      date: "Ngày mong muốn",
+      time: "Giờ mong muốn",
+      flexible: "Chưa quyết định / có thể thương lượng",
+      headcount: "Số người dự kiến",
+      region: "Khu vực",
+      target: "Đối tượng",
+      none: "Không chọn",
+    },
     metaTitle: "Yêu cầu lớp học",
     loading: "Đang chuẩn bị đơn yêu cầu…",
     incompleteTitle: "Hãy cho biết thông tin lớp học trước",

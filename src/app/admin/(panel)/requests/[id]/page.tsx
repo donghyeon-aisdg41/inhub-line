@@ -80,6 +80,12 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
 
       <Card className="flex flex-col gap-4">
         <h2 className="text-lg font-bold">요청 내용</h2>
+        {/* 강사 상세에서 질문 없이 바로 보낸 요청은 분야·형태·강사료가 비어 있다 */}
+        {r.fields.length === 0 && !r.class_format && !r.budget_range && (
+          <p className="rounded-xl bg-accent-soft px-4 py-3 text-sm text-ink">
+            강사 상세에서 <b>바로 보낸 요청</b>이에요. 비어 있는 수업 정보는 연락할 때 확인해 주세요.
+          </p>
+        )}
         <dl className="grid gap-3">
           <Row label="1. 분야">{labels(FIELDS, r.fields) || "–"}</Row>
           <Row label="2. 국가">{r.country ? labelOf(COUNTRIES, r.country) : "–"}</Row>

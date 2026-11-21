@@ -197,6 +197,18 @@ const ms: Messages = {
     filters: { field: "Bidang", country: "Negara", target: "Sasaran", region: "Kawasan" },
   },
   request: {
+    direct: {
+      intro: "Anda menghantar permohonan terus kepada pengajar {name}. Asian Hub akan menyemak dan menghubungi anda.",
+      infoTitle: "Maklumat kelas",
+      infoHint: "Isi apa yang anda tahu sahaja. Boleh dibiarkan kosong.",
+      date: "Tarikh pilihan",
+      time: "Masa pilihan",
+      flexible: "Belum ditentukan / boleh berbincang",
+      headcount: "Anggaran bilangan peserta",
+      region: "Kawasan",
+      target: "Sasaran",
+      none: "Tidak dipilih",
+    },
     metaTitle: "Permohonan kelas",
     loading: "Menyediakan borang permohonan…",
     incompleteTitle: "Sila beritahu maklumat kelas dahulu",
