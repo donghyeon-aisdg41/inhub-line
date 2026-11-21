@@ -99,15 +99,15 @@ const STEPS: Step[] = [
     check: (f) => (has(f, K.format) ? null : "수업 형태를 골라 주세요."),
   },
   {
-    title: "예산은 어느 정도인가요?",
-    hint: "강사료 기준이에요. 정확하지 않아도 괜찮아요.",
+    title: "강사료 예산은 어느 정도인가요?",
+    hint: "강사에게 드리는 금액이에요. 정확하지 않아도 괜찮아요.",
     body: (a) => (
       <div className="flex flex-col gap-4">
-        <ChoiceGroup name={K.budget} options={BUDGET_RANGES} defaultValue={a.budget} legend="예산" />
-        <Checkbox name={K.material} value="1" defaultChecked={a.material} label="재료비도 이 예산에 포함돼요" />
+        <ChoiceGroup name={K.budget} options={BUDGET_RANGES} defaultValue={a.budget} legend="강사료 예산" />
+        <Checkbox name={K.material} value="1" defaultChecked={a.material} label="재료비도 이 금액에 포함돼요" />
       </div>
     ),
-    check: (f) => (has(f, K.budget) ? null : "예산 구간을 골라 주세요."),
+    check: (f) => (has(f, K.budget) ? null : "강사료 구간을 골라 주세요."),
   },
 ];
 

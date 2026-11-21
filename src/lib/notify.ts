@@ -8,15 +8,11 @@
 // 개인정보를 메일 회사(Resend)에 최소한만 보내려고, 메일에는 연락처를 넣지 않고 관리자 화면 링크만 넣는다.
 import "server-only";
 import { after } from "next/server";
+import { siteUrl } from "@/lib/site-url";
 
 const RESEND_URL = "https://api.resend.com/emails";
 const DEFAULT_FROM = "InHub 알림 <onboarding@resend.dev>";
 
-/** 사이트 주소 (메일 속 링크용). Vercel 에서는 실제 주소, 내 컴퓨터에서는 localhost */
-export function siteUrl() {
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  return vercel ? `https://${vercel}` : "http://localhost:3000";
-}
 
 type AdminMail = {
   subject: string;

@@ -90,7 +90,7 @@ async function RequestContent({ answers, instructorId }: { answers: FindAnswers;
           <Row label="장소">{[labelOf(REGIONS, answers.region), answers.address].filter(Boolean).join(" · ")}</Row>
           <Row label="일시">{schedule}</Row>
           <Row label="수업 형태">{labelOf(CLASS_FORMATS, answers.format)}</Row>
-          <Row label="예산">
+          <Row label="강사료">
             {labelOf(BUDGET_RANGES, answers.budget)}
             {answers.material && " (재료비 포함)"}
           </Row>
