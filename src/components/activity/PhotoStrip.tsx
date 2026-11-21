@@ -3,9 +3,13 @@
 // 활동 사진 3칸 미리보기. 누르면 사진을 크게 보는 창이 열리고, 옆으로 넘겨 볼 수 있다.
 import Image from "next/image";
 import { useRef } from "react";
+import { useI18n } from "@/i18n/client";
+import { fmt } from "@/i18n/config";
 import { photoUrl } from "@/lib/photos";
 
 export function PhotoStrip({ paths, title }: { paths: string[]; title: string }) {
+  const { m } = useI18n();
+  const t = m.activities;
   const dialog = useRef<HTMLDialogElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const preview = paths.slice(0, 3);
@@ -26,7 +30,7 @@ export function PhotoStrip({ paths, title }: { paths: string[]; title: string })
             type="button"
             onClick={() => open(index)}
             className="relative aspect-square bg-canvas focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
-            aria-label={`${title} 사진 ${index + 1} 크게 보기`}
+            aria-label={fmt(t.photoView, { title, n: index + 1 })}
           >
             <Image src={photoUrl(p)!} alt="" fill sizes="(min-width: 640px) 200px, 33vw" className="object-cover" />
             {index === preview.length - 1 && more > 0 && (
@@ -40,7 +44,7 @@ export function PhotoStrip({ paths, title }: { paths: string[]; title: string })
 
       <dialog
         ref={dialog}
-        aria-label={`${title} 사진`}
+        aria-label={fmt(t.photos, { title })}
         onClick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
@@ -54,18 +58,18 @@ export function PhotoStrip({ paths, title }: { paths: string[]; title: string })
               onClick={() => dialog.current?.close()}
               className="min-h-11 shrink-0 rounded-lg px-3 text-base font-bold hover:bg-white/10"
             >
-              닫기 ✕
+              {t.close}
             </button>
           </div>
           <div ref={scroller} className="flex flex-1 snap-x snap-mandatory overflow-x-auto">
             {paths.map((p, index) => (
               <figure key={p} className="relative flex w-full shrink-0 snap-center flex-col items-center justify-center">
                 <div className="relative h-full w-full">
-                  <Image src={photoUrl(p)!} alt={`${title} 사진 ${index + 1}`} fill sizes="100vw" className="object-contain" />
+                  <Image src={photoUrl(p)!} alt={fmt(t.photoAlt, { title, n: index + 1 })} fill sizes="100vw" className="object-contain" />
                 </div>
                 <figcaption className="py-3 text-sm text-white/70">
                   {index + 1} / {paths.length}
-                  {paths.length > 1 && " · 옆으로 넘겨 보세요"}
+                  {paths.length > 1 && ` · ${t.swipe}`}
                 </figcaption>
               </figure>
             ))}
