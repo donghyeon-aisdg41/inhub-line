@@ -6,11 +6,14 @@ import { daysUntil, todayInSeoul } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import type { JobPost } from "@/types/database";
 
+/** 게시판 걸러 보기. 각 항목은 여러 개를 고를 수 있다 (하나라도 맞으면 보여준다). */
 export type JobBoardFilter = {
-  field?: string;
-  region?: string;
-  target?: string;
+  field: string[];
+  region: string[];
+  target: string[];
 };
+
+export const isFiltered = (f: JobBoardFilter) => f.field.length + f.region.length + f.target.length > 0;
 
 export type BoardJob = JobPost & {
   /** 마감 처리했거나 마감일이 지난 공고 */
@@ -19,11 +22,12 @@ export type BoardJob = JobPost & {
   daysLeft: number | null;
 };
 
-/** 주소(?field=...&region=...)에서 온 값 중 선택지에 있는 값만 남긴다 */
+/** 주소(?field=a&field=b&region=...)에서 온 값 중 선택지에 있는 값만 남긴다 */
 export function parseFilter(params: Record<string, string | string[] | undefined>): JobBoardFilter {
   const pick = (key: string, allowed: string[]) => {
-    const value = params[key];
-    return typeof value === "string" && allowed.includes(value) ? value : undefined;
+    const raw = params[key];
+    const values = raw === undefined ? [] : Array.isArray(raw) ? raw : [raw];
+    return [...new Set(values)].filter((v) => allowed.includes(v));
   };
   return {
     field: pick("field", valuesOf(FIELDS)),
@@ -41,9 +45,10 @@ export async function listJobsForBoard(filter: JobBoardFilter): Promise<BoardJob
     .select("*")
     .eq("is_public", true)
     .order("created_at", { ascending: false });
-  if (filter.field) query = query.contains("fields", [filter.field]);
-  if (filter.target) query = query.contains("targets", [filter.target]);
-  if (filter.region) query = query.eq("region", filter.region);
+  // 고른 것 중 하나라도 겹치면 보여준다
+  if (filter.field.length) query = query.overlaps("fields", filter.field);
+  if (filter.target.length) query = query.overlaps("targets", filter.target);
+  if (filter.region.length) query = query.in("region", filter.region);
 
   const { data, error } = await query;
   if (error) throw new Error(`공고 목록을 불러오지 못했어요: ${error.message}`);
