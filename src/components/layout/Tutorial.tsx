@@ -335,7 +335,13 @@ function Overview({ onDone }: { onDone: () => void }) {
     };
   }, [onDone]);
 
-  const scale = view.w ? Math.min((view.h - 132) / OV_H, (view.w - 24) / OV_W, 1.25) : 0;
+  // 넓은 화면(PC·태블릿)은 그림 왼쪽 빈 공간에 설명을 쓰고 선으로 잇는다. 휴대폰은 그림 안에 설명.
+  const wide = view.w >= 720;
+  const SIDE = wide ? Math.min(300, Math.max(220, view.w * 0.28)) : 0;
+  const GAPX = wide ? 36 : 0;
+  const scale = view.w
+    ? Math.min((view.h - 132) / OV_H, (view.w - 24 - SIDE - GAPX) / OV_W, wide ? 1.1 : 1.25)
+    : 0;
 
   const notes: Note[] = [
     {
@@ -406,11 +412,11 @@ function Overview({ onDone }: { onDone: () => void }) {
       <h2 className="w-full max-w-md text-lg font-extrabold text-green">{c.overviewTitle}</h2>
 
       {scale > 0 && (
-        <div className="relative mt-2 flex-1" style={{ width: OV_W * scale, height: OV_H * scale }}>
+        <div dir="ltr" className="relative mt-2 flex-1" style={{ width: SIDE + GAPX + OV_W * scale, height: OV_H * scale }}>
+          {wide && <SideNotes notes={notes} scale={scale} side={SIDE} gap={GAPX} />}
           <div
-            dir="ltr"
-            className="absolute top-0 left-0 overflow-hidden rounded-2xl border border-line"
-            style={{ width: OV_W, height: OV_H, transform: `scale(${scale})`, transformOrigin: "top left" }}
+            className="absolute top-0 overflow-hidden rounded-2xl border border-line"
+            style={{ left: SIDE + GAPX, width: OV_W, height: OV_H, transform: `scale(${scale})`, transformOrigin: "top left" }}
           >
             <MockHome />
 
@@ -438,14 +444,18 @@ function Overview({ onDone }: { onDone: () => void }) {
                     strokeWidth="1.6"
                     strokeDasharray="5 4"
                   />
-                  <path d={`M ${n.line[0]} ${n.line[1]} L ${n.line[2]} ${n.line[3]}`} stroke="#00d936" strokeWidth="1.4" />
-                  <circle cx={n.line[0]} cy={n.line[1]} r="3.2" fill="#00d936" />
+                  {!wide && (
+                    <>
+                      <path d={`M ${n.line[0]} ${n.line[1]} L ${n.line[2]} ${n.line[3]}`} stroke="#00d936" strokeWidth="1.4" />
+                      <circle cx={n.line[0]} cy={n.line[1]} r="3.2" fill="#00d936" />
+                    </>
+                  )}
                 </g>
               ))}
             </svg>
 
-            {/* 설명: 작은 설명 + 굵은 제목 */}
-            {notes.map((n, i) => (
+            {/* 설명: 작은 설명 + 굵은 제목 (휴대폰: 그림 안) */}
+            {!wide && notes.map((n, i) => (
               <div
                 key={i}
                 className={cn("absolute flex flex-col", n.label.align === "end" ? "items-end text-end" : "items-start text-start")}
@@ -472,6 +482,55 @@ function Overview({ onDone }: { onDone: () => void }) {
         {c.done}
       </button>
     </div>
+  );
+}
+
+/** 넓은 화면: 그림 왼쪽 빈 공간에 설명을 세로로 늘어놓고, 휜 선(화살표)으로 버튼과 잇는다 */
+function SideNotes({ notes, scale, side, gap }: { notes: Note[]; scale: number; side: number; gap: number }) {
+  const ROW = 58;
+  const sorted = notes
+    .map((n) => ({
+      ...n,
+      // 버튼의 왼쪽 가운데 (화면 좌표)
+      ax: side + gap + n.target.x * scale - 4,
+      ay: (n.target.y + n.target.h / 2) * scale,
+    }))
+    .sort((a, b) => a.ay - b.ay);
+  // 설명끼리 겹치지 않게 아래로 밀기
+  const placed: (typeof sorted[number] & { ly: number })[] = [];
+  for (const n of sorted) {
+    const before = placed.at(-1);
+    placed.push({ ...n, ly: Math.max(n.ay, before ? before.ly + ROW : 22, 22) });
+  }
+  const height = Math.max(OV_H * scale, (placed.at(-1)?.ly ?? 0) + 30);
+  return (
+    <>
+      <svg className="pointer-events-none absolute top-0 left-0 z-10 overflow-visible" width={side + gap + OV_W * scale} height={height} aria-hidden>
+        <defs>
+          <marker id="side-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#00d936" />
+          </marker>
+        </defs>
+        {placed.map((n, i) => (
+          <g key={i}>
+            <circle cx={side + 4} cy={n.ly} r="3.5" fill="#00d936" />
+            <path
+              d={`M ${side + 4} ${n.ly} C ${side + gap} ${n.ly}, ${n.ax - 40} ${n.ay}, ${n.ax} ${n.ay}`}
+              fill="none"
+              stroke="#00d936"
+              strokeWidth="1.8"
+              markerEnd="url(#side-arrow)"
+            />
+          </g>
+        ))}
+      </svg>
+      {placed.map((n, i) => (
+        <div key={i} className="absolute flex flex-col items-end text-end" style={{ left: 0, width: side - 8, top: n.ly - 20 }}>
+          <span className="line-clamp-1 text-xs leading-tight text-white/70">{n.desc}</span>
+          <span className="line-clamp-1 text-base leading-snug font-extrabold text-white">{n.title}</span>
+        </div>
+      ))}
+    </>
   );
 }
 
