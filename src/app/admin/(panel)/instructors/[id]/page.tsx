@@ -3,18 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import InstructorForm from "../InstructorForm";
 import DeleteInstructorButton from "./DeleteInstructorButton";
+import ActivityList from "./activities/ActivityList";
 import { getInstructorForAdmin } from "@/lib/data/instructors";
 
 export const metadata: Metadata = { title: "강사 프로필 수정" };
 
 export default async function EditInstructorPage({ params, searchParams }: PageProps<"/admin/instructors/[id]">) {
   const { id } = await params;
-  const { missing } = await searchParams;
+  const { missing, activity } = await searchParams;
   const instructor = await getInstructorForAdmin(id);
   if (!instructor) notFound();
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-1">
         <Link href="/admin/instructors" className="text-sm text-ink-muted hover:underline">
           ← 강사 프로필 목록
@@ -36,6 +37,8 @@ export default async function EditInstructorPage({ params, searchParams }: PageP
       )}
 
       <InstructorForm instructor={instructor} />
+
+      <ActivityList instructorId={instructor.id} notice={typeof activity === "string" ? activity : undefined} />
 
       <div className="mt-6 border-t border-line pt-6">
         <DeleteInstructorButton id={instructor.id} nickname={instructor.nickname} />

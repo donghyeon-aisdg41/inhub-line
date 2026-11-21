@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
@@ -14,10 +14,10 @@ type StyleProps = {
 };
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-strong",
-  secondary: "border-2 border-brand bg-surface text-brand hover:bg-brand-soft",
-  ghost: "text-ink hover:bg-canvas",
-  danger: "bg-danger text-white hover:opacity-90",
+  primary: "bg-brand text-on-brand hover:brightness-90",
+  secondary: "border border-ink bg-surface text-ink hover:border-brand hover:text-brand",
+  ghost: "text-ink-muted hover:bg-surface hover:text-ink",
+  danger: "bg-danger text-on-brand hover:opacity-90",
 };
 
 const SIZES: Record<Size, string> = {
@@ -27,7 +27,7 @@ const SIZES: Record<Size, string> = {
 
 export function buttonClass({ variant = "primary", size = "md", full = false }: StyleProps = {}) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-colors",
+    "inline-flex items-center justify-center gap-2 rounded-[10px] font-bold transition-[color,background-color,border-color,filter]",
     "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand",
     "disabled:cursor-not-allowed disabled:opacity-50",
     VARIANTS[variant],

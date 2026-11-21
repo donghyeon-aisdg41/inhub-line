@@ -99,7 +99,7 @@ export default function JobForm({ job }: { job?: JobPost | null }) {
             ))}
           </Select>
         </Field>
-        <Field label="장소" htmlFor="place" hint="예) 서울 마포구 ○○초등학교 3학년 교실">
+        <Field label="장소" htmlFor="place" hint="시·도는 위에서 고른 지역이 앞에 자동으로 붙어요. 예) 마포구 ○○초등학교 3학년 교실">
           <Input id="place" name="place" defaultValue={v.place} maxLength={200} />
         </Field>
       </Card>

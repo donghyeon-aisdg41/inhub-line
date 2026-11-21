@@ -32,7 +32,7 @@ export default async function AdminDashboardPage() {
   const show = (n: number | null) => (n === null ? "–" : n);
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-8 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-8 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold">대시보드</h1>
         {admin.email && <p className="text-sm text-ink-muted">{admin.email} 님으로 로그인했어요.</p>}

@@ -1,33 +1,63 @@
 @import "tailwindcss";
 
 /*
- * 디자인 규칙 (색상·글꼴)
+ * 디자인 규칙 (색·글꼴) — 조원 디자인 'inhub 중간체크' 기준
  * 색을 바꾸려면 여기 값만 바꾸면 된다. 컴포넌트에서는 bg-brand, text-ink-muted 처럼 이름으로 쓴다.
+ *
+ * 구역별 강조색: 기관 화면 = 초록, 강사 화면 = 주황, 관리자·메인 = 핑크
+ * (각 구역 layout.tsx 가 data-section 을 붙이면 아래 [data-section] 규칙이 brand 색을 바꾼다)
  */
 @theme {
-  /* 주 색상: 버튼, 링크, 강조 */
-  --color-brand: #0f766e;
-  --color-brand-strong: #115e59;
-  --color-brand-soft: #e6f4f2;
+  /* 브랜드 3색 */
+  --color-pink: #f6bffa;
+  --color-green: #00d936;
+  --color-orange: #ff8900;
 
-  /* 보조 색상: 강사용 화면 강조, 알림 */
-  --color-accent: #ea580c;
-  --color-accent-soft: #fff1e8;
+  /* 구역 강조색 (기본: 핑크) — 버튼, 선택된 칸, 진행 막대 */
+  --color-brand: #f6bffa;
+  --color-brand-strong: #f6bffa;
+  --color-brand-soft: #332735;
+  /* 강조색 배경 위 글자 (밝은 강조색 위라서 거의 검정) */
+  --color-on-brand: #0d0f0e;
+
+  /* 보조 강조: 새로 들어온 것, 마감 임박 */
+  --color-accent: #ff8900;
+  --color-accent-soft: #382510;
 
   /* 글자 */
-  --color-ink: #1f2937;
-  --color-ink-muted: #6b7280;
+  --color-ink: #f5f5f5;
+  --color-ink-muted: #bdbdbd;
 
   /* 배경·선 */
-  --color-surface: #ffffff;
-  --color-canvas: #f7f7f5;
-  --color-line: #e5e7eb;
+  --color-header: #000000;
+  --color-canvas: #1a1a1a;
+  --color-surface: #292929;
+  --color-raised: #343434;
+  --color-line: #3a3a3a;
 
   /* 상태 */
-  --color-danger: #dc2626;
-  --color-danger-soft: #fef2f2;
+  --color-danger: #ff8a80;
+  --color-danger-soft: #3a2222;
+  --color-info: #8cb8ff;
+  --color-info-soft: #1e2a3a;
 
-  --font-sans: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: "Wanted Sans Variable", "Wanted Sans", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+/* 구역별 강조색 */
+[data-section="find"] {
+  --color-brand: #00d936;
+  --color-brand-strong: #00d936;
+  --color-brand-soft: #12301b;
+}
+[data-section="jobs"] {
+  --color-brand: #ff8900;
+  --color-brand-strong: #ff8900;
+  --color-brand-soft: #382510;
+}
+
+:root {
+  color-scheme: dark; /* 날짜 선택칸·스크롤바 같은 브라우저 기본 부품도 어둡게 */
 }
 
 body {
@@ -35,4 +65,39 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   word-break: keep-all; /* 한국어 단어 중간에서 줄바꿈하지 않기 */
+}
+
+/* 메인 입구 카드: 마우스를 올리면 살짝 들리며 기울어짐 (휴대폰에서는 누를 때 살짝 작아짐) */
+.home-entry {
+  transform-origin: 50% 80%;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    box-shadow 380ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-entry:hover,
+  .home-entry:focus-visible {
+    z-index: 2;
+    transform: translateY(-6px) rotate(var(--tilt, 0deg)) scale(1.025);
+    box-shadow: 0 20px 30px #0006;
+  }
+  .home-entry:hover .home-entry-arrow {
+    transform: translateX(5px);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .home-entry:active {
+    transform: scale(0.985);
+    transition-duration: 130ms;
+  }
+}
+.home-entry-arrow {
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-entry,
+  .home-entry-arrow {
+    transition: none !important;
+    transform: none !important;
+  }
 }

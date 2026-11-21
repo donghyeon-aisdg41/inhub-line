@@ -28,7 +28,7 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
   const today = todayInSeoul();
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">일자리 공고</h1>
         <ButtonLink href="/admin/jobs/new">+ 새 공고</ButtonLink>
@@ -45,7 +45,7 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
             aria-current={filter === f.value ? "page" : undefined}
             className={cn(
               "rounded-full px-4 py-2 text-sm font-bold",
-              filter === f.value ? "bg-ink text-white" : "bg-surface text-ink-muted hover:text-ink",
+              filter === f.value ? "bg-ink text-canvas" : "bg-surface text-ink-muted hover:text-ink",
             )}
           >
             {f.label}
@@ -90,7 +90,7 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
                   <Link href={`/admin/applications?job=${job.id}`} className="text-sm hover:underline">
                     지원자 <span className="font-bold">{job.applicationCount}</span>명
                     {job.newApplicationCount > 0 && (
-                      <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
+                      <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-on-brand">
                         새 {job.newApplicationCount}
                       </span>
                     )}

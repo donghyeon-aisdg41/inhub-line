@@ -32,12 +32,25 @@ export function ChoiceGroup({
   );
   const grid = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3" }[columns];
 
+  const compact = columns === 3;
+
   return (
     <fieldset>
       {legend && <legend className="sr-only">{legend}</legend>}
-      <div className={cn("grid gap-2", grid)}>
+      <div className={cn("grid", compact ? "gap-1.5" : "gap-2.5", grid)}>
         {options.map((option) => (
-          <label key={option.value} className="block cursor-pointer">
+          // 디자인: 왼쪽에 네모(복수)·동그라미(단일) 표시, 고르면 구역 색으로 채워짐
+          <label
+            key={option.value}
+            className={cn(
+              "group flex cursor-pointer items-center rounded-[10px] border border-line bg-surface text-ink transition-colors",
+              compact ? "min-h-12 gap-2 px-2.5 text-sm" : "min-h-[54px] gap-3 px-4 text-[15px]",
+              "hover:border-ink-muted",
+              "has-checked:border-2 has-checked:border-brand has-checked:bg-brand-soft has-checked:font-bold has-checked:text-brand",
+              compact ? "has-checked:px-[9px]" : "has-checked:px-[15px]",
+              "has-focus-visible:outline-3 has-focus-visible:outline-offset-1 has-focus-visible:outline-brand",
+            )}
+          >
             <input
               type={multiple ? "checkbox" : "radio"}
               name={name}
@@ -45,18 +58,22 @@ export function ChoiceGroup({
               defaultChecked={selected.has(option.value)}
               // 단일선택만 브라우저 필수 검사를 쓴다 (복수선택 필수는 서버에서 검사)
               required={!multiple && required}
-              className="peer sr-only"
+              className="sr-only"
             />
             <span
+              aria-hidden
               className={cn(
-                "flex min-h-12 items-center justify-center rounded-xl border-2 border-line bg-surface px-3 py-2",
-                "text-center text-base font-medium transition-colors",
-                "peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:font-bold peer-checked:text-brand-strong",
-                "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand",
+                "flex shrink-0 items-center justify-center border-2 border-[#747474] bg-surface text-on-brand",
+                compact ? "size-4" : "size-5",
+                multiple ? "rounded-[5px]" : "rounded-full",
+                "group-has-checked:border-brand group-has-checked:bg-brand",
               )}
             >
-              {option.label}
+              <svg viewBox="0 0 12 12" className="hidden size-3 group-has-checked:block" fill="none" stroke="currentColor" strokeWidth="2.2">
+                {multiple ? <path d="M2.5 6.2 5 8.6l4.6-5" /> : <circle cx="6" cy="6" r="1.6" fill="currentColor" stroke="none" />}
+              </svg>
             </span>
+            <span className="min-w-0 leading-snug break-keep">{option.label}</span>
           </label>
         ))}
       </div>

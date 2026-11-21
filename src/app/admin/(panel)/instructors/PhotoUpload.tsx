@@ -4,14 +4,8 @@
 // (서버를 거치면 Vercel의 4.5MB 제한에 걸리기 때문). 올린 경로는 숨김 칸 photo_path 로 저장된다.
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { PHOTO_BUCKET, PHOTO_FOLDER, PHOTO_MAX_BYTES, PHOTO_TYPES, photoUrl } from "@/lib/photos";
-
-const EXTENSIONS: Record<(typeof PHOTO_TYPES)[number], string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
+import { uploadPhoto } from "@/lib/photo-upload";
+import { PHOTO_FOLDER, PHOTO_TYPES, photoUrl } from "@/lib/photos";
 
 export default function PhotoUpload({ defaultPath, error }: { defaultPath?: string | null; error?: string }) {
   const [path, setPath] = useState(defaultPath ?? "");
@@ -21,28 +15,11 @@ export default function PhotoUpload({ defaultPath, error }: { defaultPath?: stri
 
   async function handleFile(file: File) {
     setMessage(null);
-    if (!PHOTO_TYPES.includes(file.type as (typeof PHOTO_TYPES)[number])) {
-      setMessage("jpg, png, webp 사진만 올릴 수 있어요.");
-      return;
-    }
-    if (file.size > PHOTO_MAX_BYTES) {
-      setMessage("사진은 5MB까지 올릴 수 있어요.");
-      return;
-    }
-
     setUploading(true);
-    const ext = EXTENSIONS[file.type as (typeof PHOTO_TYPES)[number]];
-    const newPath = `${PHOTO_FOLDER}/${crypto.randomUUID()}.${ext}`;
-    const { error: uploadError } = await createClient()
-      .storage.from(PHOTO_BUCKET)
-      .upload(newPath, file, { contentType: file.type, cacheControl: "31536000" });
+    const result = await uploadPhoto(file, PHOTO_FOLDER);
     setUploading(false);
-
-    if (uploadError) {
-      setMessage(`사진을 올리지 못했어요: ${uploadError.message}`);
-      return;
-    }
-    setPath(newPath);
+    if ("error" in result) setMessage(result.error);
+    else setPath(result.path);
   }
 
   const src = photoUrl(path);

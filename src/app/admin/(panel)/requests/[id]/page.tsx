@@ -40,7 +40,7 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
     .join(" ");
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-2">
         <Link href="/admin/requests" className="text-sm text-ink-muted hover:underline">
           ← 강의 요청 목록
@@ -80,6 +80,12 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
 
       <Card className="flex flex-col gap-4">
         <h2 className="text-lg font-bold">요청 내용</h2>
+        {/* 강사 상세에서 질문 없이 바로 보낸 요청은 분야·형태·강사료가 비어 있다 */}
+        {r.fields.length === 0 && !r.class_format && !r.budget_range && (
+          <p className="rounded-xl bg-accent-soft px-4 py-3 text-sm text-ink">
+            강사 상세에서 <b>바로 보낸 요청</b>이에요. 비어 있는 수업 정보는 연락할 때 확인해 주세요.
+          </p>
+        )}
         <dl className="grid gap-3">
           <Row label="1. 분야">{labels(FIELDS, r.fields) || "–"}</Row>
           <Row label="2. 국가">{r.country ? labelOf(COUNTRIES, r.country) : "–"}</Row>
@@ -90,7 +96,7 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
           </Row>
           <Row label="6. 일시">{schedule || "–"}</Row>
           <Row label="7. 수업 형태">{r.class_format ? labelOf(CLASS_FORMATS, r.class_format) : "–"}</Row>
-          <Row label="8. 예산">
+          <Row label="8. 강사료">
             {r.budget_range ? labelOf(BUDGET_RANGES, r.budget_range) : "–"}
             {r.includes_material_cost && " (재료비 포함)"}
           </Row>
