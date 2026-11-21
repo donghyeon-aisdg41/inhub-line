@@ -2,7 +2,7 @@
 import { cn } from "@/lib/cn";
 import { SITE_CONTACT } from "@/lib/constants/site";
 
-const KAKAO = "inline-flex w-fit items-center rounded-[10px] bg-[#FEE500] font-bold text-[#191919]";
+const KAKAO = "inline-flex w-fit items-center justify-center rounded-[10px] bg-[#FEE500] font-bold text-[#191919]";
 
 export function KakaoContact({ size = "md", className }: { size?: "md" | "lg"; className?: string }) {
   const sizing = size === "lg" ? "min-h-14 px-6 text-lg" : "min-h-11 px-4 text-sm";
