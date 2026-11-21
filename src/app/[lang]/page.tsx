@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import Link from "@/i18n/Link";
 import { ActivityRow, FieldGrid, InstructorRows, RowSkeleton } from "./HomeBrowse";
+import { TutorialAutoOpen } from "@/components/layout/Tutorial";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { SITE_CONTACT } from "@/lib/constants/site";
@@ -18,6 +19,8 @@ export default async function Home() {
 
   return (
     <main className="flex flex-1 flex-col">
+      {/* 처음 온 사람에게 사용 방법 안내 */}
+      <TutorialAutoOpen />
       <section className="px-4 pt-9 pb-6 sm:pt-12">
         <div className="mx-auto max-w-5xl">
           <div className="mx-auto mb-7 max-w-3xl text-center">

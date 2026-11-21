@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Tutorial from "@/components/layout/Tutorial";
 import { I18nProvider } from "@/i18n/client";
 import { INTL_LOCALE, LOCALES, RTL_LOCALES, localizePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       </head>
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale} messages={m}>
+          <Tutorial />
           <Header />
           <div className="flex flex-1 flex-col">{children}</div>
           <Footer />

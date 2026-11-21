@@ -2,11 +2,13 @@
 
 // 모든 페이지 하단: 아시안허브 연락처, 카카오톡 채널, 개인정보 처리방침
 import { KakaoContact } from "./KakaoContact";
+import { TutorialOpenButton } from "./Tutorial";
 import { useI18n } from "@/i18n/client";
 import Link from "@/i18n/Link";
 import { SITE_CONTACT } from "@/lib/constants/site";
 
-export default function Footer() {
+/** tutorial: 관리자 화면에는 튜토리얼이 없어서 끈다 */
+export default function Footer({ tutorial = true }: { tutorial?: boolean }) {
   const { m } = useI18n();
   return (
     <footer className="mt-12 border-t border-line bg-canvas">
@@ -33,6 +35,7 @@ export default function Footer() {
         <div className="flex flex-col items-start gap-3 sm:items-end">
           <KakaoContact />
           <div className="flex gap-4">
+            {tutorial && <TutorialOpenButton className="hover:underline" />}
             <Link href="/privacy" className="font-bold text-ink hover:underline">
               {m.footer.privacy}
             </Link>

@@ -371,6 +371,20 @@ const zhTw: Messages = {
       },
     },
   },
+  tutorial: {
+    label: "使用方法",
+    skip: "略過",
+    next: "下一步",
+    start: "開始使用",
+    open: "查看使用方法",
+    langHint: "點選上方的 🌐 按鈕可切換語言",
+    slides: [
+      { title: "歡迎來到 InHub", body: "我們為需要課程的學校、圖書館和機構媒合 Asian Hub 的移民講師。" },
+      { title: "不用回答問題，直接瀏覽", body: "點選課程領域或國家即可查看講師，滿意就直接申請課程。" },
+      { title: "透過幾個問題獲得推薦", body: "像聊天一樣回答幾個問題，我們為您推薦合適的講師。" },
+      { title: "如果您是移民講師", body: "在「找工作」瀏覽職缺並應徵，不需註冊。Asian Hub 會打電話告知結果。" },
+    ],
+  },
   privacy: { metaTitle: "隱私權政策", title: "隱私權政策", koreanOnly: "隱私權政策以韓文原文為準。" },
   options: {
     fields: {

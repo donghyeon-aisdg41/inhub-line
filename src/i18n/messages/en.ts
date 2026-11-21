@@ -395,6 +395,20 @@ const en: Messages = {
       },
     },
   },
+  tutorial: {
+    label: "How to use",
+    skip: "Skip",
+    next: "Next",
+    start: "Get started",
+    open: "How to use InHub",
+    langHint: "Change the language with the 🌐 button at the top",
+    slides: [
+      { title: "Welcome to InHub", body: "We connect Asian Hub’s migrant instructors with schools, libraries and organizations that need classes." },
+      { title: "Browse without questions", body: "Tap a class field or country to see instructors right away, and request a class when you find one you like." },
+      { title: "Get matched with a few questions", body: "Answer a few chat-style questions and we’ll recommend instructors that fit." },
+      { title: "For migrant instructors", body: "Find a job post and apply — no sign-up needed. Asian Hub will call you with the result." },
+    ],
+  },
   privacy: {
     metaTitle: "Privacy policy",
     title: "Privacy policy",
