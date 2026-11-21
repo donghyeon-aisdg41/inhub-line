@@ -2,7 +2,9 @@
 
 // 강의 요청 저장 (로그인 없음). 방문자는 등록만 할 수 있고 다시 읽을 수 없어서 .insert() 뒤에 .select() 를 붙이지 않는다.
 import { redirect } from "next/navigation";
+import { COUNTRIES, FIELDS, REGIONS, labelOf } from "@/lib/constants/options";
 import { isUuid } from "@/lib/data/instructors";
+import { notifyAdmin } from "@/lib/notify";
 import { isComplete, parseAnswers } from "@/lib/find-answers";
 import { isValidPhone, normalizePhone } from "@/lib/phone";
 import { isCooldownError, looksLikeSpam } from "@/lib/spam";
@@ -103,6 +105,19 @@ async function trySubmit(formData: FormData): Promise<RequestFormState> {
     console.error("강의 요청 저장 실패", error);
     return { error: "요청을 저장하지 못했어요. 잠시 뒤에 다시 시도해 주세요.", values: v };
   }
+
+  notifyAdmin({
+    subject: `[InHub] 새 강의 요청: ${v.org_name}`,
+    rows: [
+      ["기관", v.org_name],
+      ["담당자", v.contact_name],
+      ["분야", answers.fields.map((f) => labelOf(FIELDS, f)).join(", ")],
+      ["국가", labelOf(COUNTRIES, answers.country)],
+      ["지역", labelOf(REGIONS, answers.region)],
+      ["일시", answers.flexible ? "협의 가능" : [answers.date, answers.time].filter(Boolean).join(" ")],
+    ],
+    link: { label: "관리자 화면에서 확인하기", path: "/admin/requests?status=received" },
+  });
 
   redirect(DONE_PATH);
 }
