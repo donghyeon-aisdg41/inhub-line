@@ -20,6 +20,9 @@ export default function AdminPanelLayout({ children }: LayoutProps<"/admin">) {
         <div className="flex items-center justify-between gap-2 px-4 pt-3">
           <p className="text-sm font-bold text-ink-muted">관리자 페이지</p>
           <div className="flex items-center gap-1">
+            <Link href="/" className={smallLink}>
+              사이트 보기
+            </Link>
             <Link href="/admin/account" className={smallLink}>
               내 계정
             </Link>

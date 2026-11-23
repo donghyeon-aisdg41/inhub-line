@@ -20,20 +20,26 @@ export const metadata: Metadata = { title: "지원자 상세" };
 
 export default async function AdminApplicationDetailPage({ params, searchParams }: PageProps<"/admin/applications/[id]">) {
   const { id } = await params;
-  const { changed, linked } = await searchParams;
+  const { changed, linked, from } = await searchParams;
   const a = await getApplicationForAdmin(id);
   if (!a) notFound();
   const instructors = await listInstructorChoices(a.nationality);
+  // 걸러 보던 목록으로 돌아가게 한다. 없으면 그 공고의 지원자 탭(공고가 지워졌으면 모든 지원자)
+  const listHref =
+    typeof from === "string" && (from.startsWith("/admin/jobs/") || from.startsWith("/admin/applications"))
+      ? from
+      : a.job
+        ? `/admin/jobs/${a.job.id}`
+        : "/admin/applications";
 
   return (
     <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-2">
-        {/* 공고 상세(지원자 탭)로 돌아간다. 공고가 지워졌으면 모든 지원자 목록으로 */}
         <Link
-          href={a.job ? `/admin/jobs/${a.job.id}` : "/admin/applications"}
+          href={listHref}
           className="text-sm text-ink-muted hover:underline"
         >
-          ← {a.job ? `‘${a.job.title}’ 지원자 목록` : "모든 지원자"}
+          ← {listHref.startsWith("/admin/jobs/") && a.job ? `‘${a.job.title}’ 지원자 목록` : "모든 지원자"}
         </Link>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={a.status} />
@@ -79,7 +85,7 @@ export default async function AdminApplicationDetailPage({ params, searchParams 
         <StatusButtons
           id={a.id}
           current={a.status}
-          back={`/admin/applications/${a.id}?changed=1`}
+          back={`/admin/applications/${a.id}?changed=1&from=${encodeURIComponent(listHref)}`}
           action={setApplicationStatus}
         />
         <MemoForm id={a.id} memo={a.admin_memo} action={saveApplicationMemo} />

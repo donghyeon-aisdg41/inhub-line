@@ -71,7 +71,10 @@ export default async function AdminRequestsPage({ searchParams }: PageProps<"/ad
                   )}
                 </div>
 
-                <Link href={`/admin/requests/${r.id}`} className="flex flex-col gap-1 hover:underline">
+                <Link
+                  href={`/admin/requests/${r.id}?from=${encodeURIComponent(back)}`}
+                  className="flex flex-col gap-1 hover:underline"
+                >
                   <span className="text-lg font-bold">{r.org_name}</span>
                   <span className="text-sm text-ink-muted">
                     담당 {r.contact_name}

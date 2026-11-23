@@ -32,7 +32,9 @@ const labels = (options: readonly Option[], values: string[]) => values.map((v) 
 
 export default async function AdminRequestDetailPage({ params, searchParams }: PageProps<"/admin/requests/[id]">) {
   const { id } = await params;
-  const { changed } = await searchParams;
+  const { changed, from } = await searchParams;
+  // 걸러 보던 목록(예: 접수만)으로 돌아가게 한다
+  const listHref = typeof from === "string" && from.startsWith("/admin/requests") ? from : "/admin/requests";
   const r = await getRequestForAdmin(id);
   if (!r) notFound();
 
@@ -61,7 +63,7 @@ export default async function AdminRequestDetailPage({ params, searchParams }: P
   return (
     <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-2">
-        <Link href="/admin/requests" className="text-sm text-ink-muted hover:underline">
+        <Link href={listHref} className="text-sm text-ink-muted hover:underline">
           ← 강의 요청 목록
         </Link>
         <div className="flex flex-wrap items-center gap-2">
@@ -111,7 +113,7 @@ export default async function AdminRequestDetailPage({ params, searchParams }: P
         <StatusButtons
           id={r.id}
           current={r.status}
-          back={`/admin/requests/${r.id}?changed=1`}
+          back={`/admin/requests/${r.id}?changed=1&from=${encodeURIComponent(listHref)}`}
           action={setRequestStatus}
         />
         <MemoForm id={r.id} memo={r.admin_memo} action={saveRequestMemo} />

@@ -42,7 +42,10 @@ export default function ApplicationCards({
           )}
         </div>
 
-        <Link href={`/admin/applications/${a.id}`} className="flex flex-col gap-1 hover:underline">
+        <Link
+          href={`/admin/applications/${a.id}?from=${encodeURIComponent(back)}`}
+          className="flex flex-col gap-1 hover:underline"
+        >
           <span className="text-lg font-bold">
             {a.applicant_name}
             {a.nationality && (
