@@ -15,7 +15,7 @@ const FILTERS: { value: JobFilter; label: string }[] = [
   { value: "all", label: "전체" },
   { value: "open", label: "모집 중" },
   { value: "closed", label: "마감" },
-  { value: "private", label: "숨김" },
+  { value: "private", label: "임시 저장" },
 ];
 
 export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/jobs">) {
@@ -95,16 +95,28 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
                       </span>
                     )}
                   </Link>
-                  <form action={setJobClosed}>
-                    <input type="hidden" name="id" value={job.id} />
-                    <input type="hidden" name="is_closed" value={String(!job.is_closed)} />
-                    <button
-                      type="submit"
+                  {expired ? (
+                    // 마감일이 지나 자동으로 마감된 공고: '마감하기'는 필요 없고, 다시 받으려면 마감일을 바꾼다
+                    <Link
+                      href={`/admin/jobs/${job.id}?tab=edit`}
                       className="rounded-lg border border-line px-3 py-1.5 text-sm font-bold text-ink-muted hover:bg-canvas hover:text-ink"
                     >
-                      {job.is_closed ? "다시 모집" : "마감하기"}
-                    </button>
-                  </form>
+                      마감일 바꾸기
+                    </Link>
+                  ) : (
+                    job.is_public && (
+                      <form action={setJobClosed}>
+                        <input type="hidden" name="id" value={job.id} />
+                        <input type="hidden" name="is_closed" value={String(!job.is_closed)} />
+                        <button
+                          type="submit"
+                          className="rounded-lg border border-line px-3 py-1.5 text-sm font-bold text-ink-muted hover:bg-canvas hover:text-ink"
+                        >
+                          {job.is_closed ? "다시 모집" : "마감하기"}
+                        </button>
+                      </form>
+                    )
+                  )}
                 </div>
               </li>
             );
@@ -120,7 +132,8 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
 }
 
 function StatusPill({ closed, hidden }: { closed: boolean; hidden: boolean }) {
-  if (hidden) return <span className="rounded-full bg-canvas px-2.5 py-0.5 text-sm font-bold text-ink-muted">숨김</span>;
+  if (hidden)
+    return <span className="rounded-full bg-canvas px-2.5 py-0.5 text-sm font-bold text-ink-muted">임시 저장</span>;
   if (closed) return <span className="rounded-full bg-canvas px-2.5 py-0.5 text-sm font-bold text-ink-muted">마감</span>;
   return <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-sm font-bold text-brand-strong">모집 중</span>;
 }

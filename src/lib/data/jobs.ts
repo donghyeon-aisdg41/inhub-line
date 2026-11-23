@@ -2,6 +2,7 @@
 import "server-only";
 import { requireAdmin } from "@/lib/auth";
 import { isUuid } from "@/lib/data/instructors";
+import { todayInSeoul } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import type { JobPost } from "@/types/database";
 
@@ -17,8 +18,11 @@ export async function listJobsForAdmin(filter: JobFilter = "all"): Promise<JobWi
     .from("job_posts")
     .select("*, applications(status)")
     .order("created_at", { ascending: false });
-  if (filter === "open") query = query.eq("is_closed", false).eq("is_public", true);
-  if (filter === "closed") query = query.eq("is_closed", true);
+  // 마감일이 지난 공고는 '마감'으로 본다 (강사 게시판에서도 지원이 막힌다)
+  const today = todayInSeoul();
+  if (filter === "open")
+    query = query.eq("is_public", true).eq("is_closed", false).or(`deadline.is.null,deadline.gte.${today}`);
+  if (filter === "closed") query = query.eq("is_public", true).or(`is_closed.eq.true,deadline.lt.${today}`);
   if (filter === "private") query = query.eq("is_public", false);
 
   const { data, error } = await query;
@@ -29,6 +33,19 @@ export async function listJobsForAdmin(filter: JobFilter = "all"): Promise<JobWi
     applicationCount: applications.length,
     newApplicationCount: applications.filter((a) => a.status === "received").length,
   }));
+}
+
+/** 모집 중인 공고 수 (공고 목록의 '모집 중'과 같은 기준). 못 읽으면 null */
+export async function countOpenJobs() {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { count, error } = await supabase
+    .from("job_posts")
+    .select("id", { count: "exact", head: true })
+    .eq("is_public", true)
+    .eq("is_closed", false)
+    .or(`deadline.is.null,deadline.gte.${todayInSeoul()}`);
+  return error ? null : (count ?? 0);
 }
 
 export async function getJobForAdmin(id: string) {

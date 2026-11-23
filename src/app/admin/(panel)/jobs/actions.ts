@@ -36,6 +36,13 @@ export type JobFormState = {
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
+/** 모집 중: 보이고 지원 받음 / 마감: 보이지만 지원 안 받음 / 임시 저장: 강사에게 안 보임 */
+function postState(value: FormDataEntryValue | null) {
+  if (value === "closed") return { is_public: true, is_closed: true };
+  if (value === "draft") return { is_public: false, is_closed: false };
+  return { is_public: true, is_closed: false };
+}
+
 function readValues(formData: FormData): JobValues {
   const text = (name: string) => String(formData.get(name) ?? "").trim();
   const pick = (name: string, options: readonly Option[]) => {
@@ -55,8 +62,8 @@ function readValues(formData: FormData): JobValues {
     deadline: text("deadline"),
     headcount: text("headcount"),
     description: text("description"),
-    is_public: formData.get("is_public") === "on",
-    is_closed: formData.get("is_closed") === "on",
+    // 공고 상태 하나(모집 중 / 마감 / 임시 저장)를 DB의 두 칸으로 나눠 저장한다
+    ...postState(formData.get("post_state")),
   };
 }
 

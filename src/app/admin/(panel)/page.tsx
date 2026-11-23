@@ -6,6 +6,7 @@ import TodoList, { type Todo } from "./TodoList";
 import { requireAdmin } from "@/lib/auth";
 import { CLASS_FORMATS, COUNTRIES, FIELDS, REGIONS, labelOf } from "@/lib/constants/options";
 import { listApplicationsForAdmin } from "@/lib/data/applications";
+import { countOpenJobs } from "@/lib/data/jobs";
 import { listRequestsForAdmin } from "@/lib/data/requests";
 import { formatDate } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
@@ -17,7 +18,7 @@ export default async function AdminTodayPage({ searchParams }: PageProps<"/admin
   const { done } = await searchParams;
   const supabase = await createClient();
 
-  const count = async (table: "instructor_profiles" | "job_posts", filters: Record<string, boolean>) => {
+  const count = async (table: "instructor_profiles", filters: Record<string, boolean>) => {
     let query = supabase.from(table).select("id", { count: "exact", head: true });
     for (const [column, value] of Object.entries(filters)) query = query.eq(column, value);
     const { count, error } = await query;
@@ -29,8 +30,7 @@ export default async function AdminTodayPage({ searchParams }: PageProps<"/admin
     listApplicationsForAdmin({ status: "received", jobId: null }),
     count("instructor_profiles", {}),
     count("instructor_profiles", { is_public: true }),
-    // 공고 목록의 '모집 중'과 같은 기준: 마감하지 않았고 숨기지 않은 공고
-    count("job_posts", { is_closed: false, is_public: true }),
+    countOpenJobs(),
   ]);
 
   const todos: Todo[] = [

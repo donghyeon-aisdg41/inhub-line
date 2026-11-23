@@ -7,11 +7,17 @@ import { useActionState } from "react";
 import { saveJob, type JobFormState, type JobValues } from "./actions";
 import { buttonClass, Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ChoiceGroup, Checkbox } from "@/components/ui/Choice";
+import { ChoiceGroup } from "@/components/ui/Choice";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { COUNTRIES, FIELDS, REGIONS, TARGETS } from "@/lib/constants/options";
 import { useFieldErrors } from "@/lib/useFieldErrors";
 import type { JobPost } from "@/types/database";
+
+const POST_STATES = [
+  { value: "open", label: "모집 중 · 게시판에 보이고 지원을 받아요" },
+  { value: "closed", label: "마감 · 게시판에 ‘마감’으로 보이고 지원을 받지 않아요" },
+  { value: "draft", label: "임시 저장 · 강사에게 보이지 않아요 (작성 중일 때)" },
+] as const;
 
 function toValues(job?: JobPost | null): JobValues {
   return {
@@ -129,28 +135,18 @@ export default function JobForm({ job }: { job?: JobPost | null }) {
       </Card>
 
       <Card className="flex flex-col gap-4">
-        <Checkbox
-          name="is_public"
-          defaultChecked={v.is_public}
-          label={
-            <>
-              <span className="font-bold">게시판에 보이기</span>
-              <span className="block text-sm text-ink-muted">체크를 풀면 강사들에게 보이지 않아요. 작성 중일 때 쓰세요.</span>
-            </>
-          }
-        />
-        <Checkbox
-          name="is_closed"
-          defaultChecked={v.is_closed}
-          label={
-            <>
-              <span className="font-bold">모집 마감</span>
-              <span className="block text-sm text-ink-muted">
-                게시판에는 ‘마감’으로 보이고 더 이상 지원을 받지 않아요. 마감일이 지나도 자동으로 지원이 막혀요.
-              </span>
-            </>
-          }
-        />
+        <Field
+          label="공고 상태"
+          hint="마감일이 지나면 ‘모집 중’이어도 자동으로 마감돼요. 다시 받으려면 마감일을 바꿔 주세요."
+        >
+          <ChoiceGroup
+            name="post_state"
+            options={POST_STATES}
+            columns={1}
+            defaultValue={!v.is_public ? "draft" : v.is_closed ? "closed" : "open"}
+            legend="공고 상태"
+          />
+        </Field>
       </Card>
 
       {state.error && (
