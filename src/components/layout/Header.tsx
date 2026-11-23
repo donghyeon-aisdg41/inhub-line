@@ -2,7 +2,7 @@
 
 // 상단 메뉴: 검은 바탕, 왼쪽 로고, 오른쪽 메뉴 + 언어 고르기. 지금 보고 있는 구역의 메뉴가 그 구역 색으로 표시된다.
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { useI18n } from "@/i18n/client";
 import { LOCALE_NAMES, LOCALES, splitLocale, type Locale } from "@/i18n/config";
@@ -76,7 +76,6 @@ function NavLinks({ pathname }: { pathname: string | null }) {
 /** 🌐 언어 고르기. 고르면 같은 화면의 그 언어판으로 이동한다 (고른 언어는 proxy 가 기억). */
 function LanguagePicker({ path }: { path: string | null }) {
   const { locale, m } = useI18n();
-  const router = useRouter();
   const ref = useRef<HTMLDetailsElement>(null);
 
   // 바깥을 누르면 닫기
@@ -92,7 +91,9 @@ function LanguagePicker({ path }: { path: string | null }) {
     // 언어 코드를 붙인 주소로 이동하면 proxy 가 그 언어를 쿠키에 기억한다 (한국어는 /ko/... → /... 로 바뀜).
     const rest = path && path !== "/" ? path : "";
     if (ref.current) ref.current.open = false;
-    router.push(`/${next}${rest}${window.location.search}`);
+    // 화면 안 이동(router.push)을 쓰면 앞 언어로 미리 받아 둔 화면이 다시 보일 수 있어서, 페이지를 새로 불러온다.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- 언어를 바꿀 때는 일부러 새로 불러온다
+    window.location.assign(`/${next}${rest}${window.location.search}`);
   }
 
   return (
