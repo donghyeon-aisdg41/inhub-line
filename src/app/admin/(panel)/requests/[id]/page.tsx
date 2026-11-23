@@ -1,12 +1,15 @@
-// 강의 요청 상세: 수요자 답변 8개 + 기관 정보 + 상태 변경 + 관리자 메모
+// 강의 요청 상세: 한 줄 요약 + 기관 연락처 + 상태 버튼(누르면 바로 저장) + 관리자 메모 + 수요자 답변 8개
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import DeleteRequestButton from "./DeleteRequestButton";
-import ProcessForm from "./ProcessForm";
+import { saveRequestMemo, setRequestStatus } from "../actions";
+import MemoForm from "../../MemoForm";
+import StatusButtons from "../../StatusButtons";
 import { PhoneLinks } from "@/components/admin/PhoneLinks";
 import { Card } from "@/components/ui/Card";
+import { Notice } from "@/components/ui/Notice";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import {
   BUDGET_RANGES,
@@ -15,6 +18,7 @@ import {
   FIELDS,
   HEADCOUNT_RANGES,
   REGIONS,
+  SUBMISSION_STATUSES,
   TARGETS,
   labelOf,
   type Option,
@@ -26,8 +30,9 @@ export const metadata: Metadata = { title: "강의 요청 상세" };
 
 const labels = (options: readonly Option[], values: string[]) => values.map((v) => labelOf(options, v)).join(", ");
 
-export default async function AdminRequestDetailPage({ params }: PageProps<"/admin/requests/[id]">) {
+export default async function AdminRequestDetailPage({ params, searchParams }: PageProps<"/admin/requests/[id]">) {
   const { id } = await params;
+  const { changed } = await searchParams;
   const r = await getRequestForAdmin(id);
   if (!r) notFound();
 
@@ -38,6 +43,20 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
   ]
     .filter(Boolean)
     .join(" ");
+
+  // 통화하면서 한눈에 보는 한 줄 요약 (비어 있는 항목은 빼고)
+  const summary = [
+    schedule,
+    [r.region && labelOf(REGIONS, r.region), r.address].filter(Boolean).join(" "),
+    [labels(TARGETS, r.targets), r.headcount_range && labelOf(HEADCOUNT_RANGES, r.headcount_range)]
+      .filter(Boolean)
+      .join(" "),
+    r.country && labelOf(COUNTRIES, r.country),
+    labels(FIELDS, r.fields),
+    r.class_format && labelOf(CLASS_FORMATS, r.class_format),
+    r.budget_range &&
+      `강사료 ${labelOf(BUDGET_RANGES, r.budget_range)}${r.includes_material_cost ? "(재료비 포함)" : ""}`,
+  ].filter(Boolean);
 
   return (
     <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
@@ -50,7 +69,14 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
           <span className="text-sm text-ink-muted">요청일 {formatDateTime(r.created_at)}</span>
         </div>
         <h1 className="text-2xl font-bold">{r.org_name}</h1>
+        {summary.length > 0 && (
+          <p className="rounded-xl border border-line bg-surface px-4 py-3 text-base leading-relaxed">
+            📌 {summary.join(" · ")}
+          </p>
+        )}
       </div>
+
+      {changed === "1" && <Notice>상태를 ‘{labelOf(SUBMISSION_STATUSES, r.status)}’(으)로 바꿨어요.</Notice>}
 
       <Card className="flex flex-col gap-4">
         <h2 className="text-lg font-bold">기관 연락처</h2>
@@ -68,7 +94,10 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
           )}
           <Row label="희망 강사">
             {r.instructor ? (
-              <Link href={`/admin/instructors/${r.instructor.id}`} className="font-bold underline-offset-2 hover:underline">
+              <Link
+                href={`/admin/instructors/${r.instructor.id}`}
+                className="font-bold underline-offset-2 hover:underline"
+              >
                 {r.instructor.nickname}
               </Link>
             ) : (
@@ -76,6 +105,16 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
             )}
           </Row>
         </dl>
+      </Card>
+
+      <Card className="flex flex-col gap-6">
+        <StatusButtons
+          id={r.id}
+          current={r.status}
+          back={`/admin/requests/${r.id}?changed=1`}
+          action={setRequestStatus}
+        />
+        <MemoForm id={r.id} memo={r.admin_memo} action={saveRequestMemo} />
       </Card>
 
       <Card className="flex flex-col gap-4">
@@ -106,10 +145,6 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
             </Row>
           )}
         </dl>
-      </Card>
-
-      <Card>
-        <ProcessForm id={r.id} status={r.status} adminMemo={r.admin_memo} />
       </Card>
 
       <div className="mt-6 border-t border-line pt-6">
