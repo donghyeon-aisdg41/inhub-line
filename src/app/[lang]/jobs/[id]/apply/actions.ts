@@ -2,6 +2,7 @@
 
 // 일자리 지원 저장 (로그인 없음). 방문자는 등록만 할 수 있고 다시 읽을 수 없어서 .insert() 뒤에 .select() 를 붙이지 않는다.
 import { redirect } from "next/navigation";
+import { NOT_IN_LIST } from "./choices";
 import { readI18n } from "@/i18n/form";
 import { COUNTRIES, labelOf, valuesOf } from "@/lib/constants/options";
 import { isUuid } from "@/lib/data/instructors";
@@ -11,6 +12,8 @@ import { isCooldownError, isDuplicateError, looksLikeSpam } from "@/lib/spam";
 import { createClient } from "@/lib/supabase/server";
 
 export type ApplyValues = {
+  /** 고른 강사 프로필 id. 목록에 없으면 NOT_IN_LIST (이름을 직접 씀), 아직 안 골랐으면 '' */
+  instructor_id: string;
   applicant_name: string;
   applicant_phone: string;
   nationality: string;
@@ -27,6 +30,7 @@ export type ApplyFormState = {
 
 const DONE_PATH = "/jobs/apply/done";
 
+
 export async function applyToJob(prev: ApplyFormState, formData: FormData): Promise<ApplyFormState> {
   const result = await tryApply(formData);
   return { ...result, attempt: (prev.attempt ?? 0) + 1 };
@@ -42,6 +46,7 @@ async function tryApply(formData: FormData): Promise<ApplyFormState> {
 
   const text = (name: string) => String(formData.get(name) ?? "").trim();
   const v: ApplyValues = {
+    instructor_id: text("instructor_id"),
     applicant_name: text("applicant_name"),
     applicant_phone: text("applicant_phone"),
     nationality: text("nationality"),
@@ -52,10 +57,32 @@ async function tryApply(formData: FormData): Promise<ApplyFormState> {
   // 자동 입력 프로그램이면 저장하지 않고 완료 화면으로 보낸다 (막혔다는 걸 알려주지 않기 위해)
   if (looksLikeSpam(formData)) redirect(DONE);
 
+  const supabase = await createClient();
   const phone = normalizePhone(v.applicant_phone);
   const fieldErrors: ApplyFormState["fieldErrors"] = {};
-  if (!v.applicant_name) fieldErrors.applicant_name = E.nameRequired;
-  else if (v.applicant_name.length > 50) fieldErrors.applicant_name = E.nameTooLong;
+
+  // 이름: 강사 프로필을 골랐으면 그 프로필의 이름을 DB에서 다시 읽어 쓴다 (공개된 프로필만 읽힌다)
+  let profile: { id: string; nickname: string } | null = null;
+  if (isUuid(v.instructor_id)) {
+    const { data } = await supabase
+      .from("instructor_profiles")
+      .select("id, nickname")
+      .eq("id", v.instructor_id)
+      .eq("is_public", true)
+      .maybeSingle();
+    if (data) {
+      profile = data;
+      v.applicant_name = data.nickname;
+    } else {
+      fieldErrors.instructor_id = E.pickAgain; // 그 사이 비공개가 된 프로필
+    }
+  } else if (v.instructor_id === NOT_IN_LIST) {
+    if (!v.applicant_name) fieldErrors.applicant_name = E.nameRequired;
+    else if (v.applicant_name.length > 50) fieldErrors.applicant_name = E.nameTooLong;
+  } else {
+    fieldErrors.instructor_id = E.pickRequired;
+  }
+
   if (!phone) fieldErrors.applicant_phone = E.phoneRequired;
   else if (!isValidPhone(phone)) fieldErrors.applicant_phone = E.phoneInvalid;
   if (!valuesOf(COUNTRIES).includes(v.nationality as never)) fieldErrors.nationality = E.nationalityRequired;
@@ -65,15 +92,20 @@ async function tryApply(formData: FormData): Promise<ApplyFormState> {
     return { error: E.checkInput, fieldErrors, values: v };
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase.from("applications").insert({
+  const row = {
     job_post_id: jobId,
     applicant_name: v.applicant_name,
     applicant_phone: phone,
     nationality: v.nationality,
     message: v.message || null,
     privacy_agreed: true,
-  });
+  };
+  let { error } = await supabase.from("applications").insert({ ...row, instructor_id: profile?.id ?? null });
+  // 안전장치: DB 보안 규칙이 아직 '프로필 연결'을 허락하지 않으면(supabase/apply-with-profile.sql 실행 전)
+  // 연결 없이 다시 저장한다. 관리자가 나중에 지원자 화면에서 직접 연결하면 된다.
+  if (error?.code === "42501" && profile) {
+    ({ error } = await supabase.from("applications").insert(row));
+  }
 
   if (error) {
     if (isDuplicateError(error)) {
@@ -95,7 +127,7 @@ async function tryApply(formData: FormData): Promise<ApplyFormState> {
   notifyAdmin({
     subject: `[InHub] 새 지원자: ${v.applicant_name}`,
     rows: [
-      ["지원자", v.applicant_name],
+      ["지원자", profile ? `${v.applicant_name} (강사 프로필에서 고름)` : v.applicant_name],
       ["국적", labelOf(COUNTRIES, v.nationality)],
       ["지원한 공고", job?.title ?? "–"],
     ],
