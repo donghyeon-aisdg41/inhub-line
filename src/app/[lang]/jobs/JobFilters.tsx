@@ -50,7 +50,7 @@ export default function JobFilters({ initial }: { initial: Filter }) {
   const any = filter.field.length + filter.region.length + filter.target.length > 0;
 
   return (
-    <div ref={rootRef} className={cn("relative z-10 flex flex-wrap items-center gap-2 sm:gap-2.5", pending && "opacity-70")}>
+    <div ref={rootRef} className="relative z-10 flex flex-wrap items-center gap-2 sm:gap-2.5" aria-busy={pending}>
       {GROUPS.map((g) => {
         const chosen = filter[g.key];
         const label = m.jobs.filters[g.key];
@@ -64,6 +64,8 @@ export default function JobFilters({ initial }: { initial: Filter }) {
                 "flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-full border bg-surface px-3 py-2.5 text-[13px] font-semibold sm:gap-5 sm:px-4 sm:text-[15px] [&::-webkit-details-marker]:hidden",
                 chosen.length ? "border-brand text-brand" : "border-line",
                 "group-open:border-brand",
+                // 목록을 바꾸는 중에는 버튼만 살짝 흐리게 (펼친 메뉴까지 흐려지면 뒤 글자가 비쳐 보인다)
+                pending && "opacity-70",
               )}
             >
               <span className="truncate">{summary}</span>

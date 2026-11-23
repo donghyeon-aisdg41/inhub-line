@@ -6,7 +6,6 @@
 //   3) 한눈에 보기: 메인 화면을 한 장에 그리고, 화면 안에서 버튼마다 설명을 단다 (마지막 화면, 한화손해보험 앱 안내 참고)
 // - 메인 화면의 <TutorialAutoOpen /> 이 '아직 안 본 사람'에게 띄운다 (이 기기의 localStorage 에 기억)
 // - 하단 '사용 방법 보기'(<TutorialOpenButton />)로 2)·3)을 다시 볼 수 있다
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n/client";
 import { LOCALE_NAMES, optionName, type Locale } from "@/i18n/config";
@@ -130,7 +129,6 @@ export default function Tutorial() {
 function LanguageStep({ onSameLanguage, onLeave }: { onSameLanguage: () => void; onLeave: () => void }) {
   const { locale, m } = useI18n();
   const t = m.tutorial;
-  const router = useRouter();
   const choices = [
     { code: "KR", name: t.korea },
     ...COUNTRIES.map((c) => ({ code: c.value, name: optionName(m.options.countries, c.value) })),
@@ -141,7 +139,9 @@ function LanguageStep({ onSameLanguage, onLeave }: { onSameLanguage: () => void;
     if (next === locale) return onSameLanguage();
     // 그 언어의 메인 화면으로 (proxy 가 고른 언어를 기억). 새 화면에서 사용 방법이 그 언어로 이어진다.
     onLeave();
-    router.push(`/${next}`);
+    // 페이지를 새로 불러와야 앞 언어로 미리 받아 둔 화면이 섞이지 않는다
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- 언어를 바꿀 때는 일부러 새로 불러온다
+    window.location.assign(`/${next}`);
   }
 
   return (
