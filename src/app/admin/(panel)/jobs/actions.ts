@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { COUNTRIES, FIELDS, REGIONS, TARGETS, valuesOf, type Option } from "@/lib/constants/options";
 import { createClient } from "@/lib/supabase/server";
+import { regionInAddress } from "@/lib/region";
 import { isUuid } from "@/lib/validation";
 
 /**
@@ -87,6 +88,10 @@ async function trySaveJob(formData: FormData): Promise<JobFormState> {
   if (v.fields.length === 0) fieldErrors.fields = "수업 분야를 하나 이상 골라 주세요.";
   if (v.country && !valuesOf(COUNTRIES).includes(v.country as never)) fieldErrors.country = "국가를 다시 골라 주세요.";
   if (v.region && !valuesOf(REGIONS).includes(v.region as never)) fieldErrors.region = "지역을 다시 골라 주세요.";
+  // 장소가 시·도로 시작하면 지역과 맞는지 본다 (예: 지역 '강원'인데 장소 '경상북도 …')
+  const placeRegion = regionInAddress(v.place);
+  if (placeRegion && v.region && placeRegion !== v.region)
+    fieldErrors.place = `장소는 ${REGIONS.find((r) => r.value === placeRegion)?.label}인데 지역은 ${REGIONS.find((r) => r.value === v.region)?.label}(으)로 골라져 있어요. 둘 중 하나를 고쳐 주세요.`;
   if (v.event_date && !DATE_PATTERN.test(v.event_date)) fieldErrors.event_date = "날짜를 다시 골라 주세요.";
   if (v.deadline && !DATE_PATTERN.test(v.deadline)) fieldErrors.deadline = "마감일을 다시 골라 주세요.";
   if (v.event_date && v.deadline && v.deadline > v.event_date)

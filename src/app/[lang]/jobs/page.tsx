@@ -9,6 +9,7 @@ import Link from "@/i18n/Link";
 import type { Messages } from "@/i18n/messages/ko";
 import { getI18n } from "@/i18n/server";
 import { rich } from "@/i18n/rich";
+import { placeWithRegion } from "@/lib/region";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/dates";
 import { isFiltered, listJobsForBoard, parseFilter, type BoardJob, type JobBoardFilter } from "./data";
@@ -82,7 +83,8 @@ function JobCard({ job, m, intlLocale }: { job: BoardJob; m: Messages; intlLocal
   const t = m.jobs;
   const o = m.options;
   const when = [formatDate(job.event_date, intlLocale), job.event_time].filter(Boolean).join(" ") || t.scheduleTbd;
-  const where = [optionName(o.regions, job.region), job.place].filter(Boolean).join(" ");
+  // 장소에 시·도가 이미 있으면 지역 이름을 또 붙이지 않는다 ('서울 서울 마포구' 방지)
+  const where = placeWithRegion(optionName(o.regions, job.region), job.place);
 
   return (
     <Link
