@@ -2,6 +2,7 @@
 // 디자인: 조원 'inhub 중간체크' 메인 화면
 import { Suspense } from "react";
 import Link from "@/i18n/Link";
+import BackToTop from "./BackToTop";
 import { ActivityRow, FieldGrid, InstructorRows, RowSkeleton } from "./HomeBrowse";
 import { TutorialAutoOpen } from "@/components/layout/Tutorial";
 import { fmt } from "@/i18n/config";
@@ -21,6 +22,8 @@ export default async function Home() {
     <main className="flex flex-1 flex-col">
       {/* 처음 온 사람에게 사용 방법 안내 */}
       <TutorialAutoOpen />
+      {/* 끝까지 내렸을 때 한 번에 맨 위로 */}
+      <BackToTop label={h.backToTop} />
       <section className="px-4 pt-9 pb-6 sm:pt-12">
         <div className="mx-auto max-w-5xl">
           <div className="mx-auto mb-7 max-w-3xl text-center">

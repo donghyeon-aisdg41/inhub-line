@@ -54,6 +54,7 @@ const fil: Messages = {
     aboutBody:
       "Ang Asian Hub ay isang kumpanyang dalubhasa sa nilalaman ng multicultural na edukasyon, na itinatag noong 2013.\n\nTinuturuan at sinusuportahan namin ang mga migranteng kababaihan na gawing propesyon ang sarili nilang wika at karanasang pangkultura, upang maging eksperto sila sa iba't ibang larangan: multicultural instructor, bilingual instructor, tagasalin at interpreter, manunulat ng picture book, at iba pa.\n\nNakikipagtulungan din kami sa mga paaralan, ahensya ng gobyerno, family center at aklatan para magpatakbo ng mga programa sa edukasyon tungkol sa pagkakaiba-iba ng kultura at sa mga kultura ng mundo, at ikinokonekta namin ang mga migranteng eksperto sa mga lugar ng pag-aaral.",
     aboutTagline: "Isang lugar kung saan nagiging edukasyon ang iba't ibang kultura, at nagiging kadalubhasaan para sa lipunan ang iba't ibang karanasan. Kasama ninyo ang Asian Hub.",
+    backToTop: "Bumalik sa itaas",
     aboutTiles: [
       { title: "Pagsasanay ng migranteng eksperto", body: "Pagsasanay ng multicultural instructor, bilingual instructor, tagasalin at interpreter, at manunulat ng picture book" },
       { title: "Edukasyon sa pagkakaiba-iba ng kultura", body: "Mga programang pang-edukasyon at karanasan kasama ang mga paaralan, ahensya ng gobyerno, aklatan at family center" },

@@ -54,6 +54,7 @@ const uz: Messages = {
     aboutBody:
       "Asian Hub — 2013-yilda tashkil etilgan, koʻp madaniyatli taʼlim kontentiga ixtisoslashgan kompaniya.\n\nBiz migrant ayollarga oʻz tili va madaniy tajribasini kasbiy mahoratga aylantirib, koʻp madaniyatli taʼlim oʻqituvchisi, ikki tilli oʻqituvchi, tarjimon, rasmli kitob muallifi kabi turli sohalarda mutaxassis boʻlib yetishishlari uchun taʼlim va koʻmak beramiz.\n\nShuningdek, maktablar, davlat muassasalari, oila markazlari va kutubxonalar bilan hamkorlikda madaniy xilma-xillik taʼlimi va jahon madaniyati bilan tanishtirish dasturlarini oʻtkazamiz hamda migrant mutaxassislarni taʼlim muassasalari bilan bogʻlaymiz.",
     aboutTagline: "Turli madaniyatlar taʼlimga, xilma-xil tajribalar esa jamiyat uchun mahoratga aylanadigan joy. Asian Hub siz bilan birga.",
+    backToTop: "Yuqoriga qaytish",
     aboutTiles: [
       { title: "Migrant mutaxassislarni tayyorlash", body: "Koʻp madaniyatli oʻqituvchi, ikki tilli oʻqituvchi, tarjimon va rasmli kitob mualliflarini tayyorlash" },
       { title: "Madaniy xilma-xillik taʼlimi", body: "Maktablar, davlat muassasalari, kutubxonalar va oila markazlari bilan taʼlim va amaliy dasturlar" },
