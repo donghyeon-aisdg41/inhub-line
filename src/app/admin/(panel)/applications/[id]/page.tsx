@@ -20,16 +20,23 @@ export const metadata: Metadata = { title: "강사 지원 상세" };
 
 export default async function AdminApplicationDetailPage({ params, searchParams }: PageProps<"/admin/applications/[id]">) {
   const { id } = await params;
-  const { linked } = await searchParams;
+  const { linked, from } = await searchParams;
   const a = await getApplicationForAdmin(id);
   if (!a) notFound();
+  // 보던 목록(공고의 '지원자' 탭이나 모든 지원자, 걸러 보기 포함)으로 돌아간다. 없으면 그 공고의 지원자 탭
+  const listHref =
+    typeof from === "string" && (from.startsWith("/admin/jobs/") || from.startsWith("/admin/applications"))
+      ? from
+      : a.job
+        ? `/admin/jobs/${a.job.id}`
+        : "/admin/applications";
   const [instructors, notes] = await Promise.all([listInstructorChoices(a.nationality), listNotes({ application_id: a.id })]);
 
   return (
     <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-2">
-        <Link href="/admin/applications" className="text-sm text-ink-muted hover:underline">
-          ← 강사 지원 목록
+        <Link href={listHref} className="text-sm text-ink-muted hover:underline">
+          ← {listHref.startsWith("/admin/jobs/") && a.job ? `‘${a.job.title}’ 지원자 목록` : "모든 지원자"}
         </Link>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={a.status} />

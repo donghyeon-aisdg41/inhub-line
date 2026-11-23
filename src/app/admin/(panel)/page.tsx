@@ -126,7 +126,7 @@ export default async function AdminDashboardPage() {
                   const left = daysUntil(j.deadline!, today);
                   return (
                     <TodoRow key={j.id} href={`/admin/jobs/${j.id}`} title={j.title} sub={left === 0 ? "오늘 마감" : `D-${left}`}>
-                      <Link href={`/admin/applications?job=${j.id}`} className="text-sm font-bold hover:underline">
+                      <Link href={`/admin/jobs/${j.id}`} className="text-sm font-bold hover:underline">
                         지원자 보기
                       </Link>
                     </TodoRow>
