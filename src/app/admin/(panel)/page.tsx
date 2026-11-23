@@ -99,6 +99,21 @@ export default async function AdminDashboardPage({ searchParams }: PageProps<"/a
       />
 
       <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-bold">한눈에 보기</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard href="/admin/requests?status=received" label="새 기관 요청" value={show(newRequests)} highlight />
+          <StatCard href="/admin/applications?status=received" label="새 강사 지원" value={show(newApplications)} highlight />
+          <StatCard
+            href="/admin/instructors"
+            label="강사 프로필"
+            value={show(instructors)}
+            sub={publicInstructors === null ? undefined : `공개 ${publicInstructors}명`}
+          />
+          <StatCard href="/admin/jobs?show=open" label="모집 중인 공고" value={show(openJobs)} />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3">
         <h2 className="text-lg font-bold">오늘 할 일</h2>
         {nothingToDo ? (
           <Card className="text-sm text-ink-muted">연락을 기다리는 요청·지원이 없어요. 곧 마감하는 공고도 없어요.</Card>
@@ -150,21 +165,6 @@ export default async function AdminDashboardPage({ searchParams }: PageProps<"/a
           </div>
         )}
         <p className="text-sm text-ink-muted">오래 기다린 순서대로 보여요. 전화·문자를 한 뒤 ‘✅ 연락했어요’를 누르면 ‘연락 완료’로 바뀌어요.</p>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-bold">한눈에 보기</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard href="/admin/requests?status=received" label="새 기관 요청" value={show(newRequests)} highlight />
-          <StatCard href="/admin/applications?status=received" label="새 강사 지원" value={show(newApplications)} highlight />
-          <StatCard
-            href="/admin/instructors"
-            label="강사 프로필"
-            value={show(instructors)}
-            sub={publicInstructors === null ? undefined : `공개 ${publicInstructors}명`}
-          />
-          <StatCard href="/admin/jobs?show=open" label="모집 중인 공고" value={show(openJobs)} />
-        </div>
       </section>
     </main>
   );
@@ -246,11 +246,12 @@ function StatCard({
 }) {
   const active = highlight && typeof value === "number" && value > 0;
   return (
-    <Link href={href} className="block">
-      <Card className={active ? "border-accent bg-accent-soft" : "hover:border-brand"}>
+    // 네모 4개 높이를 맞춘다: 칸을 꽉 채우고, 아래 설명 줄이 없는 칸도 같은 자리를 비워 둔다
+    <Link href={href} className="block h-full">
+      <Card className={`h-full ${active ? "border-accent bg-accent-soft" : "hover:border-brand"}`}>
         <p className="text-sm font-medium text-ink-muted">{label}</p>
         <p className={`mt-1 text-3xl font-bold ${active ? "text-accent" : "text-ink"}`}>{value}</p>
-        {sub && <p className="mt-1 text-sm text-ink-muted">{sub}</p>}
+        <p className="mt-1 min-h-5 text-sm text-ink-muted">{sub}</p>
       </Card>
     </Link>
   );

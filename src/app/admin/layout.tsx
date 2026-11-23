@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#000000",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
@@ -27,7 +27,10 @@ export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
       </head>
       <body className="flex min-h-full flex-col">
         <Header />
-        <div className="flex flex-1 flex-col">{children}</div>
+        {/* 관리자 화면 강조색 = 로고 분홍 (globals.css 의 [data-section="admin"]) */}
+        <div data-section="admin" className="flex flex-1 flex-col">
+          {children}
+        </div>
         <Footer tutorial={false} />
       </body>
     </html>

@@ -1,7 +1,6 @@
 "use client";
 
-// 상단 메뉴: 검은 바탕, 왼쪽 로고, 오른쪽 메뉴 + 언어 고르기. 지금 보고 있는 구역의 메뉴가 그 구역 색으로 표시된다.
-import Image from "next/image";
+// 상단 메뉴: 흰 바탕, 왼쪽 로고, 오른쪽 메뉴 + 언어 고르기. 지금 보고 있는 구역의 메뉴가 그 구역 색으로 표시된다.
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { useI18n } from "@/i18n/client";
@@ -10,17 +9,17 @@ import Link from "@/i18n/Link";
 import { cn } from "@/lib/cn";
 
 const NAV = [
-  { href: "/instructors", key: "findInstructor", match: ["/find", "/request", "/instructors", "/activities"], on: "text-green bg-[#12301b]", hover: "hover:text-green" },
-  { href: "/jobs", key: "findJobs", match: ["/jobs"], on: "text-orange bg-[#382510]", hover: "hover:text-orange" },
+  { href: "/instructors", key: "findInstructor", match: ["/find", "/request", "/instructors", "/activities"], on: "text-green bg-raised", hover: "hover:text-green" },
+  { href: "/jobs", key: "findJobs", match: ["/jobs"], on: "text-orange bg-raised", hover: "hover:text-orange" },
 ] as const;
 
 export default function Header() {
   const { m } = useI18n();
   return (
-    <header className="sticky top-0 z-20 border-b border-surface bg-header">
+    <header className="sticky top-0 z-20 border-b border-line bg-header">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
         <Link href="/" aria-label={m.nav.home} className="flex min-h-11 shrink-0 items-center">
-          <Image src="/logo.png" alt="InHub" width={420} height={137} priority className="h-7 w-auto sm:h-9" />
+          <span role="img" aria-label="InHub" className="logo-mark h-7 sm:h-9" />
         </Link>
         <Suspense fallback={<NavLinks pathname={null} />}>
           <CurrentNavLinks />
@@ -63,8 +62,8 @@ function NavLinks({ pathname }: { pathname: string | null }) {
         href="/admin"
         aria-current={isAdmin ? "page" : undefined}
         className={cn(
-          "hidden px-2 py-2 text-[13px] font-medium text-ink-muted transition-colors hover:text-pink sm:block",
-          isAdmin && "font-bold text-pink",
+          "hidden px-2 py-2 text-[13px] font-medium text-ink-muted transition-colors hover:text-green sm:block",
+          isAdmin && "font-bold text-green",
         )}
       >
         {m.nav.admin}
@@ -110,7 +109,7 @@ function LanguagePicker({ path }: { path: string | null }) {
       </summary>
       <ul
         role="list"
-        className="absolute end-0 top-full mt-2 grid max-h-[70vh] w-60 grid-cols-1 overflow-auto rounded-xl border border-line bg-[#242424] p-1.5 shadow-[0_14px_32px_#0007]"
+        className="absolute end-0 top-full mt-2 grid max-h-[70vh] w-60 grid-cols-1 overflow-auto rounded-xl border border-line bg-surface p-1.5 shadow-[0_14px_32px_#22263522]"
       >
         {LOCALES.map((l) => (
           <li key={l}>
@@ -120,7 +119,7 @@ function LanguagePicker({ path }: { path: string | null }) {
               onClick={() => choose(l)}
               aria-current={l === locale ? "true" : undefined}
               className={cn(
-                "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-start text-[15px] hover:bg-white/5",
+                "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-start text-[15px] hover:bg-raised",
                 l === locale && "font-bold text-pink",
               )}
             >

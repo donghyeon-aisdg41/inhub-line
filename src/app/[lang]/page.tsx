@@ -29,7 +29,7 @@ export default async function Home() {
           <div className="mx-auto mb-7 max-w-3xl text-center">
             <h1 className="text-[clamp(26px,5.6vw,50px)] leading-[1.25] font-extrabold tracking-[-0.05em] text-balance">
               {h.heroTitle}
-              <span className="block text-green">{h.heroTitleEm}</span>
+              <span className="block">{h.heroTitleEm}</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed tracking-[-0.035em] text-ink-muted sm:text-base">
               {h.heroDesc}
@@ -119,7 +119,7 @@ export default async function Home() {
           <span className="text-sm">{h.contact}</span>
           <a
             href={`tel:${SITE_CONTACT.phone}`}
-            className="inline-flex min-h-11 items-center rounded-[10px] bg-pink px-5 text-sm font-bold whitespace-nowrap text-[#211522] hover:shadow-[0_0_10px_#f6bffa38,0_0_24px_#f6bffa1f]"
+            className="inline-flex min-h-11 items-center rounded-[10px] bg-hub px-5 text-sm font-bold whitespace-nowrap text-on-brand hover:brightness-95"
           >
             {fmt(h.contactButton, { phone: SITE_CONTACT.phone })}
           </a>

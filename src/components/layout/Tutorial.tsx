@@ -449,7 +449,7 @@ function Overview({ onDone }: { onDone: () => void }) {
                     height={n.target.h + 4}
                     rx={(n.target.round ?? 10) + 2}
                     fill="none"
-                    stroke="#00d936"
+                    stroke="#e04b83"
                     strokeWidth="1.6"
                     strokeDasharray="5 4"
                   />
@@ -609,10 +609,10 @@ function MockHome() {
   return (
     <div className="absolute inset-0 bg-canvas text-ink">
       {/* 맨 위 메뉴 */}
-      <div className="absolute inset-x-0 top-0 flex h-11 items-center justify-between bg-black px-3">
+      <div className="absolute inset-x-0 top-0 flex h-11 items-center justify-between border-b border-line bg-header px-3">
         <span className="text-base font-extrabold">
-          <span className="text-white">In</span>
-          <span className="text-pink">Hub</span>
+          <span className="text-[#222222]">In</span>
+          <span className="text-hub">Hub</span>
         </span>
       </div>
       <span className="absolute flex items-center justify-center rounded-md bg-green/15 text-[11px] font-bold text-green" style={{ left: 174, top: 9, width: 70, height: 26 }}>
@@ -621,7 +621,7 @@ function MockHome() {
       <span className="absolute text-[11px] text-ink-muted" style={{ left: 252, top: 15 }}>
         {m.nav.findJobs}
       </span>
-      <span className="absolute flex items-center justify-center text-white" style={{ left: 316, top: 7, width: 36, height: 30 }}>
+      <span className="absolute flex items-center justify-center text-ink" style={{ left: 316, top: 7, width: 36, height: 30 }}>
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
@@ -648,7 +648,7 @@ function MockHome() {
             <span className="line-clamp-1 text-[15px] leading-tight font-extrabold">
               {t.title} {t.titleEm}
             </span>
-            <span className="mt-auto w-fit rounded-full bg-on-brand px-2.5 py-1 text-[9px] font-bold text-white">{t.cta} →</span>
+            <span className="mt-auto w-fit rounded-full bg-on-brand px-2.5 py-1 text-[9px] font-bold text-ink">{t.cta} →</span>
           </div>
         );
       })}
@@ -712,15 +712,15 @@ function Welcome() {
   return (
     <div className="flex w-full flex-col gap-1.5">
       {/* 실제 사이트 위쪽 메뉴 모양 */}
-      <div className="flex items-center justify-between rounded-xl border border-line bg-black px-3 py-2">
+      <div className="flex items-center justify-between rounded-xl border border-line bg-header px-3 py-2">
         <span className="text-lg font-extrabold tracking-tight">
-          <span className="text-white">In</span>
-          <span className="text-pink">Hub</span>
+          <span className="text-[#222222]">In</span>
+          <span className="text-hub">Hub</span>
         </span>
         <span className="flex items-center gap-2 text-[10px] text-ink-muted">
           <span>{m.nav.findInstructor}</span>
           <span>{m.nav.findJobs}</span>
-          <span className="relative flex size-8 items-center justify-center rounded-full bg-green/15 text-white">
+          <span className="relative flex size-8 items-center justify-center rounded-full bg-green/15 text-ink">
             {/* 반짝이는 동그라미: 여기를 누르세요 */}
             <span aria-hidden className="absolute inset-0 animate-ping rounded-full ring-2 ring-green" />
             <span aria-hidden className="absolute inset-0 rounded-full ring-2 ring-green" />

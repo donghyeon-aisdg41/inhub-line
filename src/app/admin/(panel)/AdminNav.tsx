@@ -10,7 +10,7 @@ const TABS = [
   { href: "/admin", label: "대시보드" },
   { href: "/admin/requests", label: "기관 요청" },
   { href: "/admin/instructors", label: "강사 프로필" },
-  { href: "/admin/jobs", label: "공고·지원자" },
+  { href: "/admin/jobs", label: "공고" },
 ] as const;
 
 type Layout = "side" | "top";
@@ -28,7 +28,7 @@ function CurrentNavItems({ layout }: { layout: Layout }) {
   return <NavItems pathname={usePathname()} layout={layout} />;
 }
 
-// 지원자 화면(/admin/applications)은 '공고·지원자' 메뉴 안에 있는 것으로 본다
+// 지원자 화면(/admin/applications)은 '공고' 메뉴 안에 있는 것으로 본다
 const isActive = (href: string, pathname: string | null) => {
   if (pathname === null) return false;
   if (href === "/admin") return pathname === "/admin";
