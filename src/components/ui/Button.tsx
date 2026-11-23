@@ -29,7 +29,7 @@ export function buttonClass({ variant = "primary", size = "md", full = false }: 
   return cn(
     "inline-flex items-center justify-center gap-2 rounded-[10px] font-bold transition-[color,background-color,border-color,filter]",
     "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand",
-    "disabled:cursor-not-allowed disabled:opacity-50",
+    "disabled:cursor-not-allowed disabled:border-[#e4dee2] disabled:bg-[#e4dee2] disabled:text-[#807980] disabled:filter-none",
     VARIANTS[variant],
     SIZES[size],
     full && "w-full",

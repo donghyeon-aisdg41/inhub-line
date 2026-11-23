@@ -17,16 +17,16 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#000000",
-          color: "#ffffff",
+          background: "#f7f8fa",
+          color: "#27242b",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "28px" }}>
-          <div style={{ width: 72, height: 72, borderRadius: 36, border: "12px solid #00d936" }} />
-          <div style={{ width: 72, height: 72, borderRadius: 36, border: "12px solid #ff8900", marginLeft: -40 }} />
+          <div style={{ width: 72, height: 72, borderRadius: 36, border: "12px solid #2a3152" }} />
+          <div style={{ width: 72, height: 72, borderRadius: 36, border: "12px solid #b83e61", marginLeft: -40 }} />
         </div>
-        <div style={{ display: "flex", fontSize: 120, fontWeight: 700, marginTop: 40 }}><span>In</span><span style={{ color: "#f6bffa" }}>Hub</span></div>
+        <div style={{ display: "flex", fontSize: 120, fontWeight: 700, marginTop: 40 }}><span>In</span><span style={{ color: "#e04b83" }}>Hub</span></div>
         <div style={{ fontSize: 40, marginTop: 12, opacity: 0.9 }}>
           Asian Hub · Migrant instructors for schools &amp; libraries
         </div>

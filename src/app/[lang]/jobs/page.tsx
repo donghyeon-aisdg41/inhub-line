@@ -89,7 +89,7 @@ function JobCard({ job, m, intlLocale }: { job: BoardJob; m: Messages; intlLocal
       href={`/jobs/${job.id}`}
       className={cn(
         "flex h-full min-h-[210px] flex-col gap-3 rounded-xl border border-line bg-surface p-5 transition-colors sm:min-h-[224px] sm:p-6",
-        job.closed ? "opacity-60" : "hover:border-brand",
+        job.closed ? "opacity-60" : "hover:border-brand hover:bg-[#fff8f5]",
       )}
     >
       <div className="flex items-start justify-between gap-3">

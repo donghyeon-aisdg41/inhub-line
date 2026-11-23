@@ -71,7 +71,7 @@ export default function JobFilters({ initial }: { initial: Filter }) {
               <span className="truncate">{summary}</span>
               <span aria-hidden className="mt-[-4px] size-2 shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-current group-open:mt-1 group-open:rotate-[225deg]" />
             </summary>
-            <div className="fixed inset-x-4 mt-2 max-h-[50vh] overflow-auto rounded-xl border border-line bg-[#242424] p-1.5 shadow-[0_14px_32px_#0007] sm:absolute sm:inset-x-auto sm:start-0 sm:top-full sm:max-h-[340px] sm:w-[280px]">
+            <div className="fixed inset-x-4 mt-2 max-h-[50vh] overflow-auto rounded-xl border border-line bg-surface p-1.5 shadow-[0_14px_32px_#22263522] sm:absolute sm:inset-x-auto sm:start-0 sm:top-full sm:max-h-[340px] sm:w-[280px]">
               <button
                 type="button"
                 onClick={() => apply({ ...filter, [g.key]: [] })}
@@ -85,14 +85,14 @@ export default function JobFilters({ initial }: { initial: Filter }) {
                 return (
                   <label
                     key={o.value}
-                    className="flex cursor-pointer items-center gap-3 border-b border-white/5 px-3 py-3 text-[15px] last:border-b-0 hover:bg-white/[0.03]"
+                    className="flex cursor-pointer items-center gap-3 border-b border-line px-3 py-3 text-[15px] last:border-b-0 hover:bg-[#f7eae3]"
                   >
                     <input type="checkbox" checked={on} onChange={() => toggle(g.key, o.value)} className="peer sr-only" />
                     <span
                       aria-hidden
                       className={cn(
                         "grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand",
-                        on ? "border-brand bg-brand text-on-brand" : "border-[#9ba39d] text-[#9ba39d]",
+                        on ? "border-brand bg-brand text-on-brand" : "border-[#968b94] text-[#968b94]",
                       )}
                     >
                       <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="2">
