@@ -9,6 +9,7 @@ import { INTL_LOCALE, fmt, optionName, optionNames } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import type { Messages } from "@/i18n/messages/ko";
 import { getI18n } from "@/i18n/server";
+import { localize } from "@/lib/localize";
 import { rich } from "@/i18n/rich";
 import { SITE_CONTACT } from "@/lib/constants/site";
 import { formatDate } from "@/lib/dates";
@@ -39,8 +40,9 @@ export default async function JobDetailPage({ params }: PageProps<"/[lang]/jobs/
 }
 
 async function JobDetail({ id }: { id: string }) {
-  const [{ locale, m }, job] = await Promise.all([getI18n(), getJobForBoard(id)]);
-  if (!job) notFound();
+  const [{ locale, m }, found] = await Promise.all([getI18n(), getJobForBoard(id)]);
+  if (!found) notFound();
+  const job = localize(found, locale); // 관리자가 쓴 글은 자동 번역본으로
 
   const t = m.jobs.detail;
   const o = m.options;

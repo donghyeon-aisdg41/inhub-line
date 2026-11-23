@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { isUuid } from "@/lib/data/instructors";
 import { PHOTO_BUCKET, isValidPhotoPath } from "@/lib/photos";
 import { createClient } from "@/lib/supabase/server";
+import { translateRow } from "@/lib/translate";
 import {
   CLASS_FORMATS,
   COUNTRIES,
@@ -140,6 +141,7 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
   };
 
   const supabase = await createClient();
+  let savedId = id;
 
   if (id) {
     const { data: before } = await supabase.from("instructor_profiles").select("photo_path").eq("id", id).maybeSingle();
@@ -151,9 +153,13 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
       await supabase.storage.from(PHOTO_BUCKET).remove([before.photo_path]);
     }
   } else {
-    const { error } = await supabase.from("instructor_profiles").insert(row);
+    const { data, error } = await supabase.from("instructor_profiles").insert(row).select("id").single();
     if (error) return { error: `저장하지 못했어요: ${error.message}`, values };
+    savedId = data.id;
   }
+
+  // 다른 언어로 볼 사람을 위해 자동 번역 (실패해도 저장은 된 상태)
+  if (savedId) await translateRow(supabase, "instructor_profiles", savedId, row);
 
   updateTag(INSTRUCTORS_TAG);
   redirect(`/admin/instructors?saved=${encodeURIComponent(values.nickname)}`);

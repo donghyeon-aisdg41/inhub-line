@@ -12,6 +12,7 @@ import { Tag } from "@/components/ui/Tag";
 import { fmt, optionName } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import { getI18n } from "@/i18n/server";
+import { localize, localizeAll } from "@/lib/localize";
 import { listPublicActivities } from "@/lib/data/activities";
 import { getPublicInstructor } from "@/lib/data/public-instructors";
 import { answersToQuery, isComplete, parseAnswers } from "@/lib/find-answers";
@@ -20,8 +21,9 @@ import { photoUrl } from "@/lib/photos";
 import ShareProfile from "./ShareProfile";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/instructors/[id]">): Promise<Metadata> {
-  const [{ m }, { id }] = await Promise.all([getI18n(), params]);
-  const instructor = await getPublicInstructor(id);
+  const [{ locale, m }, { id }] = await Promise.all([getI18n(), params]);
+  const found = await getPublicInstructor(id);
+  const instructor = found && localize(found, locale);
   if (!instructor) return { title: m.instructor.metaTitle };
   // 카카오톡 등에 링크를 보내면 강사 이름·소개와 프로필 카드(opengraph-image)가 보인다
   return { title: instructor.nickname, description: instructor.intro ?? m.instructor.metaTitle };
@@ -41,8 +43,11 @@ export default async function InstructorPage({ params, searchParams }: PageProps
 }
 
 async function InstructorDetail({ id, query }: { id: string; query: Record<string, string | string[] | undefined> }) {
-  const [{ m }, instructor, activities] = await Promise.all([getI18n(), getPublicInstructor(id), listPublicActivities(id)]);
-  if (!instructor) notFound();
+  const [{ locale, m }, found, rows] = await Promise.all([getI18n(), getPublicInstructor(id), listPublicActivities(id)]);
+  if (!found) notFound();
+  // 관리자가 쓴 글은 자동 번역본으로
+  const instructor = localize(found, locale);
+  const activities = localizeAll(rows, locale);
 
   const t = m.instructor;
   const o = m.options;

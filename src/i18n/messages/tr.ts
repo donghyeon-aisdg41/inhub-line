@@ -20,7 +20,7 @@ const tr: Messages = {
     loading: "Yükleniyor…",
     call: "Ara: {phone}",
     callShort: "Tel. {phone}",
-    koreanContent: "Eğitmen ve iş ilanı açıklamaları Korece yazılmıştır. Tarayıcınızın çeviri özelliğini deneyin.",
+    koreanContent: "Eğitmen ve iş ilanı metinleri otomatik çevrilmiştir, doğal olmayabilir. Asıl metin için Korece'ye geçin.",
   },
   notFound: { title: "Sayfa bulunamadı", body: "Adres yanlış ya da bu sayfa şu anda görüntülenemiyor." },
   error: {

@@ -20,7 +20,7 @@ const zhTw: Messages = {
     loading: "載入中…",
     call: "撥打 {phone}",
     callShort: "電話 {phone}",
-    koreanContent: "講師介紹和職缺內容是以韓文撰寫。請使用瀏覽器的翻譯功能。",
+    koreanContent: "講師與徵才內容為機器翻譯，可能不夠通順。正確內容請切換到韓文查看。",
   },
   notFound: { title: "找不到頁面", body: "網址有誤，或此頁面目前無法瀏覽。" },
   error: {

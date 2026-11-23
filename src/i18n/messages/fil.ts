@@ -20,7 +20,7 @@ const fil: Messages = {
     loading: "Naglo-load…",
     call: "Tumawag {phone}",
     callShort: "Tel. {phone}",
-    koreanContent: "Nakasulat sa Korean ang pagpapakilala sa mga instruktor at mga job post. Subukan ang translate feature ng browser.",
+    koreanContent: "Awtomatikong isinalin ang mga sulat tungkol sa guro at trabaho kaya maaaring hindi natural. Tingnan ang orihinal sa Korean.",
   },
   notFound: { title: "Hindi makita ang page", body: "Mali ang address, o hindi available ang page na ito ngayon." },
   error: {

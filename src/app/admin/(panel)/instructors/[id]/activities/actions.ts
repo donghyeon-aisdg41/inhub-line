@@ -7,6 +7,7 @@ import { REGIONS, valuesOf } from "@/lib/constants/options";
 import { isUuid } from "@/lib/data/instructors";
 import { ACTIVITY_PHOTO_LIMIT, PHOTO_BUCKET, isValidActivityPhotoPath } from "@/lib/photos";
 import { createClient } from "@/lib/supabase/server";
+import { translateRow } from "@/lib/translate";
 
 export type ActivityValues = {
   title: string;
@@ -89,6 +90,7 @@ async function trySaveActivity(formData: FormData): Promise<ActivityFormState> {
   };
 
   const supabase = await createClient();
+  let savedId = id;
 
   if (id) {
     const { data: before } = await supabase.from("instructor_activities").select("photo_paths").eq("id", id).maybeSingle();
@@ -99,9 +101,13 @@ async function trySaveActivity(formData: FormData): Promise<ActivityFormState> {
     const removed = (before?.photo_paths ?? []).filter((p: string) => !row.photo_paths.includes(p));
     if (removed.length > 0) await supabase.storage.from(PHOTO_BUCKET).remove(removed);
   } else {
-    const { error } = await supabase.from("instructor_activities").insert(row);
+    const { data, error } = await supabase.from("instructor_activities").insert(row).select("id").single();
     if (error) return { error: `저장하지 못했어요: ${error.message}`, values };
+    savedId = data.id;
   }
+
+  // 다른 언어로 볼 사람을 위해 자동 번역 (실패해도 저장은 된 상태)
+  if (savedId) await translateRow(supabase, "instructor_activities", savedId, row);
 
   redirect(activitiesHref(instructorId, "saved"));
 }

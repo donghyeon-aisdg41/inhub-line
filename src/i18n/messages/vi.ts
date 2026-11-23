@@ -20,7 +20,7 @@ const vi: Messages = {
     loading: "Đang tải…",
     call: "Gọi {phone}",
     callShort: "Gọi {phone}",
-    koreanContent: "Phần giới thiệu giảng viên và tin tuyển dụng được viết bằng tiếng Hàn. Hãy dùng chức năng dịch của trình duyệt.",
+    koreanContent: "Bài viết về giảng viên và tuyển dụng được dịch tự động nên có thể chưa tự nhiên. Hãy xem bản tiếng Hàn để biết nội dung chính xác.",
   },
   notFound: { title: "Không tìm thấy trang", body: "Địa chỉ không đúng hoặc trang này hiện không xem được." },
   error: {

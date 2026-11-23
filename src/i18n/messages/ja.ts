@@ -20,7 +20,7 @@ const ja: Messages = {
     loading: "読み込み中…",
     call: "電話する {phone}",
     callShort: "電話 {phone}",
-    koreanContent: "講師紹介や求人の内容は韓国語で書かれています。ブラウザの翻訳機能をご利用ください。",
+    koreanContent: "講師や求人の文章は機械翻訳のため、不自然な場合があります。正確な内容は韓国語でご確認ください。",
   },
   notFound: { title: "ページが見つかりません", body: "アドレスが間違っているか、現在このページは表示できません。" },
   error: {

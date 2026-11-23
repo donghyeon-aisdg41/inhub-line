@@ -8,6 +8,7 @@ import { INTL_LOCALE, fmt, optionName, optionNames } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import type { Messages } from "@/i18n/messages/ko";
 import { getI18n } from "@/i18n/server";
+import { localizeAll } from "@/lib/localize";
 import { rich } from "@/i18n/rich";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/dates";
@@ -39,7 +40,8 @@ export default async function JobsPage({ searchParams }: PageProps<"/[lang]/jobs
 }
 
 async function JobBoard({ filter }: { filter: JobBoardFilter }) {
-  const [{ locale, m }, jobs] = await Promise.all([getI18n(), listJobsForBoard(filter)]);
+  const [{ locale, m }, rows] = await Promise.all([getI18n(), listJobsForBoard(filter)]);
+  const jobs = localizeAll(rows, locale); // 관리자가 쓴 글은 자동 번역본으로
   const t = m.jobs;
   const filtered = isFiltered(filter);
   const openCount = jobs.filter((job) => !job.closed).length;

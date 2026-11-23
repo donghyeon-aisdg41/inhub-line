@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { INTL_LOCALE, optionName } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import { getI18n } from "@/i18n/server";
+import { localize } from "@/lib/localize";
 import { rich } from "@/i18n/rich";
 import { formatDate } from "@/lib/dates";
 import { formStartedAt } from "@/lib/spam-fields";
@@ -31,8 +32,9 @@ export default async function ApplyPage({ params }: PageProps<"/[lang]/jobs/[id]
 }
 
 async function Apply({ id }: { id: string }) {
-  const [{ locale, m }, job] = await Promise.all([getI18n(), getJobForBoard(id)]);
-  if (!job) notFound();
+  const [{ locale, m }, found] = await Promise.all([getI18n(), getJobForBoard(id)]);
+  if (!found) notFound();
+  const job = localize(found, locale); // 관리자가 쓴 글은 자동 번역본으로
 
   const t = m.jobs.apply;
   const summary = [

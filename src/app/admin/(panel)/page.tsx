@@ -4,11 +4,16 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/ui/Card";
+import { Notice } from "@/components/ui/Notice";
+import { translationEnabled } from "@/lib/translate";
+import { fillTranslations } from "./translate-actions";
 
 export const metadata: Metadata = { title: "대시보드" };
 
-export default async function AdminDashboardPage() {
+export default async function AdminDashboardPage({ searchParams }: PageProps<"/admin">) {
   const admin = await requireAdmin();
+  const params = await searchParams;
+  const translated = typeof params.translated === "string" ? params.translated : null;
   const supabase = await createClient();
 
   const count = async (
@@ -58,7 +63,41 @@ export default async function AdminDashboardPage() {
           <StatCard href="/admin/jobs" label="모집 중인 공고" value={show(openJobs)} />
         </div>
       </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-bold">자동 번역</h2>
+        <TranslatedNotice code={translated} />
+        <Card className="flex flex-col gap-3">
+          <p className="text-sm leading-relaxed text-ink-muted">
+            강사 소개·경력·자격증·키워드, 공고 제목·장소·보수·설명, 수업 현장 제목·장소·후기는 저장할 때 18개 언어로 자동
+            번역돼요. 기계 번역이라 어색할 수 있어요.
+            {translationEnabled()
+              ? " 예전에 저장한 글이나 번역이 실패한 글은 아래 버튼으로 한 번에 채울 수 있어요."
+              : " 지금은 번역 열쇠(GOOGLE_TRANSLATE_API_KEY)가 없어서 번역이 꺼져 있어요. 다른 언어에서도 한국어 원문이 보여요."}
+          </p>
+          {translationEnabled() && (
+            <form action={fillTranslations}>
+              <button type="submit" className="min-h-11 rounded-xl border border-line px-4 text-sm font-semibold hover:border-brand">
+                번역 채우기
+              </button>
+            </form>
+          )}
+        </Card>
+      </section>
     </main>
+  );
+}
+
+/** '번역 채우기' 결과 안내. code: 'nokey' | 'error' | '번역함-그대로-실패' */
+function TranslatedNotice({ code }: { code: string | null }) {
+  if (!code) return null;
+  if (code === "nokey") return <Notice tone="warning">번역 열쇠가 없어서 번역하지 못했어요.</Notice>;
+  if (code === "error") return <Notice tone="danger">번역하지 못했어요. 잠시 뒤 다시 눌러 주세요.</Notice>;
+  const [done, same, failed] = code.split("-").map(Number);
+  return (
+    <Notice tone={failed > 0 ? "warning" : "success"}>
+      새로 번역 {done || 0}개, 이미 번역됨 {same || 0}개{failed > 0 ? `, 실패 ${failed}개 (다시 눌러 보세요)` : ""}
+    </Notice>
   );
 }
 

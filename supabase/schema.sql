@@ -428,6 +428,16 @@ create policy "관리자: 활동 전체 관리" on public.instructor_activities
   with check (public.is_admin());
 
 
+-- ------------------------------------------------------------
+-- 9. translations: 관리자가 쓴 글의 자동 번역 (supabase/add-translations.sql 과 같은 내용)
+--    저장할 때 사이트가 Google 번역으로 채운다. { "_src": 원문, "en": {...}, "vi": {...}, ... }
+--    표 권한·RLS 는 각 표의 것을 그대로 따른다 (방문자는 읽기만, 관리자만 쓰기).
+-- ------------------------------------------------------------
+alter table public.instructor_profiles   add column if not exists translations jsonb not null default '{}'::jsonb;
+alter table public.job_posts             add column if not exists translations jsonb not null default '{}'::jsonb;
+alter table public.instructor_activities add column if not exists translations jsonb not null default '{}'::jsonb;
+
+
 -- ============================================================
 -- 관리자 지정 (스키마 실행 후, 관리자 계정을 만든 다음 '따로' 실행)
 -- 이메일을 실제 관리자 이메일로 바꿔서 실행. 실행 후 그 계정은 다시 로그인해야 적용된다.

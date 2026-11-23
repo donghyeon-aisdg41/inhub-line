@@ -20,7 +20,7 @@ const uz: Messages = {
     loading: "Yuklanmoqda…",
     call: "Qoʻngʻiroq qilish {phone}",
     callShort: "Tel. {phone}",
-    koreanContent: "Oʻqituvchilar va eʼlonlar haqidagi matnlar koreys tilida yozilgan. Brauzerning tarjima funksiyasidan foydalaning.",
+    koreanContent: "O‘qituvchi va ish e’lonlari avtomatik tarjima qilingan, shuning uchun g‘alati bo‘lishi mumkin. Asl matnni koreys tilida ko‘ring.",
   },
   notFound: { title: "Sahifa topilmadi", body: "Manzil notoʻgʻri yoki bu sahifa hozir mavjud emas." },
   error: {

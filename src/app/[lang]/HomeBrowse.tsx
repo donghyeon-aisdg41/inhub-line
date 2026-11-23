@@ -6,6 +6,7 @@ import { InstructorTile } from "@/components/instructor/InstructorTile";
 import { fmt, optionName } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import { getI18n } from "@/i18n/server";
+import { localizeAll } from "@/lib/localize";
 import { FIELDS } from "@/lib/constants/options";
 import { listPublicActivities } from "@/lib/data/activities";
 import { listBrowseInstructors } from "@/lib/data/browse";
@@ -49,7 +50,8 @@ export async function FieldGrid() {
 
 /** 2·3) 나라별 강사 + 추천 강사 */
 export async function InstructorRows() {
-  const [{ m }, instructors] = await Promise.all([getI18n(), listBrowseInstructors()]);
+  const [{ locale, m }, rows] = await Promise.all([getI18n(), listBrowseInstructors()]);
+  const instructors = localizeAll(rows, locale); // 관리자가 쓴 글은 자동 번역본으로
   if (instructors.length === 0) return null;
   const t = m.home.browse;
 
@@ -93,7 +95,8 @@ export async function InstructorRows() {
 
 /** 4) 최근 수업 현장 */
 export async function ActivityRow() {
-  const [{ m }, activities] = await Promise.all([getI18n(), listPublicActivities()]);
+  const [{ locale, m }, rows] = await Promise.all([getI18n(), listPublicActivities()]);
+  const activities = localizeAll(rows, locale);
   if (activities.length === 0) return null;
   const t = m.home.browse;
 

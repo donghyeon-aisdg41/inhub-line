@@ -30,7 +30,7 @@ const en: Messages = {
     loading: "Loading…",
     call: "Call {phone}",
     callShort: "Call {phone}",
-    koreanContent: "Instructor and job descriptions are written in Korean. Try your browser’s translate feature.",
+    koreanContent: "Instructor and job posts are machine-translated and may sound unnatural. Switch to Korean to see the original.",
   },
   notFound: {
     title: "Page not found",

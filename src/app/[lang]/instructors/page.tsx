@@ -11,6 +11,7 @@ import { fmt, optionName } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import type { Messages } from "@/i18n/messages/ko";
 import { getI18n } from "@/i18n/server";
+import { localizeAll } from "@/lib/localize";
 import { cn } from "@/lib/cn";
 import { COUNTRIES, FIELDS, REGIONS, TARGETS, type Option } from "@/lib/constants/options";
 import { listBrowseInstructors } from "@/lib/data/browse";
@@ -68,7 +69,8 @@ export default async function BrowseInstructorsPage({ searchParams }: PageProps<
 }
 
 async function Browse({ filter }: { filter: Filter }) {
-  const [{ m }, all] = await Promise.all([getI18n(), listBrowseInstructors()]);
+  const [{ locale, m }, rows] = await Promise.all([getI18n(), listBrowseInstructors()]);
+  const all = localizeAll(rows, locale); // 관리자가 쓴 글은 자동 번역본으로
   const t = m.browse;
   const shown = all.filter(
     (i) =>

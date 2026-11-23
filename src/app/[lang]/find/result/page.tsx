@@ -12,6 +12,7 @@ import { fmt, optionName, optionNames } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import type { Messages } from "@/i18n/messages/ko";
 import { getI18n } from "@/i18n/server";
+import { localizeAll } from "@/lib/localize";
 import { SITE_CONTACT } from "@/lib/constants/site";
 import { listPublicInstructors, type PublicInstructor } from "@/lib/data/public-instructors";
 import { answersToQuery, isComplete, parseAnswers, type FindAnswers } from "@/lib/find-answers";
@@ -38,7 +39,7 @@ export default async function FindResultPage({ searchParams }: PageProps<"/[lang
 }
 
 async function Result({ answers }: { answers: FindAnswers }) {
-  const { m } = await getI18n();
+  const { locale, m } = await getI18n();
   const r = m.result;
   const o = m.options;
   const query = answersToQuery(answers);
@@ -55,7 +56,7 @@ async function Result({ answers }: { answers: FindAnswers }) {
     );
   }
 
-  const instructors = await listPublicInstructors();
+  const instructors = localizeAll(await listPublicInstructors(), locale); // 관리자가 쓴 글은 자동 번역본으로
   const { matches, relaxed } = recommend(
     {
       fields: answers.fields,

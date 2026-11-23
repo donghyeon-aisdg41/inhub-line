@@ -20,7 +20,7 @@ const es: Messages = {
     loading: "Cargando…",
     call: "Llamar {phone}",
     callShort: "Tel. {phone}",
-    koreanContent: "Las presentaciones de instructores y ofertas están escritas en coreano. Pruebe la función de traducción del navegador.",
+    koreanContent: "Los textos de instructores y ofertas se traducen automáticamente y pueden sonar poco naturales. Consulta el original en coreano.",
   },
   notFound: { title: "Página no encontrada", body: "La dirección es incorrecta o esta página no está disponible ahora." },
   error: {

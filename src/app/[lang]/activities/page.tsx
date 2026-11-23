@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { fmt } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import { getI18n } from "@/i18n/server";
+import { localizeAll } from "@/lib/localize";
 import { cn } from "@/lib/cn";
 import { listPublicActivities } from "@/lib/data/activities";
 import { nameInitial } from "@/lib/initial";
@@ -47,7 +48,8 @@ export default async function ActivitiesPage({ searchParams }: PageProps<"/[lang
 }
 
 async function Activities({ selected }: { selected?: string }) {
-  const [{ m }, all] = await Promise.all([getI18n(), listPublicActivities()]);
+  const [{ locale, m }, rows] = await Promise.all([getI18n(), listPublicActivities()]);
+  const all = localizeAll(rows, locale); // 관리자가 쓴 글은 자동 번역본으로
   const t = m.activities;
 
   if (all.length === 0) {

@@ -20,7 +20,7 @@ const ms: Messages = {
     loading: "Memuatkan…",
     call: "Hubungi {phone}",
     callShort: "Tel. {phone}",
-    koreanContent: "Pengenalan pengajar dan iklan kerja ditulis dalam bahasa Korea. Cuba gunakan fungsi terjemahan pelayar anda.",
+    koreanContent: "Teks pengajar dan iklan kerja diterjemah secara automatik dan mungkin kedengaran janggal. Lihat teks asal dalam bahasa Korea.",
   },
   notFound: { title: "Halaman tidak dijumpai", body: "Alamat salah, atau halaman ini tidak boleh dilihat sekarang." },
   error: {

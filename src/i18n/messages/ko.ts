@@ -46,7 +46,7 @@ const ko = {
     loading: "불러오는 중…",
     call: "전화하기 {phone}",
     callShort: "전화 {phone}",
-    koreanContent: "강사·공고 소개 글은 한국어로 쓰여 있어요. 브라우저의 번역 기능을 함께 써 보세요.",
+    koreanContent: "강사·공고 글은 자동 번역이라 어색할 수 있어요. 정확한 내용은 한국어로 확인해 주세요.",
   },
   notFound: {
     title: "페이지를 찾을 수 없어요",

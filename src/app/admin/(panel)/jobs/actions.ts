@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { COUNTRIES, FIELDS, REGIONS, TARGETS, valuesOf, type Option } from "@/lib/constants/options";
 import { isUuid } from "@/lib/data/instructors";
 import { createClient } from "@/lib/supabase/server";
+import { translateRow } from "@/lib/translate";
 
 /** 공개 화면(일자리 게시판)의 캐시 이름 */
 const JOBS_TAG = "jobs";
@@ -113,10 +114,13 @@ async function trySaveJob(formData: FormData): Promise<JobFormState> {
   };
 
   const supabase = await createClient();
-  const { error } = id
-    ? await supabase.from("job_posts").update(row).eq("id", id)
-    : await supabase.from("job_posts").insert(row);
+  const { data: saved, error } = id
+    ? await supabase.from("job_posts").update(row).eq("id", id).select("id").single()
+    : await supabase.from("job_posts").insert(row).select("id").single();
   if (error) return { error: `저장하지 못했어요: ${error.message}`, values: v };
+
+  // 다른 언어로 볼 사람을 위해 자동 번역 (실패해도 저장은 된 상태)
+  await translateRow(supabase, "job_posts", saved.id, row);
 
   updateTag(JOBS_TAG);
   redirect(`/admin/jobs?saved=${encodeURIComponent(v.title)}`);

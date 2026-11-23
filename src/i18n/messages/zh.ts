@@ -20,7 +20,7 @@ const zh: Messages = {
     loading: "加载中…",
     call: "拨打 {phone}",
     callShort: "电话 {phone}",
-    koreanContent: "讲师介绍和招聘内容为韩语。请使用浏览器的翻译功能。",
+    koreanContent: "讲师和招聘内容为机器翻译，可能不够通顺。准确内容请切换到韩语查看。",
   },
   notFound: { title: "找不到页面", body: "地址有误，或该页面目前无法查看。" },
   error: {

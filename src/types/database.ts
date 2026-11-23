@@ -1,6 +1,7 @@
 // DB 테이블의 한 행(row) 타입. supabase/schema.sql 과 맞춰서 고친다.
 // (나중에 `npx supabase gen types typescript` 로 자동 생성한 타입으로 바꿔도 된다.)
 import type { SubmissionStatus } from "@/lib/constants/options";
+import type { Translations } from "@/lib/localize";
 
 export type InstructorProfile = {
   id: string;
@@ -16,6 +17,8 @@ export type InstructorProfile = {
   certificates: string | null;
   photo_path: string | null;
   is_public: boolean;
+  /** 자동 번역 (supabase/add-translations.sql) */
+  translations: Translations;
   created_at: string;
   updated_at: string;
 };
@@ -36,6 +39,8 @@ export type JobPost = {
   description: string | null;
   is_public: boolean;
   is_closed: boolean;
+  /** 자동 번역 (supabase/add-translations.sql) */
+  translations: Translations;
   created_at: string;
   updated_at: string;
 };
@@ -94,6 +99,8 @@ export type InstructorActivity = {
   review: string | null;
   review_by: string | null;
   is_public: boolean;
+  /** 자동 번역 (supabase/add-translations.sql) */
+  translations: Translations;
   created_at: string;
   updated_at: string;
 };
