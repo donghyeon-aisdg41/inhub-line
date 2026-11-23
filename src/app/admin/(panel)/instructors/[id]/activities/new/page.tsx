@@ -14,7 +14,7 @@ export default async function NewActivityPage({ params }: PageProps<"/admin/inst
   return (
     <main className="mx-auto flex w-full max-w-screen-md flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex flex-col gap-1">
-        <Link href={`/admin/instructors/${id}#activities`} className="text-sm text-ink-muted hover:underline">
+        <Link href={`/admin/instructors/${id}?tab=activities`} className="text-sm text-ink-muted hover:underline">
           ← {instructor.nickname} 프로필
         </Link>
         <h1 className="text-2xl font-bold">활동 추가</h1>

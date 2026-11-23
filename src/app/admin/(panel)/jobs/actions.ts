@@ -4,8 +4,15 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { COUNTRIES, FIELDS, REGIONS, TARGETS, valuesOf, type Option } from "@/lib/constants/options";
-import { isUuid } from "@/lib/data/instructors";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid } from "@/lib/validation";
+
+/**
+ * 공고 상태 (하나만 고른다). DB에는 is_public·is_closed 두 칸으로 저장한다.
+ * draft: 작성 중(게시판에 안 보임) / open: 모집 중 / closed: 마감(게시판에 '마감'으로 보이고 지원 불가)
+ */
+export type JobState = "draft" | "open" | "closed";
+const JOB_STATES: JobState[] = ["draft", "open", "closed"];
 
 /** 공개 화면(일자리 게시판)의 캐시 이름 */
 const JOBS_TAG = "jobs";
@@ -23,8 +30,9 @@ export type JobValues = {
   deadline: string;
   headcount: string;
   description: string;
-  is_public: boolean;
-  is_closed: boolean;
+  state: JobState;
+  /** 이 공고가 나온 강의 요청 id (없으면 빈칸) */
+  request_id: string;
 };
 
 export type JobFormState = {
@@ -55,8 +63,8 @@ function readValues(formData: FormData): JobValues {
     deadline: text("deadline"),
     headcount: text("headcount"),
     description: text("description"),
-    is_public: formData.get("is_public") === "on",
-    is_closed: formData.get("is_closed") === "on",
+    state: JOB_STATES.includes(formData.get("state") as JobState) ? (formData.get("state") as JobState) : "open",
+    request_id: text("request_id"),
   };
 }
 
@@ -108,18 +116,20 @@ async function trySaveJob(formData: FormData): Promise<JobFormState> {
     deadline: v.deadline || null,
     headcount,
     description: v.description || null,
-    is_public: v.is_public,
-    is_closed: v.is_closed,
+    is_public: v.state !== "draft",
+    is_closed: v.state === "closed",
+    request_id: isUuid(v.request_id) ? v.request_id : null,
   };
 
   const supabase = await createClient();
-  const { error } = id
-    ? await supabase.from("job_posts").update(row).eq("id", id)
-    : await supabase.from("job_posts").insert(row);
+  const { data: saved, error } = id
+    ? await supabase.from("job_posts").update(row).eq("id", id).select("id").single()
+    : await supabase.from("job_posts").insert(row).select("id").single();
   if (error) return { error: `저장하지 못했어요: ${error.message}`, values: v };
 
   updateTag(JOBS_TAG);
-  redirect(`/admin/jobs?saved=${encodeURIComponent(v.title)}`);
+  // 저장한 뒤에도 같은 화면에 머물러서 이어서 고칠 수 있게 한다
+  redirect(`/admin/jobs/${saved.id}?saved=1`);
 }
 
 /** 목록에서 마감 / 다시 모집 */
@@ -128,13 +138,15 @@ export async function setJobClosed(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   if (!isUuid(id)) redirect("/admin/jobs");
   const closed = formData.get("is_closed") === "true";
+  const rawBack = String(formData.get("back") ?? "");
+  const back = rawBack.startsWith("/admin/jobs") ? rawBack : "/admin/jobs";
 
   const supabase = await createClient();
   const { error } = await supabase.from("job_posts").update({ is_closed: closed }).eq("id", id);
   if (error) throw new Error(`바꾸지 못했어요: ${error.message}`);
 
   updateTag(JOBS_TAG);
-  redirect("/admin/jobs");
+  redirect(back);
 }
 
 /** 삭제: 지원자가 있는 공고는 지원 기록이 함께 지워지므로 막고, 마감 처리를 안내한다 */

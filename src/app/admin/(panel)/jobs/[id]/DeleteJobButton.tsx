@@ -14,7 +14,7 @@ export default function DeleteJobButton({
   if (applicationCount > 0) {
     return (
       <p className="text-sm text-ink-muted">
-        지원자가 {applicationCount}명 있어서 삭제할 수 없어요. 더 이상 받지 않으려면 ‘모집 마감’을 체크하세요.
+        지원자가 {applicationCount}명 있어서 삭제할 수 없어요. 더 이상 받지 않으려면 공고 상태를 ‘마감’으로 바꾸세요.
       </p>
     );
   }

@@ -1,11 +1,15 @@
-// 일자리 공고 목록: 상태별로 걸러 보기, 마감/다시 모집 바로 바꾸기
+// 일자리 공고 목록: 상태별로 걸러 보기, 검색, 마감/다시 모집 바로 바꾸기
 import type { Metadata } from "next";
 import Link from "next/link";
 import { setJobClosed } from "./actions";
+import { FilterChips, hrefWith } from "@/components/admin/FilterChips";
+import { Pagination } from "@/components/admin/Pagination";
+import { SearchBox } from "@/components/admin/SearchBox";
 import { ButtonLink } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Notice";
 import { cn } from "@/lib/cn";
 import { COUNTRIES, REGIONS, labelOf } from "@/lib/constants/options";
+import { parsePage, parseSearch } from "@/lib/data/admin-list";
 import { listJobsForAdmin, type JobFilter } from "@/lib/data/jobs";
 import { daysUntil, formatDate, todayInSeoul } from "@/lib/dates";
 
@@ -15,7 +19,7 @@ const FILTERS: { value: JobFilter; label: string }[] = [
   { value: "all", label: "전체" },
   { value: "open", label: "모집 중" },
   { value: "closed", label: "마감" },
-  { value: "private", label: "숨김" },
+  { value: "private", label: "작성 중" },
 ];
 
 export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/jobs">) {
@@ -24,8 +28,14 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
   const saved = typeof params.saved === "string" ? params.saved : null;
   const deleted = params.deleted === "1";
 
-  const jobs = await listJobsForAdmin(filter);
+  const q = parseSearch(params.q);
+  const page = parsePage(params.page);
+  const result = await listJobsForAdmin({ show: filter, q, page });
+  const jobs = result.rows;
   const today = todayInSeoul();
+  const BASE = "/admin/jobs";
+  const query = { show: filter === "all" ? null : filter, q, page: page > 1 ? String(page) : null };
+  const back = hrefWith(BASE, query, { page: query.page });
 
   return (
     <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
@@ -37,26 +47,20 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
       {saved && <Notice>‘{saved}’ 공고를 저장했어요.</Notice>}
       {deleted && <Notice>공고를 삭제했어요.</Notice>}
 
-      <nav className="flex flex-wrap gap-2" aria-label="상태로 걸러 보기">
-        {FILTERS.map((f) => (
-          <Link
-            key={f.value}
-            href={f.value === "all" ? "/admin/jobs" : `/admin/jobs?show=${f.value}`}
-            aria-current={filter === f.value ? "page" : undefined}
-            className={cn(
-              "rounded-full px-4 py-2 text-sm font-bold",
-              filter === f.value ? "bg-ink text-canvas" : "bg-surface text-ink-muted hover:text-ink",
-            )}
-          >
-            {f.label}
-          </Link>
-        ))}
-      </nav>
+      <SearchBox basePath={BASE} q={q} placeholder="공고 제목, 장소로 찾기" keep={{ show: query.show }} />
+      <FilterChips
+        label="상태로 걸러 보기"
+        chips={FILTERS.map((f) => ({
+          label: f.label,
+          active: filter === f.value,
+          href: hrefWith(BASE, query, { show: f.value === "all" ? null : f.value }),
+        }))}
+      />
 
       {jobs.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line bg-surface px-6 py-12 text-center">
-          <p className="font-bold">{filter === "all" ? "아직 등록된 공고가 없어요." : "해당하는 공고가 없어요."}</p>
-          {filter === "all" && <p className="mt-1 text-sm text-ink-muted">‘+ 새 공고’를 눌러 첫 공고를 올려 보세요.</p>}
+          <p className="font-bold">{filter === "all" && !q ? "아직 등록된 공고가 없어요." : "해당하는 공고가 없어요."}</p>
+          {filter === "all" && !q && <p className="mt-1 text-sm text-ink-muted">‘+ 새 공고’를 눌러 첫 공고를 올려 보세요.</p>}
         </div>
       ) : (
         <ul className="flex flex-col gap-3">
@@ -98,6 +102,7 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
                   <form action={setJobClosed}>
                     <input type="hidden" name="id" value={job.id} />
                     <input type="hidden" name="is_closed" value={String(!job.is_closed)} />
+                    <input type="hidden" name="back" value={back} />
                     <button
                       type="submit"
                       className="rounded-lg border border-line px-3 py-1.5 text-sm font-bold text-ink-muted hover:bg-canvas hover:text-ink"
@@ -111,12 +116,14 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
           })}
         </ul>
       )}
+
+      <Pagination basePath={BASE} page={result.page} pageCount={result.pageCount} total={result.total} query={query} />
     </main>
   );
 }
 
 function StatusPill({ closed, hidden }: { closed: boolean; hidden: boolean }) {
-  if (hidden) return <span className="rounded-full bg-canvas px-2.5 py-0.5 text-sm font-bold text-ink-muted">숨김</span>;
+  if (hidden) return <span className="rounded-full bg-canvas px-2.5 py-0.5 text-sm font-bold text-ink-muted">작성 중</span>;
   if (closed) return <span className="rounded-full bg-canvas px-2.5 py-0.5 text-sm font-bold text-ink-muted">마감</span>;
   return <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-sm font-bold text-brand-strong">모집 중</span>;
 }

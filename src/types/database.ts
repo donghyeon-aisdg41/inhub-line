@@ -16,6 +16,8 @@ export type InstructorProfile = {
   certificates: string | null;
   photo_path: string | null;
   is_public: boolean;
+  /** 보관함에 넣은 때 (null 이면 보관 안 함) */
+  archived_at: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -36,6 +38,8 @@ export type JobPost = {
   description: string | null;
   is_public: boolean;
   is_closed: boolean;
+  /** 이 공고가 나온 강의 요청 */
+  request_id: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -55,6 +59,8 @@ export type LectureRequest = {
   budget_range: string | null;
   includes_material_cost: boolean;
   instructor_id: string | null;
+  /** 실제로 보내기로 한 강사 (희망 강사와 별개) */
+  matched_instructor_id: string | null;
   org_name: string;
   contact_name: string;
   contact_phone: string;
@@ -96,4 +102,15 @@ export type InstructorActivity = {
   is_public: boolean;
   created_at: string;
   updated_at: string;
+};
+
+/** 관리자 메모·상태 변경 기록 (admin_notes). 요청이나 지원 중 하나에 붙는다. */
+export type AdminNote = {
+  id: string;
+  request_id: string | null;
+  application_id: string | null;
+  kind: "memo" | "status";
+  body: string;
+  created_by: string | null;
+  created_at: string;
 };

@@ -14,12 +14,15 @@ import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { CLASS_FORMATS, COUNTRIES, FIELDS, REGIONS, TARGETS } from "@/lib/constants/options";
 import type { InstructorProfile } from "@/types/database";
 
-function toValues(instructor?: InstructorProfile | null): InstructorValues {
+/** 새 프로필을 지원자 정보로 시작할 때 채울 값 */
+export type InstructorPrefill = { nickname: string; nationality: string | null };
+
+function toValues(instructor?: InstructorProfile | null, prefill?: InstructorPrefill): InstructorValues {
   return {
-    nickname: instructor?.nickname ?? "",
+    nickname: instructor?.nickname ?? prefill?.nickname ?? "",
     intro: instructor?.intro ?? "",
     keywords: instructor?.keywords.join(", ") ?? "",
-    nationality: instructor?.nationality ?? "",
+    nationality: instructor?.nationality ?? prefill?.nationality ?? "",
     fields: instructor?.fields ?? [],
     class_formats: instructor?.class_formats ?? [],
     targets: instructor?.targets ?? [],
@@ -31,10 +34,19 @@ function toValues(instructor?: InstructorProfile | null): InstructorValues {
   };
 }
 
-export default function InstructorForm({ instructor }: { instructor?: InstructorProfile | null }) {
+export default function InstructorForm({
+  instructor,
+  prefill,
+  applicationId,
+}: {
+  instructor?: InstructorProfile | null;
+  prefill?: InstructorPrefill;
+  /** 이 지원에서 왔으면 저장 후 그 지원과 연결한다 */
+  applicationId?: string;
+}) {
   const [state, formAction, pending] = useActionState<InstructorFormState, FormData>(saveInstructor, {});
   // 저장에 실패하면 방금 입력한 값을 다시 채워 준다
-  const v = state.values ?? toValues(instructor);
+  const v = state.values ?? toValues(instructor, prefill);
   const attempt = state.attempt ?? 0;
 
   // 오류가 난 칸을 고치기 시작하면 그 칸의 오류 문구는 바로 숨긴다
@@ -49,6 +61,7 @@ export default function InstructorForm({ instructor }: { instructor?: Instructor
       className="flex flex-col gap-6"
     >
       {instructor && <input type="hidden" name="id" value={instructor.id} />}
+      {applicationId && <input type="hidden" name="application_id" value={applicationId} />}
 
       <Card className="flex flex-col gap-6">
         <h2 className="text-lg font-bold">기본 정보</h2>
@@ -125,11 +138,14 @@ export default function InstructorForm({ instructor }: { instructor?: Instructor
         <Checkbox
           name="is_public"
           defaultChecked={v.is_public}
+          disabled={!!instructor?.archived_at}
           label={
             <>
               <span className="font-bold">사이트에 공개하기</span>
               <span className="block text-sm text-ink-muted">
-                체크하면 추천 결과와 강사 상세 화면에 보여요. 공개하려면 한 줄 소개와 수업 정보가 모두 필요해요.
+                {instructor?.archived_at
+                  ? "보관함에 있는 프로필은 공개할 수 없어요. 먼저 보관함에서 꺼내 주세요."
+                  : "체크하면 추천 결과와 강사 상세 화면에 보여요. 공개하려면 한 줄 소개와 수업 정보가 모두 필요해요."}
               </span>
             </>
           }
@@ -148,7 +164,10 @@ export default function InstructorForm({ instructor }: { instructor?: Instructor
       )}
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-        <Link href="/admin/instructors" className={buttonClass({ variant: "ghost" })}>
+        <Link
+          href={applicationId ? `/admin/applications/${applicationId}` : "/admin/instructors"}
+          className={buttonClass({ variant: "ghost" })}
+        >
           취소
         </Link>
         <Button type="submit" disabled={pending} className="sm:min-w-40">
