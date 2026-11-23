@@ -2,12 +2,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import TabLink from "../../TabLink";
 import JobForm from "../JobForm";
 import DeleteJobButton from "./DeleteJobButton";
 import ApplicationCards from "../../applications/ApplicationCards";
 import { StatusFilter } from "@/components/admin/StatusFilter";
 import { Notice } from "@/components/ui/Notice";
-import { cn } from "@/lib/cn";
 import { countApplicationsByStatus, listApplicationsForAdmin } from "@/lib/data/applications";
 import { getJobForAdmin } from "@/lib/data/jobs";
 import { parseStatus } from "@/lib/data/requests";
@@ -94,20 +94,5 @@ async function Applicants({
         <ApplicationCards applications={applications} back={back} showJob={false} />
       )}
     </section>
-  );
-}
-
-function TabLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "-mb-px border-b-3 px-4 py-3 text-base font-bold",
-        active ? "border-brand text-brand" : "border-transparent text-ink-muted hover:text-ink",
-      )}
-    >
-      {children}
-    </Link>
   );
 }

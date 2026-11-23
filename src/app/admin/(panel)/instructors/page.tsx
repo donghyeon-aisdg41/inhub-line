@@ -98,15 +98,31 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
                 <form action={setInstructorVisibility} className="shrink-0">
                   <input type="hidden" name="id" value={instructor.id} />
                   <input type="hidden" name="is_public" value={String(!instructor.is_public)} />
+                  {/* 켜기/끄기 스위치: 누르면 바로 공개 ↔ 비공개 */}
                   <button
                     type="submit"
+                    role="switch"
+                    aria-checked={instructor.is_public}
+                    aria-label={`${instructor.nickname} 사이트에 공개`}
                     title={instructor.is_public ? "눌러서 비공개로 바꾸기" : "눌러서 공개로 바꾸기"}
-                    className={cn(
-                      "rounded-full px-3 py-1.5 text-sm font-bold",
-                      instructor.is_public ? "bg-brand-soft text-brand-strong" : "bg-canvas text-ink-muted",
-                    )}
+                    className="flex flex-col items-center gap-1"
                   >
-                    {instructor.is_public ? "공개 중" : "비공개"}
+                    <span
+                      className={cn(
+                        "relative inline-flex h-7 w-12 items-center rounded-full transition-colors",
+                        instructor.is_public ? "bg-brand" : "bg-line",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "inline-block size-5 rounded-full bg-white shadow transition-transform",
+                          instructor.is_public ? "translate-x-6" : "translate-x-1",
+                        )}
+                      />
+                    </span>
+                    <span className={cn("text-xs font-bold", instructor.is_public ? "text-brand" : "text-ink-muted")}>
+                      {instructor.is_public ? "공개" : "비공개"}
+                    </span>
                   </button>
                 </form>
               </li>

@@ -37,7 +37,7 @@ export default function ActivityForm({
   const v = state.values ?? toValues(activity);
   const attempt = state.attempt ?? 0;
   const { errors: e, onChange } = useFieldErrors(attempt, state.fieldErrors);
-  const backHref = `/admin/instructors/${instructorId}#activities`;
+  const backHref = `/admin/instructors/${instructorId}?tab=activities`;
 
   return (
     <form key={attempt} action={formAction} onChange={onChange} className="flex flex-col gap-6">
