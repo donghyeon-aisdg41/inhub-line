@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { cn } from "@/lib/cn";
 
 const TABS = [
-  { href: "/admin", label: "대시보드" },
+  { href: "/admin", label: "오늘 할 일" },
   { href: "/admin/requests", label: "강의 요청" },
   { href: "/admin/applications", label: "지원자" },
   { href: "/admin/instructors", label: "강사 프로필" },
