@@ -55,7 +55,8 @@ export async function setApplicationStatus(formData: FormData) {
   const { error } = await supabase.from("applications").update({ status }).eq("id", id);
   if (error) throw new Error(`바꾸지 못했어요: ${error.message}`);
 
-  redirect(back.startsWith("/admin/applications") ? back : "/admin/applications");
+  // 지원자 목록이나 공고 상세(지원자 탭)로만 돌아간다
+  redirect(back.startsWith("/admin/applications") || back.startsWith("/admin/jobs/") ? back : "/admin/applications");
 }
 
 /** 삭제 (스팸이나 테스트 지원 정리용) */
