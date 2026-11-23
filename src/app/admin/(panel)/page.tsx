@@ -2,7 +2,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { setApplicationStatus } from "./applications/actions";
+import { setRequestStatus } from "./requests/actions";
 import { PhoneLinks } from "@/components/admin/PhoneLinks";
+import { UndoStatusNotice } from "@/components/admin/UndoStatusNotice";
 import { Card } from "@/components/ui/Card";
 import { requireAdmin } from "@/lib/auth";
 import { daysUntil, formatDateTime, todayInSeoul } from "@/lib/dates";
@@ -15,8 +18,9 @@ const WAITING_LIMIT = 5;
 /** 이 날 수 안에 마감하는 공고를 '곧 마감'으로 보여 준다 */
 const SOON_DAYS = 3;
 
-export default async function AdminDashboardPage() {
+export default async function AdminDashboardPage({ searchParams }: PageProps<"/admin">) {
   const admin = await requireAdmin();
+  const params = await searchParams;
   const supabase = await createClient();
   const today = todayInSeoul();
   const soon = new Date(`${today}T00:00:00Z`);
@@ -85,6 +89,15 @@ export default async function AdminDashboardPage() {
         {admin.email && <p className="text-sm text-ink-muted">{admin.email} 님으로 로그인했어요.</p>}
       </div>
 
+      {/* '연락했어요'를 누른 뒤: 바꾼 내용 + 되돌리기 */}
+      <UndoStatusNotice
+        action={params.kind === "application" ? setApplicationStatus : setRequestStatus}
+        changedId={params.changed}
+        from={params.from}
+        to={params.to}
+        back={`/admin?kind=${params.kind === "application" ? "application" : "request"}`}
+      />
+
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-bold">오늘 할 일</h2>
         {nothingToDo ? (
@@ -99,7 +112,7 @@ export default async function AdminDashboardPage() {
             >
               {requests.map((r) => (
                 <TodoRow key={r.id} href={`/admin/requests/${r.id}`} title={r.org_name} sub={`담당 ${r.contact_name} · ${formatDateTime(r.created_at)}`}>
-                  <PhoneLinks phone={r.contact_phone} />
+                  <ContactRow phone={r.contact_phone} id={r.id} kind="request" />
                 </TodoRow>
               ))}
             </TodoCard>
@@ -116,7 +129,7 @@ export default async function AdminDashboardPage() {
                   title={a.applicant_name}
                   sub={`${a.job?.title ?? "삭제된 공고"} · ${formatDateTime(a.created_at)}`}
                 >
-                  <PhoneLinks phone={a.applicant_phone} />
+                  <ContactRow phone={a.applicant_phone} id={a.id} kind="application" />
                 </TodoRow>
               ))}
             </TodoCard>
@@ -136,7 +149,7 @@ export default async function AdminDashboardPage() {
             )}
           </div>
         )}
-        <p className="text-sm text-ink-muted">오래 기다린 순서대로 보여요. 연락했으면 상태를 ‘연락 완료’로 바꿔 주세요.</p>
+        <p className="text-sm text-ink-muted">오래 기다린 순서대로 보여요. 전화·문자를 한 뒤 ‘✅ 연락했어요’를 누르면 ‘연락 완료’로 바뀌어요.</p>
       </section>
 
       <section className="flex flex-col gap-3">
@@ -183,6 +196,26 @@ function TodoCard({
       </div>
       {children.length === 0 ? <p className="text-sm text-ink-muted">{empty}</p> : <ul className="flex flex-col divide-y divide-line">{children}</ul>}
     </Card>
+  );
+}
+
+/** 전화·문자 + '연락했어요'(누르면 바로 '연락 완료'로 바뀌고, 위에 되돌리기가 나온다) */
+function ContactRow({ phone, id, kind }: { phone: string; id: string; kind: "request" | "application" }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <PhoneLinks phone={phone} />
+      <form action={kind === "request" ? setRequestStatus : setApplicationStatus}>
+        <input type="hidden" name="id" value={id} />
+        <input type="hidden" name="status" value="contacted" />
+        <input type="hidden" name="back" value={`/admin?kind=${kind}`} />
+        <button
+          type="submit"
+          className="inline-flex min-h-9 items-center rounded-lg bg-brand px-3 text-sm font-bold text-on-brand hover:brightness-110"
+        >
+          ✅ 연락했어요
+        </button>
+      </form>
+    </div>
   );
 }
 

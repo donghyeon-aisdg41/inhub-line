@@ -65,8 +65,9 @@ export async function setRequestStatus(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const status = parseStatus(formData.get("status"));
   const rawBack = String(formData.get("back") ?? "");
-  // 목록 주소(걸러 보기 포함)로만 돌아간다
-  const back = rawBack.startsWith("/admin/requests") ? rawBack : "/admin/requests";
+  // 목록 주소(걸러 보기 포함)나 대시보드('연락했어요' 버튼)로만 돌아간다
+  const back =
+    rawBack.startsWith("/admin/requests") || rawBack.startsWith("/admin?") ? rawBack : "/admin/requests";
   if (!isUuid(id) || !status) redirect(back);
 
   const supabase = await createClient();
