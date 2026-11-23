@@ -335,6 +335,8 @@ const tr: Messages = {
       form: {
         name: "Ad",
         nameHint: "Kore'de kullandığınız ad veya bir takma ad olabilir.",
+        pickHint: "Listeden adınızı seçin. Adınız yoksa lütfen önce Asian Hub ile iletişime geçin.",
+        pickPlaceholder: "Adınızı seçin",
         phone: "Telefon numarası",
         phoneHint: "Asian Hub sizi bu numaradan arayacak.",
         nationality: "Uyruk",
@@ -351,6 +353,8 @@ const tr: Messages = {
         badRequest: "Geçersiz istek. İlan listesinden tekrar girin.",
         nameRequired: "Adınızı yazın.",
         nameTooLong: "Ad en fazla 50 karakter olabilir.",
+        pickRequired: "Lütfen adınızı seçin.",
+        pickAgain: "Lütfen adınızı listeden tekrar seçin.",
         phoneRequired: "Telefon numaranızı yazın.",
         phoneInvalid: "Telefon numaranızı kontrol edin. Örn. 010-1234-5678",
         nationalityRequired: "Uyruğunuzu seçin.",

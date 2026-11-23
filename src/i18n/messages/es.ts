@@ -335,6 +335,8 @@ const es: Messages = {
       form: {
         name: "Nombre",
         nameHint: "Puede usar el nombre que usa en Corea o un apodo.",
+        pickHint: "Elige tu nombre de la lista. Si no aparece, contacta primero con Asian Hub.",
+        pickPlaceholder: "Elige tu nombre",
         phone: "Teléfono",
         phoneHint: "Asian Hub le llamará a este número.",
         nationality: "Nacionalidad",
@@ -351,6 +353,8 @@ const es: Messages = {
         badRequest: "Solicitud no válida. Vuelva a entrar desde la lista de ofertas.",
         nameRequired: "Escriba su nombre.",
         nameTooLong: "El nombre admite hasta 50 caracteres.",
+        pickRequired: "Elige tu nombre.",
+        pickAgain: "Vuelve a elegir tu nombre de la lista.",
         phoneRequired: "Escriba su teléfono.",
         phoneInvalid: "Revise el teléfono. Ej.: 010-1234-5678",
         nationalityRequired: "Elija su nacionalidad.",

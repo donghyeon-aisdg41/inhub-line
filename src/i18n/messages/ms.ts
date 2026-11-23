@@ -335,6 +335,8 @@ const ms: Messages = {
       form: {
         name: "Nama",
         nameHint: "Boleh guna nama yang anda gunakan di Korea atau nama samaran.",
+        pickHint: "Pilih nama anda daripada senarai. Jika tiada, sila hubungi Asian Hub dahulu.",
+        pickPlaceholder: "Pilih nama anda",
         phone: "Nombor telefon",
         phoneHint: "Asian Hub akan menghubungi anda di nombor ini.",
         nationality: "Kewarganegaraan",
@@ -351,6 +353,8 @@ const ms: Messages = {
         badRequest: "Permintaan tidak sah. Masuk semula dari senarai kerja.",
         nameRequired: "Tulis nama anda.",
         nameTooLong: "Nama maksimum 50 aksara.",
+        pickRequired: "Sila pilih nama anda.",
+        pickAgain: "Sila pilih nama anda daripada senarai sekali lagi.",
         phoneRequired: "Tulis nombor telefon anda.",
         phoneInvalid: "Semak nombor telefon. Cth.: 010-1234-5678",
         nationalityRequired: "Pilih kewarganegaraan anda.",

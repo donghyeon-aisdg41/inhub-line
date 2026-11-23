@@ -334,6 +334,8 @@ const zh: Messages = {
       form: {
         name: "姓名",
         nameHint: "可以填在韩国使用的名字或昵称。",
+        pickHint: "请从列表中选择你的名字。如果没有你的名字，请先联系 Asian Hub。",
+        pickPlaceholder: "请选择你的名字",
         phone: "电话号码",
         phoneHint: "Asian Hub 会通过此号码联系您。",
         nationality: "国籍",
@@ -350,6 +352,8 @@ const zh: Messages = {
         badRequest: "请求无效，请从招聘列表重新进入。",
         nameRequired: "请填写姓名。",
         nameTooLong: "姓名最多 50 个字。",
+        pickRequired: "请选择你的名字。",
+        pickAgain: "请从列表中重新选择你的名字。",
         phoneRequired: "请填写电话号码。",
         phoneInvalid: "请确认电话号码。例）010-1234-5678",
         nationalityRequired: "请选择国籍。",

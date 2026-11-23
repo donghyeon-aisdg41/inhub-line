@@ -335,6 +335,8 @@ const fil: Messages = {
       form: {
         name: "Pangalan",
         nameHint: "Puwede ang pangalang ginagamit mo sa Korea o nickname.",
+        pickHint: "Piliin ang pangalan mo sa listahan. Kung wala ito, makipag-ugnayan muna sa Asian Hub.",
+        pickPlaceholder: "Piliin ang pangalan mo",
         phone: "Numero ng telepono",
         phoneHint: "Tatawagan ka ng Asian Hub sa numerong ito.",
         nationality: "Nasyonalidad",
@@ -351,6 +353,8 @@ const fil: Messages = {
         badRequest: "Hindi wastong kahilingan. Pumasok ulit mula sa listahan ng trabaho.",
         nameRequired: "Isulat ang iyong pangalan.",
         nameTooLong: "Hanggang 50 karakter lang ang pangalan.",
+        pickRequired: "Pakipili ang pangalan mo.",
+        pickAgain: "Pakipili ulit ang pangalan mo sa listahan.",
         phoneRequired: "Isulat ang numero ng telepono.",
         phoneInvalid: "Pakitingnan ang numero. Hal.: 010-1234-5678",
         nationalityRequired: "Piliin ang iyong nasyonalidad.",

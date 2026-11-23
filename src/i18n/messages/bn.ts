@@ -335,6 +335,8 @@ const bn: Messages = {
       form: {
         name: "নাম",
         nameHint: "কোরিয়ায় ব্যবহৃত নাম বা ডাকনাম হলেও চলবে।",
+        pickHint: "তালিকা থেকে আপনার নাম বেছে নিন। নাম না থাকলে আগে Asian Hub-এর সাথে যোগাযোগ করুন।",
+        pickPlaceholder: "আপনার নাম বেছে নিন",
         phone: "ফোন নম্বর",
         phoneHint: "Asian Hub এই নম্বরে যোগাযোগ করবে।",
         nationality: "জাতীয়তা",
@@ -351,6 +353,8 @@ const bn: Messages = {
         badRequest: "অবৈধ অনুরোধ। কাজের তালিকা থেকে আবার প্রবেশ করুন।",
         nameRequired: "নাম লিখুন।",
         nameTooLong: "নাম সর্বোচ্চ ৫০ অক্ষর।",
+        pickRequired: "অনুগ্রহ করে আপনার নাম বেছে নিন।",
+        pickAgain: "তালিকা থেকে আবার আপনার নাম বেছে নিন।",
         phoneRequired: "ফোন নম্বর লিখুন।",
         phoneInvalid: "ফোন নম্বর আবার দেখুন। যেমন: 010-1234-5678",
         nationalityRequired: "জাতীয়তা বেছে নিন।",

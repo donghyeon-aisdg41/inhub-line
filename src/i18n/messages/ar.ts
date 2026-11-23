@@ -335,6 +335,8 @@ const ar: Messages = {
       form: {
         name: "الاسم",
         nameHint: "يمكنك كتابة الاسم الذي تستخدمه في كوريا أو اسم مستعار.",
+        pickHint: "اختر اسمك من القائمة. إذا لم يكن اسمك موجودًا، فتواصل مع Asian Hub أولًا.",
+        pickPlaceholder: "اختر اسمك",
         phone: "رقم الهاتف",
         phoneHint: "ستتصل بك Asian Hub على هذا الرقم.",
         nationality: "الجنسية",
@@ -351,6 +353,8 @@ const ar: Messages = {
         badRequest: "طلب غير صالح. ادخل مجددًا من قائمة الوظائف.",
         nameRequired: "يُرجى كتابة الاسم.",
         nameTooLong: "الاسم 50 حرفًا كحد أقصى.",
+        pickRequired: "يرجى اختيار اسمك.",
+        pickAgain: "يرجى اختيار اسمك من القائمة مرة أخرى.",
         phoneRequired: "يُرجى كتابة رقم الهاتف.",
         phoneInvalid: "يُرجى التحقق من رقم الهاتف. مثال: 010-1234-5678",
         nationalityRequired: "يُرجى اختيار الجنسية.",

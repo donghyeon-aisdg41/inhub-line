@@ -335,6 +335,8 @@ const ru: Messages = {
       form: {
         name: "Имя",
         nameHint: "Можно имя, которым вы пользуетесь в Корее, или ник.",
+        pickHint: "Выберите своё имя из списка. Если его нет, сначала свяжитесь с Asian Hub.",
+        pickPlaceholder: "Выберите своё имя",
         phone: "Номер телефона",
         phoneHint: "Asian Hub свяжется с вами по этому номеру.",
         nationality: "Гражданство",
@@ -351,6 +353,8 @@ const ru: Messages = {
         badRequest: "Неверный запрос. Зайдите снова из списка вакансий.",
         nameRequired: "Введите имя.",
         nameTooLong: "Имя — не более 50 символов.",
+        pickRequired: "Выберите своё имя.",
+        pickAgain: "Выберите имя из списка ещё раз.",
         phoneRequired: "Введите номер телефона.",
         phoneInvalid: "Проверьте номер телефона. Напр.: 010-1234-5678",
         nationalityRequired: "Выберите гражданство.",

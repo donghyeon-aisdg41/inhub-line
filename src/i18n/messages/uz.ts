@@ -335,6 +335,8 @@ const uz: Messages = {
       form: {
         name: "Ism",
         nameHint: "Koreyada ishlatadigan ismingiz yoki taxallusingiz boʻlsa ham boʻladi.",
+        pickHint: "Roʻyxatdan ismingizni tanlang. Ismingiz boʻlmasa, avval Asian Hub bilan bogʻlaning.",
+        pickPlaceholder: "Ismingizni tanlang",
         phone: "Telefon raqami",
         phoneHint: "Asian Hub shu raqam orqali bogʻlanadi.",
         nationality: "Fuqarolik",
@@ -351,6 +353,8 @@ const uz: Messages = {
         badRequest: "Notoʻgʻri soʻrov. Eʼlonlar roʻyxatidan qayta kiring.",
         nameRequired: "Ismingizni yozing.",
         nameTooLong: "Ism 50 belgidan oshmasligi kerak.",
+        pickRequired: "Ismingizni tanlang.",
+        pickAgain: "Roʻyxatdan ismingizni qayta tanlang.",
         phoneRequired: "Telefon raqamingizni yozing.",
         phoneInvalid: "Telefon raqamini tekshiring. Masalan: 010-1234-5678",
         nationalityRequired: "Fuqaroligingizni tanlang.",

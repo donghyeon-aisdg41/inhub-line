@@ -335,6 +335,8 @@ const mn: Messages = {
       form: {
         name: "Нэр",
         nameHint: "Солонгост хэрэглэдэг нэр эсвэл хоч байж болно.",
+        pickHint: "Жагсаалтаас нэрээ сонгоно уу. Нэр тань байхгүй бол эхлээд Asian Hub-тай холбогдоно уу.",
+        pickPlaceholder: "Нэрээ сонгоно уу",
         phone: "Утасны дугаар",
         phoneHint: "Asian Hub энэ дугаараар холбогдоно.",
         nationality: "Иргэншил",
@@ -351,6 +353,8 @@ const mn: Messages = {
         badRequest: "Буруу хүсэлт. Ажлын жагсаалтаас дахин орно уу.",
         nameRequired: "Нэрээ бичнэ үү.",
         nameTooLong: "Нэр 50 тэмдэгтээс хэтрэхгүй.",
+        pickRequired: "Нэрээ сонгоно уу.",
+        pickAgain: "Жагсаалтаас нэрээ дахин сонгоно уу.",
         phoneRequired: "Утасны дугаараа бичнэ үү.",
         phoneInvalid: "Утасны дугаараа шалгана уу. Жишээ: 010-1234-5678",
         nationalityRequired: "Иргэншлээ сонгоно уу.",

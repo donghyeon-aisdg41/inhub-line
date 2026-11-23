@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ApplyForm from "./ApplyForm";
+import { listInstructorNamesForApply } from "@/lib/data/public-instructors";
 import { ButtonLink } from "@/components/ui/Button";
 import { INTL_LOCALE, optionName } from "@/i18n/config";
 import Link from "@/i18n/Link";
@@ -31,7 +32,7 @@ export default async function ApplyPage({ params }: PageProps<"/[lang]/jobs/[id]
 }
 
 async function Apply({ id }: { id: string }) {
-  const [{ locale, m }, job] = await Promise.all([getI18n(), getJobForBoard(id)]);
+  const [{ locale, m }, job, instructors] = await Promise.all([getI18n(), getJobForBoard(id), listInstructorNamesForApply()]);
   if (!job) notFound();
 
   const t = m.jobs.apply;
@@ -69,7 +70,7 @@ async function Apply({ id }: { id: string }) {
         <>
           <p className="text-base">{rich(t.intro, { contact: <span className="font-bold">{t.introContact}</span> })}</p>
           {/* 폼을 만든 시각을 서버가 적어 준다 (스팸 방지). 이 화면은 요청마다 새로 그려진다. */}
-          <ApplyForm jobId={job.id} startedAt={formStartedAt()} />
+          <ApplyForm jobId={job.id} instructors={instructors} startedAt={formStartedAt()} />
         </>
       )}
     </>

@@ -335,6 +335,8 @@ const th: Messages = {
       form: {
         name: "ชื่อ",
         nameHint: "ใช้ชื่อที่ใช้ในเกาหลีหรือชื่อเล่นก็ได้",
+        pickHint: "เลือกชื่อของคุณจากรายการ ถ้าไม่มีชื่อ กรุณาติดต่อ Asian Hub ก่อน",
+        pickPlaceholder: "เลือกชื่อของคุณ",
         phone: "เบอร์โทรศัพท์",
         phoneHint: "Asian Hub จะติดต่อทางเบอร์นี้",
         nationality: "สัญชาติ",
@@ -351,6 +353,8 @@ const th: Messages = {
         badRequest: "คำขอไม่ถูกต้อง โปรดเข้าใหม่จากรายการงาน",
         nameRequired: "โปรดเขียนชื่อ",
         nameTooLong: "ชื่อได้ไม่เกิน 50 ตัวอักษร",
+        pickRequired: "กรุณาเลือกชื่อของคุณ",
+        pickAgain: "กรุณาเลือกชื่อจากรายการอีกครั้ง",
         phoneRequired: "โปรดเขียนเบอร์โทรศัพท์",
         phoneInvalid: "โปรดตรวจเบอร์โทรอีกครั้ง เช่น 010-1234-5678",
         nationalityRequired: "โปรดเลือกสัญชาติ",

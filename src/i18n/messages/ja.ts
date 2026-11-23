@@ -334,6 +334,8 @@ const ja: Messages = {
       form: {
         name: "名前",
         nameHint: "韓国で使っている名前やニックネームでも大丈夫です。",
+        pickHint: "リストから名前を選んでください。名前がない場合は、先にアジアンハブへご連絡ください。",
+        pickPlaceholder: "名前を選んでください",
         phone: "電話番号",
         phoneHint: "Asian Hub からこの番号にご連絡します。",
         nationality: "国籍",
@@ -350,6 +352,8 @@ const ja: Messages = {
         badRequest: "不正なリクエストです。求人一覧からもう一度お入りください。",
         nameRequired: "名前を書いてください。",
         nameTooLong: "名前は 50 文字までです。",
+        pickRequired: "名前を選んでください。",
+        pickAgain: "リストから名前をもう一度選んでください。",
         phoneRequired: "電話番号を書いてください。",
         phoneInvalid: "電話番号をもう一度確認してください。例）010-1234-5678",
         nationalityRequired: "国籍を選んでください。",
