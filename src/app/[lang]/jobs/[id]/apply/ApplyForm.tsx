@@ -105,7 +105,7 @@ function NameAndNationality({
 }) {
   const { m } = useI18n();
   const t = m.jobs.apply.form;
-  // 강사 프로필이 하나도 없으면 처음부터 직접 쓰기
+  // 이름은 강사 프로필 목록에서만 고른다. 목록을 못 불러왔을 때(0명)만 폼이 막히지 않게 이름을 직접 쓰게 한다
   const initialChoice = values?.instructor_id || (instructors.length === 0 ? NOT_IN_LIST : "");
   const [choice, setChoice] = useState(initialChoice);
   const nationalityRef = useRef<HTMLSelectElement>(null);
@@ -119,28 +119,30 @@ function NameAndNationality({
 
   return (
     <>
-      <Field label={t.name} htmlFor="instructor_id" required hint={t.pickHint} error={e.instructor_id}>
-        <Select
-          id="instructor_id"
-          name="instructor_id"
-          defaultValue={initialChoice}
-          onChange={(event) => pick(event.target.value)}
-          aria-invalid={!!e.instructor_id}
-        >
-          <option value="" disabled>
-            {t.pickPlaceholder}
-          </option>
-          {instructors.map((i) => (
-            <option key={i.id} value={i.id}>
-              {i.nickname} ({m.options.countries[i.nationality as keyof typeof m.options.countries] ?? i.nationality})
+      {instructors.length === 0 && <input type="hidden" name="instructor_id" value={NOT_IN_LIST} />}
+      {instructors.length > 0 && (
+        <Field label={t.name} htmlFor="instructor_id" required hint={t.pickHint} error={e.instructor_id}>
+          <Select
+            id="instructor_id"
+            name="instructor_id"
+            defaultValue={initialChoice}
+            onChange={(event) => pick(event.target.value)}
+            aria-invalid={!!e.instructor_id}
+          >
+            <option value="" disabled>
+              {t.pickPlaceholder}
             </option>
-          ))}
-          <option value={NOT_IN_LIST}>{t.notInList}</option>
-        </Select>
-      </Field>
+            {instructors.map((i) => (
+              <option key={i.id} value={i.id}>
+                {i.nickname} ({m.options.countries[i.nationality as keyof typeof m.options.countries] ?? i.nationality})
+              </option>
+            ))}
+          </Select>
+        </Field>
+      )}
 
       {choice === NOT_IN_LIST && (
-        <Field label={t.nameInput} htmlFor="applicant_name" required hint={t.nameHint} error={e.applicant_name}>
+        <Field label={t.name} htmlFor="applicant_name" required hint={t.nameHint} error={e.applicant_name}>
           <Input
             id="applicant_name"
             name="applicant_name"

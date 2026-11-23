@@ -335,10 +335,8 @@ const es: Messages = {
       form: {
         name: "Nombre",
         nameHint: "Puede usar el nombre que usa en Corea o un apodo.",
-        pickHint: "Si tienes un perfil de instructor, elígelo de la lista. Si no, elige ‘No estoy en la lista’ y escribe tu nombre.",
+        pickHint: "Elige tu nombre de la lista. Si no aparece, contacta primero con Asian Hub.",
         pickPlaceholder: "Elige tu nombre",
-        notInList: "No estoy en la lista (escribirlo)",
-        nameInput: "Escribe tu nombre",
         phone: "Teléfono",
         phoneHint: "Asian Hub le llamará a este número.",
         nationality: "Nacionalidad",

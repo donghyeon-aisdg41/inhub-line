@@ -335,10 +335,8 @@ const tr: Messages = {
       form: {
         name: "Ad",
         nameHint: "Kore'de kullandığınız ad veya bir takma ad olabilir.",
-        pickHint: "Eğitmen profiliniz varsa listeden seçin. Yoksa ‘Listede yok’u seçip adınızı yazın.",
+        pickHint: "Listeden adınızı seçin. Adınız yoksa lütfen önce Asian Hub ile iletişime geçin.",
         pickPlaceholder: "Adınızı seçin",
-        notInList: "Listede yok (kendim yazacağım)",
-        nameInput: "Adınızı yazın",
         phone: "Telefon numarası",
         phoneHint: "Asian Hub sizi bu numaradan arayacak.",
         nationality: "Uyruk",

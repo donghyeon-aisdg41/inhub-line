@@ -374,10 +374,8 @@ const ko = {
       form: {
         name: "이름",
         nameHint: "한국에서 쓰는 이름이나 닉네임도 괜찮아요.",
-        pickHint: "강사 프로필이 있으면 목록에서 골라 주세요. 없으면 ‘목록에 없어요’를 고르고 이름을 써 주세요.",
+        pickHint: "목록에서 이름을 골라 주세요. 이름이 없으면 아시안허브에 먼저 연락해 주세요.",
         pickPlaceholder: "이름을 골라 주세요",
-        notInList: "목록에 없어요 (직접 쓰기)",
-        nameInput: "이름 직접 쓰기",
         phone: "전화번호",
         phoneHint: "아시안허브가 이 번호로 연락드려요.",
         nationality: "국적",

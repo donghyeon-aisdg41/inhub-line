@@ -335,10 +335,8 @@ const ms: Messages = {
       form: {
         name: "Nama",
         nameHint: "Boleh guna nama yang anda gunakan di Korea atau nama samaran.",
-        pickHint: "Jika anda ada profil pengajar, pilih daripada senarai. Jika tiada, pilih ‘Tiada dalam senarai’ dan tulis nama anda.",
+        pickHint: "Pilih nama anda daripada senarai. Jika tiada, sila hubungi Asian Hub dahulu.",
         pickPlaceholder: "Pilih nama anda",
-        notInList: "Tiada dalam senarai (tulis sendiri)",
-        nameInput: "Tulis nama anda",
         phone: "Nombor telefon",
         phoneHint: "Asian Hub akan menghubungi anda di nombor ini.",
         nationality: "Kewarganegaraan",

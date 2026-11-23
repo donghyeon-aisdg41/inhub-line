@@ -334,10 +334,8 @@ const zhTw: Messages = {
       form: {
         name: "姓名",
         nameHint: "可以填在韓國使用的名字或暱稱。",
-        pickHint: "如果你有講師資料，請從清單中選擇。沒有的話，請選「清單裡沒有」，再寫上名字。",
+        pickHint: "請從清單中選擇你的名字。如果沒有你的名字，請先聯絡 Asian Hub。",
         pickPlaceholder: "請選擇你的名字",
-        notInList: "清單裡沒有（自己寫）",
-        nameInput: "自己寫名字",
         phone: "電話號碼",
         phoneHint: "Asian Hub 會透過此號碼聯絡您。",
         nationality: "國籍",

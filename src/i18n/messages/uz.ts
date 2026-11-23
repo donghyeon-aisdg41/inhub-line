@@ -335,10 +335,8 @@ const uz: Messages = {
       form: {
         name: "Ism",
         nameHint: "Koreyada ishlatadigan ismingiz yoki taxallusingiz boʻlsa ham boʻladi.",
-        pickHint: "Oʻqituvchi profilingiz boʻlsa, roʻyxatdan tanlang. Boʻlmasa, ‘Roʻyxatda yoʻq’ni tanlab, ismingizni yozing.",
+        pickHint: "Roʻyxatdan ismingizni tanlang. Ismingiz boʻlmasa, avval Asian Hub bilan bogʻlaning.",
         pickPlaceholder: "Ismingizni tanlang",
-        notInList: "Roʻyxatda yoʻq (oʻzim yozaman)",
-        nameInput: "Ismingizni yozing",
         phone: "Telefon raqami",
         phoneHint: "Asian Hub shu raqam orqali bogʻlanadi.",
         nationality: "Fuqarolik",

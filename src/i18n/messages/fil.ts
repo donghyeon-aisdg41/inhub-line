@@ -335,10 +335,8 @@ const fil: Messages = {
       form: {
         name: "Pangalan",
         nameHint: "Puwede ang pangalang ginagamit mo sa Korea o nickname.",
-        pickHint: "Kung may instructor profile ka, piliin ito sa listahan. Kung wala, piliin ang ‘Wala sa listahan’ at isulat ang pangalan mo.",
+        pickHint: "Piliin ang pangalan mo sa listahan. Kung wala ito, makipag-ugnayan muna sa Asian Hub.",
         pickPlaceholder: "Piliin ang pangalan mo",
-        notInList: "Wala sa listahan (isusulat ko)",
-        nameInput: "Isulat ang pangalan mo",
         phone: "Numero ng telepono",
         phoneHint: "Tatawagan ka ng Asian Hub sa numerong ito.",
         nationality: "Nasyonalidad",

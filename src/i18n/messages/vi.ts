@@ -339,10 +339,8 @@ const vi: Messages = {
       form: {
         name: "Họ tên",
         nameHint: "Có thể dùng tên bạn dùng ở Hàn Quốc hoặc biệt danh.",
-        pickHint: "Nếu bạn có hồ sơ giảng viên, hãy chọn trong danh sách. Nếu không, hãy chọn ‘Không có trong danh sách’ và viết tên.",
+        pickHint: "Hãy chọn tên của bạn trong danh sách. Nếu không có tên, vui lòng liên hệ Asian Hub trước.",
         pickPlaceholder: "Chọn tên của bạn",
-        notInList: "Không có trong danh sách (tự viết)",
-        nameInput: "Viết tên của bạn",
         phone: "Số điện thoại",
         phoneHint: "Asian Hub sẽ liên lạc qua số này.",
         nationality: "Quốc tịch",

@@ -358,10 +358,8 @@ const en: Messages = {
       form: {
         name: "Name",
         nameHint: "The name you use in Korea or a nickname is fine.",
-        pickHint: "If you have an instructor profile, choose it from the list. If not, choose ‘Not in the list’ and type your name.",
+        pickHint: "Choose your name from the list. If your name is not there, please contact Asian Hub first.",
         pickPlaceholder: "Choose your name",
-        notInList: "Not in the list (type it)",
-        nameInput: "Type your name",
         phone: "Phone number",
         phoneHint: "Asian Hub will contact you at this number.",
         nationality: "Nationality",

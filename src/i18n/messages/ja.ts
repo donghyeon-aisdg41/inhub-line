@@ -334,10 +334,8 @@ const ja: Messages = {
       form: {
         name: "名前",
         nameHint: "韓国で使っている名前やニックネームでも大丈夫です。",
-        pickHint: "講師プロフィールがある方はリストから選んでください。ない方は「リストにない」を選んで名前を書いてください。",
+        pickHint: "リストから名前を選んでください。名前がない場合は、先にアジアンハブへご連絡ください。",
         pickPlaceholder: "名前を選んでください",
-        notInList: "リストにない（自分で書く）",
-        nameInput: "名前を書く",
         phone: "電話番号",
         phoneHint: "Asian Hub からこの番号にご連絡します。",
         nationality: "国籍",
