@@ -9,9 +9,8 @@ import { cn } from "@/lib/cn";
 const TABS = [
   { href: "/admin", label: "대시보드" },
   { href: "/admin/requests", label: "기관 요청" },
-  { href: "/admin/applications", label: "강사 지원" },
   { href: "/admin/instructors", label: "강사 프로필" },
-  { href: "/admin/jobs", label: "공고" },
+  { href: "/admin/jobs", label: "공고·지원자" },
 ] as const;
 
 type Layout = "side" | "top";
@@ -29,8 +28,13 @@ function CurrentNavItems({ layout }: { layout: Layout }) {
   return <NavItems pathname={usePathname()} layout={layout} />;
 }
 
-const isActive = (href: string, pathname: string | null) =>
-  pathname !== null && (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
+// 지원자 화면(/admin/applications)은 '공고·지원자' 메뉴 안에 있는 것으로 본다
+const isActive = (href: string, pathname: string | null) => {
+  if (pathname === null) return false;
+  if (href === "/admin") return pathname === "/admin";
+  if (href === "/admin/jobs" && pathname.startsWith("/admin/applications")) return true;
+  return pathname.startsWith(href);
+};
 
 function NavItems({ pathname, layout }: { pathname: string | null; layout: Layout }) {
   if (layout === "side") {

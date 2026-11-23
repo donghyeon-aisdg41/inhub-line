@@ -99,7 +99,7 @@ async function tryApply(formData: FormData): Promise<ApplyFormState> {
       ["국적", labelOf(COUNTRIES, v.nationality)],
       ["지원한 공고", job?.title ?? "–"],
     ],
-    link: { label: "관리자 화면에서 확인하기", path: `/admin/applications?job=${jobId}&status=received` },
+    link: { label: "관리자 화면에서 확인하기", path: `/admin/jobs/${jobId}?status=received` },
   });
 
   redirect(DONE);

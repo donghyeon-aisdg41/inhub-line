@@ -91,7 +91,7 @@ export default async function AdminJobsPage({ searchParams }: PageProps<"/admin/
                 </Link>
 
                 <div className="flex shrink-0 items-center justify-between gap-3 sm:flex-col sm:items-end">
-                  <Link href={`/admin/applications?job=${job.id}`} className="text-sm hover:underline">
+                  <Link href={`/admin/jobs/${job.id}`} className="text-sm hover:underline">
                     지원자 <span className="font-bold">{job.applicationCount}</span>명
                     {job.newApplicationCount > 0 && (
                       <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-on-brand">
