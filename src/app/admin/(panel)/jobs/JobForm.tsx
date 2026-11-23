@@ -4,16 +4,26 @@
 // 항목: 제목, 분야, 국가, 대상, 일시, 지역·장소, 보수, 마감일, 모집 인원, 상세 설명
 import Link from "next/link";
 import { useActionState } from "react";
-import { saveJob, type JobFormState, type JobValues } from "./actions";
+import { saveJob, type JobFormState, type JobState, type JobValues } from "./actions";
 import { buttonClass, Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ChoiceGroup, Checkbox } from "@/components/ui/Choice";
+import { ChoiceGroup } from "@/components/ui/Choice";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { COUNTRIES, FIELDS, REGIONS, TARGETS } from "@/lib/constants/options";
 import { useFieldErrors } from "@/lib/useFieldErrors";
 import type { JobPost } from "@/types/database";
 
-function toValues(job?: JobPost | null): JobValues {
+/** 공고 상태 선택지 (하나만 고른다) */
+const JOB_STATE_OPTIONS = [
+  { value: "draft", label: "작성 중 (게시판에 안 보임)" },
+  { value: "open", label: "모집 중" },
+  { value: "closed", label: "마감 (더 이상 지원 안 받음)" },
+] as const satisfies readonly { value: JobState; label: string }[];
+
+const stateOf = (job: JobPost): JobState => (!job.is_public ? "draft" : job.is_closed ? "closed" : "open");
+
+function toValues(job?: JobPost | null, prefill?: Partial<JobValues>): JobValues {
+  if (!job && prefill) return { ...toValues(), ...prefill };
   return {
     title: job?.title ?? "",
     fields: job?.fields ?? [],
@@ -27,20 +37,36 @@ function toValues(job?: JobPost | null): JobValues {
     deadline: job?.deadline ?? "",
     headcount: job?.headcount?.toString() ?? "",
     description: job?.description ?? "",
-    is_public: job?.is_public ?? true,
-    is_closed: job?.is_closed ?? false,
+    state: job ? stateOf(job) : "open",
+    request_id: job?.request_id ?? "",
   };
 }
 
-export default function JobForm({ job }: { job?: JobPost | null }) {
+export default function JobForm({
+  job,
+  prefill,
+  requestLabel,
+}: {
+  job?: JobPost | null;
+  /** 새 공고를 기관 요청 내용으로 시작할 때 채울 값 */
+  prefill?: Partial<JobValues>;
+  /** 연결된 기관 요청 이름 (안내 문구용) */
+  requestLabel?: string;
+}) {
   const [state, formAction, pending] = useActionState<JobFormState, FormData>(saveJob, {});
-  const v = state.values ?? toValues(job);
+  const v = state.values ?? toValues(job, prefill);
   const attempt = state.attempt ?? 0;
   const { errors: e, onChange } = useFieldErrors(attempt, state.fieldErrors);
 
   return (
     <form key={attempt} action={formAction} onChange={onChange} className="flex flex-col gap-6">
       {job && <input type="hidden" name="id" value={job.id} />}
+      {v.request_id && <input type="hidden" name="request_id" value={v.request_id} />}
+      {requestLabel && (
+        <p className="rounded-xl bg-brand-soft px-4 py-3 text-sm text-ink">
+          ‘{requestLabel}’ 기관 요청과 연결된 공고예요. 기관 이름·연락처는 강사에게 보이지 않아요.
+        </p>
+      )}
 
       <Card className="flex flex-col gap-6">
         <h2 className="text-lg font-bold">공고 내용</h2>
@@ -129,28 +155,9 @@ export default function JobForm({ job }: { job?: JobPost | null }) {
       </Card>
 
       <Card className="flex flex-col gap-4">
-        <Checkbox
-          name="is_public"
-          defaultChecked={v.is_public}
-          label={
-            <>
-              <span className="font-bold">게시판에 보이기</span>
-              <span className="block text-sm text-ink-muted">체크를 풀면 강사들에게 보이지 않아요. 작성 중일 때 쓰세요.</span>
-            </>
-          }
-        />
-        <Checkbox
-          name="is_closed"
-          defaultChecked={v.is_closed}
-          label={
-            <>
-              <span className="font-bold">모집 마감</span>
-              <span className="block text-sm text-ink-muted">
-                게시판에는 ‘마감’으로 보이고 더 이상 지원을 받지 않아요. 마감일이 지나도 자동으로 지원이 막혀요.
-              </span>
-            </>
-          }
-        />
+        <Field label="공고 상태" hint="마감일이 지나면 '모집 중'이어도 자동으로 지원이 막혀요.">
+          <ChoiceGroup name="state" options={JOB_STATE_OPTIONS} defaultValue={v.state} columns={1} required legend="공고 상태" />
+        </Field>
       </Card>
 
       {state.error && (

@@ -1,69 +1,87 @@
-// 강사 프로필 목록: 공개 여부로 걸러 보기, 공개/비공개 바로 바꾸기
+// 강사 프로필 목록: 공개 여부·보관함으로 걸러 보기, 검색, 공개/비공개 바로 바꾸기
 import { nameInitial } from "@/lib/initial";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { setInstructorVisibility } from "./actions";
+import { restoreInstructor, setInstructorVisibility } from "./actions";
+import { FilterChips, hrefWith } from "@/components/admin/FilterChips";
+import { Pagination } from "@/components/admin/Pagination";
+import { SearchBox } from "@/components/admin/SearchBox";
 import { ButtonLink } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Notice";
 import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { COUNTRIES, FIELDS, labelOf } from "@/lib/constants/options";
+import { parsePage, parseSearch } from "@/lib/data/admin-list";
 import { listInstructorsForAdmin, type VisibilityFilter } from "@/lib/data/instructors";
 import { photoUrl } from "@/lib/photos";
+import { isUuid } from "@/lib/validation";
 
 export const metadata: Metadata = { title: "강사 프로필" };
+
+const BASE = "/admin/instructors";
 
 const FILTERS: { value: VisibilityFilter; label: string }[] = [
   { value: "all", label: "전체" },
   { value: "public", label: "공개" },
   { value: "private", label: "비공개" },
+  { value: "archived", label: "보관함" },
 ];
 
 export default async function AdminInstructorsPage({ searchParams }: PageProps<"/admin/instructors">) {
   const params = await searchParams;
-  const filter = FILTERS.some((f) => f.value === params.show) ? (params.show as VisibilityFilter) : "all";
-  const saved = typeof params.saved === "string" ? params.saved : null;
-  const deleted = params.deleted === "1";
+  const show = FILTERS.some((f) => f.value === params.show) ? (params.show as VisibilityFilter) : "all";
+  const q = parseSearch(params.q);
+  const page = parsePage(params.page);
+  const archivedView = show === "archived";
 
-  const instructors = await listInstructorsForAdmin(filter);
+  const result = await listInstructorsForAdmin({ show, q, page });
+  const query = { show: show === "all" ? null : show, q, page: page > 1 ? String(page) : null };
+  const back = hrefWith(BASE, query, { page: query.page });
+  const missingId = isUuid(params.mid) ? params.mid : null;
 
   return (
-    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-6 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
+    <main className="mx-auto flex w-full max-w-screen-lg flex-col gap-5 px-4 py-8 sm:mx-0 sm:px-0 sm:py-2">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">강사 프로필</h1>
         <ButtonLink href="/admin/instructors/new">+ 새 강사</ButtonLink>
       </div>
 
-      {saved && <Notice>‘{saved}’ 프로필을 저장했어요.</Notice>}
-      {deleted && <Notice>프로필을 삭제했어요.</Notice>}
-
-      <nav className="flex gap-2" aria-label="공개 여부로 걸러 보기">
-        {FILTERS.map((f) => (
-          <Link
-            key={f.value}
-            href={f.value === "all" ? "/admin/instructors" : `/admin/instructors?show=${f.value}`}
-            aria-current={filter === f.value ? "page" : undefined}
-            className={cn(
-              "rounded-full px-4 py-2 text-sm font-bold",
-              filter === f.value ? "bg-ink text-canvas" : "bg-surface text-ink-muted hover:text-ink",
-            )}
-          >
-            {f.label}
+      {typeof params.saved === "string" && <Notice>‘{params.saved}’ 프로필을 저장했어요.</Notice>}
+      {params.archived === "1" && <Notice>프로필을 보관함에 넣었어요. ‘보관함’에서 다시 꺼낼 수 있어요.</Notice>}
+      {params.deleted === "1" && <Notice>프로필을 영구 삭제했어요.</Notice>}
+      {missingId && typeof params.missing === "string" && (
+        <Notice tone="warning">
+          ‘{typeof params.mname === "string" ? params.mname : "이 강사"}’ 님을 공개하려면 {params.missing}을(를) 채워야 해요.{" "}
+          <Link href={`/admin/instructors/${missingId}`} className="font-bold underline">
+            채우러 가기
           </Link>
-        ))}
-      </nav>
+        </Notice>
+      )}
 
-      {instructors.length === 0 ? (
+      <SearchBox basePath={BASE} q={q} placeholder="닉네임, 한 줄 소개로 찾기" keep={{ show: query.show }} />
+      <FilterChips
+        label="공개 여부로 걸러 보기"
+        chips={FILTERS.map((f) => ({
+          label: f.label,
+          active: show === f.value,
+          href: hrefWith(BASE, query, { show: f.value === "all" ? null : f.value }),
+        }))}
+      />
+      {archivedView && (
+        <p className="text-sm text-ink-muted">보관한 강사는 사이트와 강사 고르기 목록에서 빠져요. 꺼내면 비공개로 돌아와요.</p>
+      )}
+
+      {result.rows.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line bg-surface px-6 py-12 text-center">
-          <p className="font-bold">{filter === "all" ? "아직 등록된 강사가 없어요." : "해당하는 강사가 없어요."}</p>
-          {filter === "all" && (
-            <p className="mt-1 text-sm text-ink-muted">‘+ 새 강사’를 눌러 첫 프로필을 만들어 보세요.</p>
-          )}
+          <p className="font-bold">
+            {archivedView ? "보관함이 비어 있어요." : show === "all" && !q ? "아직 등록된 강사가 없어요." : "해당하는 강사가 없어요."}
+          </p>
+          {show === "all" && !q && <p className="mt-1 text-sm text-ink-muted">‘+ 새 강사’를 눌러 첫 프로필을 만들어 보세요.</p>}
         </div>
       ) : (
         <ul className="flex flex-col gap-3">
-          {instructors.map((instructor) => {
+          {result.rows.map((instructor) => {
             const src = photoUrl(instructor.photo_path);
             return (
               <li key={instructor.id} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
@@ -80,9 +98,7 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
                   <div className="flex min-w-0 flex-col gap-1">
                     <p className="flex items-center gap-2">
                       <span className="truncate text-lg font-bold">{instructor.nickname}</span>
-                      <span className="shrink-0 text-sm text-ink-muted">
-                        {labelOf(COUNTRIES, instructor.nationality)}
-                      </span>
+                      <span className="shrink-0 text-sm text-ink-muted">{labelOf(COUNTRIES, instructor.nationality)}</span>
                     </p>
                     {instructor.intro && <p className="truncate text-sm text-ink-muted">{instructor.intro}</p>}
                     <div className="flex flex-wrap gap-1">
@@ -95,25 +111,37 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
                   </div>
                 </Link>
 
-                <form action={setInstructorVisibility} className="shrink-0">
-                  <input type="hidden" name="id" value={instructor.id} />
-                  <input type="hidden" name="is_public" value={String(!instructor.is_public)} />
-                  <button
-                    type="submit"
-                    title={instructor.is_public ? "눌러서 비공개로 바꾸기" : "눌러서 공개로 바꾸기"}
-                    className={cn(
-                      "rounded-full px-3 py-1.5 text-sm font-bold",
-                      instructor.is_public ? "bg-brand-soft text-brand-strong" : "bg-canvas text-ink-muted",
-                    )}
-                  >
-                    {instructor.is_public ? "공개 중" : "비공개"}
-                  </button>
-                </form>
+                {archivedView ? (
+                  <form action={restoreInstructor} className="shrink-0">
+                    <input type="hidden" name="id" value={instructor.id} />
+                    <button type="submit" className="rounded-full bg-canvas px-3 py-1.5 text-sm font-bold text-ink hover:underline">
+                      꺼내기
+                    </button>
+                  </form>
+                ) : (
+                  <form action={setInstructorVisibility} className="shrink-0">
+                    <input type="hidden" name="id" value={instructor.id} />
+                    <input type="hidden" name="is_public" value={String(!instructor.is_public)} />
+                    <input type="hidden" name="back" value={back} />
+                    <button
+                      type="submit"
+                      title={instructor.is_public ? "눌러서 비공개로 바꾸기" : "눌러서 공개로 바꾸기"}
+                      className={cn(
+                        "rounded-full px-3 py-1.5 text-sm font-bold",
+                        instructor.is_public ? "bg-brand-soft text-brand-strong" : "bg-canvas text-ink-muted",
+                      )}
+                    >
+                      {instructor.is_public ? "공개 중" : "비공개"}
+                    </button>
+                  </form>
+                )}
               </li>
             );
           })}
         </ul>
       )}
+
+      <Pagination basePath={BASE} page={result.page} pageCount={result.pageCount} total={result.total} query={query} />
     </main>
   );
 }

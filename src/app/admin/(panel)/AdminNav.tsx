@@ -8,8 +8,8 @@ import { cn } from "@/lib/cn";
 
 const TABS = [
   { href: "/admin", label: "대시보드" },
-  { href: "/admin/requests", label: "강의 요청" },
-  { href: "/admin/applications", label: "지원자" },
+  { href: "/admin/requests", label: "기관 요청" },
+  { href: "/admin/applications", label: "강사 지원" },
   { href: "/admin/instructors", label: "강사 프로필" },
   { href: "/admin/jobs", label: "공고" },
 ] as const;

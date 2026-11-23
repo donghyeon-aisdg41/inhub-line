@@ -41,7 +41,7 @@ function readValues(formData: FormData): ActivityValues {
 }
 
 function activitiesHref(instructorId: string, notice?: string) {
-  return `/admin/instructors/${instructorId}${notice ? `?activity=${notice}` : ""}#activities`;
+  return `/admin/instructors/${instructorId}?tab=activities${notice ? `&activity=${notice}` : ""}`;
 }
 
 export async function saveActivity(prev: ActivityFormState, formData: FormData): Promise<ActivityFormState> {

@@ -3,9 +3,10 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
-import { isUuid } from "@/lib/data/instructors";
 import { PHOTO_BUCKET, isValidPhotoPath } from "@/lib/photos";
+import { addNote } from "@/lib/data/notes";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid } from "@/lib/validation";
 import {
   CLASS_FORMATS,
   COUNTRIES,
@@ -97,7 +98,7 @@ export async function saveInstructor(prev: InstructorFormState, formData: FormDa
 }
 
 async function trySaveInstructor(formData: FormData): Promise<InstructorFormState> {
-  await requireAdmin();
+  const admin = await requireAdmin();
 
   const id = String(formData.get("id") ?? "");
   if (id && !isUuid(id)) return { error: "잘못된 요청이에요. 목록에서 다시 들어와 주세요." };
@@ -139,10 +140,19 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
     is_public: values.is_public,
   };
 
+  // 지원자 화면에서 '이 지원자로 새 프로필 만들기'로 왔으면, 만든 뒤 그 지원과 연결한다
+  const applicationId = String(formData.get("application_id") ?? "");
   const supabase = await createClient();
+  let savedId = id;
 
   if (id) {
-    const { data: before } = await supabase.from("instructor_profiles").select("photo_path").eq("id", id).maybeSingle();
+    const { data: before } = await supabase
+      .from("instructor_profiles")
+      .select("photo_path, archived_at")
+      .eq("id", id)
+      .maybeSingle();
+    // 보관함에 있는 프로필은 공개하지 않는다 (먼저 꺼내야 함)
+    if (before?.archived_at) row.is_public = false;
     const { error } = await supabase.from("instructor_profiles").update(row).eq("id", id);
     if (error) return { error: `저장하지 못했어요: ${error.message}`, values };
 
@@ -151,41 +161,96 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
       await supabase.storage.from(PHOTO_BUCKET).remove([before.photo_path]);
     }
   } else {
-    const { error } = await supabase.from("instructor_profiles").insert(row);
+    const { data, error } = await supabase.from("instructor_profiles").insert(row).select("id").single();
     if (error) return { error: `저장하지 못했어요: ${error.message}`, values };
+    savedId = data.id;
+
+    if (isUuid(applicationId)) {
+      const { error: linkError } = await supabase
+        .from("applications")
+        .update({ instructor_id: savedId })
+        .eq("id", applicationId)
+        .is("instructor_id", null);
+      if (!linkError) {
+        await addNote(supabase, { application_id: applicationId }, "status", `강사 프로필 연결: ${values.nickname} (새로 만듦)`, admin.email);
+        updateTag(INSTRUCTORS_TAG);
+        redirect(`/admin/applications/${applicationId}?linked=1`);
+      }
+    }
   }
 
   updateTag(INSTRUCTORS_TAG);
-  redirect(`/admin/instructors?saved=${encodeURIComponent(values.nickname)}`);
+  // 저장한 뒤에도 같은 화면에 머물러서 이어서 고칠 수 있게 한다
+  redirect(`/admin/instructors/${savedId}?saved=1`);
 }
 
+/** 보관함에 넣기 (삭제 대신). 보관하면 사이트에서 숨기고, 목록·강사 고르기에서도 빠진다. */
+export async function archiveInstructor(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!isUuid(id)) redirect("/admin/instructors");
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("instructor_profiles")
+    .update({ archived_at: new Date().toISOString(), is_public: false })
+    .eq("id", id);
+  if (error) throw new Error(`보관하지 못했어요: ${error.message}`);
+
+  updateTag(INSTRUCTORS_TAG);
+  redirect("/admin/instructors?archived=1");
+}
+
+/** 보관함에서 꺼내기 (비공개 상태로 돌아온다) */
+export async function restoreInstructor(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!isUuid(id)) redirect("/admin/instructors");
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("instructor_profiles").update({ archived_at: null }).eq("id", id);
+  if (error) throw new Error(`꺼내지 못했어요: ${error.message}`);
+
+  updateTag(INSTRUCTORS_TAG);
+  redirect(`/admin/instructors/${id}?restored=1`);
+}
+
+/** 영구 삭제: 보관함에 있는 프로필만 지울 수 있다 (사진·활동 기록도 함께 지워진다) */
 export async function deleteInstructor(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id") ?? "");
   if (!isUuid(id)) redirect("/admin/instructors");
 
   const supabase = await createClient();
-  const { data: before } = await supabase.from("instructor_profiles").select("photo_path").eq("id", id).maybeSingle();
+  const { data: before } = await supabase
+    .from("instructor_profiles")
+    .select("photo_path, archived_at")
+    .eq("id", id)
+    .maybeSingle();
+  if (!before) redirect("/admin/instructors?show=archived");
+  if (!before.archived_at) redirect(`/admin/instructors/${id}`);
   // 활동 기록은 프로필과 함께 DB에서 지워지므로(cascade), 사진 파일 목록을 먼저 챙겨 둔다
   const { data: activities } = await supabase.from("instructor_activities").select("photo_paths").eq("instructor_id", id);
   const { error } = await supabase.from("instructor_profiles").delete().eq("id", id);
   if (error) throw new Error(`삭제하지 못했어요: ${error.message}`);
   const files = [
-    ...(before?.photo_path ? [before.photo_path] : []),
+    ...(before.photo_path ? [before.photo_path] : []),
     ...(activities ?? []).flatMap((a: { photo_paths: string[] }) => a.photo_paths),
   ];
   if (files.length > 0) await supabase.storage.from(PHOTO_BUCKET).remove(files);
 
   updateTag(INSTRUCTORS_TAG);
-  redirect("/admin/instructors?deleted=1");
+  redirect("/admin/instructors?show=archived&deleted=1");
 }
 
-/** 목록에서 공개/비공개 바로 바꾸기 */
+/** 목록에서 공개/비공개 바로 바꾸기. 공개하려는데 빠진 항목이 있으면 목록에 안내를 띄운다. */
 export async function setInstructorVisibility(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id") ?? "");
   const makePublic = formData.get("is_public") === "true";
-  if (!isUuid(id)) redirect("/admin/instructors");
+  const rawBack = String(formData.get("back") ?? "");
+  const back = rawBack.startsWith("/admin/instructors") ? rawBack : "/admin/instructors";
+  if (!isUuid(id)) redirect(back);
 
   const supabase = await createClient();
 
@@ -195,11 +260,11 @@ export async function setInstructorVisibility(formData: FormData) {
       .select("nickname, intro, fields, class_formats, targets, regions")
       .eq("id", id)
       .maybeSingle();
-    if (!data) redirect("/admin/instructors");
+    if (!data) redirect(back);
     const missing = missingForPublish({ ...data, intro: data.intro ?? "" });
     if (missing.length > 0) {
-      // 빠진 항목이 있으면 수정 화면으로 보내서 채우게 한다
-      redirect(`/admin/instructors/${id}?missing=${encodeURIComponent(missing.join(", "))}`);
+      const sep = back.includes("?") ? "&" : "?";
+      redirect(`${back}${sep}missing=${encodeURIComponent(missing.join(", "))}&mid=${id}&mname=${encodeURIComponent(data.nickname)}`);
     }
   }
 
@@ -207,5 +272,5 @@ export async function setInstructorVisibility(formData: FormData) {
   if (error) throw new Error(`바꾸지 못했어요: ${error.message}`);
 
   updateTag(INSTRUCTORS_TAG);
-  redirect("/admin/instructors");
+  redirect(back);
 }
