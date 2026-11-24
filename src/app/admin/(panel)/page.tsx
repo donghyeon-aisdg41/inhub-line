@@ -246,9 +246,10 @@ function StatCard({
 }) {
   const active = highlight && typeof value === "number" && value > 0;
   return (
-    // 네모 4개 높이를 맞춘다: 칸을 꽉 채우고, 아래 설명 줄이 없는 칸도 같은 자리를 비워 둔다
-    <Link href={href} className="block h-full">
-      <Card className={`h-full ${active ? "border-accent bg-accent-soft" : "hover:border-brand"}`}>
+    // 네모 4개 높이를 맞춘다: 아래 설명 줄이 없는 칸도 같은 자리(min-h-5)를 비워 둔다.
+    // h-full(부모 높이만큼 채우기)은 쓰지 않는다: 사파리에서 네모가 아래로 길게 늘어나 '오늘 할 일'과 겹쳤다
+    <Link href={href} className="block">
+      <Card className={active ? "border-accent bg-accent-soft" : "hover:border-brand"}>
         <p className="text-sm font-medium text-ink-muted">{label}</p>
         <p className={`mt-1 text-3xl font-bold ${active ? "text-accent" : "text-ink"}`}>{value}</p>
         <p className="mt-1 min-h-5 text-sm text-ink-muted">{sub}</p>
