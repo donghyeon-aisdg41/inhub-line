@@ -13,7 +13,7 @@ import { getPublicInstructor } from "@/lib/data/public-instructors";
 import { formatDate } from "@/lib/dates";
 import { answersToQuery, isComplete, parseAnswers, type FindAnswers } from "@/lib/find-answers";
 import { formStartedAt } from "@/lib/spam-fields";
-import { nameInitial } from "@/lib/initial";
+import { CountryArt } from "@/components/instructor/CountryArt";
 import { photoUrl } from "@/lib/photos";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -63,9 +63,7 @@ async function RequestContent({ answers, instructorId }: { answers: FindAnswers;
               {src ? (
                 <Image src={src} alt="" fill sizes="56px" className="object-cover" />
               ) : (
-                <span className="flex size-full items-center justify-center text-xl font-bold text-ink-muted">
-                  {nameInitial(direct.nickname)}
-                </span>
+                <CountryArt country={direct.nationality} name={direct.nickname} />
               )}
             </span>
             <span className="flex min-w-0 flex-col">

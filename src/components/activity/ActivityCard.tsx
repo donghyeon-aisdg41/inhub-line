@@ -9,7 +9,7 @@ import { INTL_LOCALE, optionName } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import type { PublicActivity } from "@/lib/data/activities";
 import { formatYearMonth } from "@/lib/dates";
-import { nameInitial } from "@/lib/initial";
+import { CountryArt } from "@/components/instructor/CountryArt";
 import { photoUrl } from "@/lib/photos";
 
 export function ActivityCard({ activity: a, showInstructor = false }: { activity: PublicActivity; showInstructor?: boolean }) {
@@ -27,9 +27,7 @@ export function ActivityCard({ activity: a, showInstructor = false }: { activity
             {avatar ? (
               <Image src={avatar} alt="" fill sizes="36px" className="object-cover" />
             ) : (
-              <span className="flex size-full items-center justify-center text-sm font-bold text-ink-muted">
-                {nameInitial(a.instructor.nickname)}
-              </span>
+              <CountryArt country={a.instructor.nationality} name={a.instructor.nickname} />
             )}
           </span>
           <span className="text-sm">
