@@ -6,7 +6,7 @@ const es: Messages = {
     title: "InHub | Instructores migrantes de Asian Hub",
     description: "Conectamos a los instructores migrantes de Asian Hub con escuelas, bibliotecas e instituciones que necesitan clases.",
   },
-  nav: { home: "Inicio de InHub", findInstructor: "Buscar instructor", findJobs: "Buscar trabajo", admin: "Admin", language: "Idioma" },
+  nav: { home: "Inicio de InHub", findInstructor: "Instructores", findJobs: "Buscar trabajo", admin: "Admin", language: "Idioma" },
   footer: {
     operatedBy: "Gestionado por Asian Hub",
     intro: "Para consultas sobre clases, contáctenos por teléfono, correo o el canal de KakaoTalk.",
@@ -16,6 +16,11 @@ const es: Messages = {
   },
   kakao: { chat: "Consultar por KakaoTalk", channel: "Canal de KakaoTalk {channel}", search: "Busque ‘아시안허브’ en KakaoTalk" },
   common: {
+    registeredOnly: "Solo pueden postularse los instructores registrados en Asian Hub. Si es tu primera vez, contáctanos antes.",
+    noInstructorYet: "Aún no hay instructores de estos países. Si eliges uno, te mostraremos instructores similares.",
+    viewDetails: "Ver detalles",
+    sortNote: "Primero los que más coinciden.",
+    nationwide: "En todo el país, según el horario",
     backHome: "Volver al inicio",
     loading: "Cargando…",
     call: "Llamar {phone}",

@@ -6,7 +6,7 @@ const uz: Messages = {
     title: "InHub | Asian Hub migrant oʻqituvchilari",
     description: "Biz Asian Hub migrant oʻqituvchilarini darsga muhtoj maktablar, kutubxonalar va tashkilotlar bilan bogʻlaymiz.",
   },
-  nav: { home: "InHub bosh sahifa", findInstructor: "Oʻqituvchi topish", findJobs: "Ish topish", admin: "Admin", language: "Til" },
+  nav: { home: "InHub bosh sahifa", findInstructor: "Oʻqituvchilar", findJobs: "Ish topish", admin: "Admin", language: "Til" },
   footer: {
     operatedBy: "Asian Hub tomonidan boshqariladi",
     intro: "Darslar boʻyicha savollar boʻlsa, telefon, elektron pochta yoki KakaoTalk kanali orqali bogʻlaning.",
@@ -16,6 +16,11 @@ const uz: Messages = {
   },
   kakao: { chat: "KakaoTalk orqali soʻrash", channel: "KakaoTalk kanali {channel}", search: "KakaoTalk’da ‘아시안허브’ deb qidiring" },
   common: {
+    registeredOnly: "Faqat Asian Hub’da ro‘yxatdan o‘tgan o‘qituvchilar ariza bera oladi. Birinchi marta bo‘lsa, avval bog‘laning.",
+    noInstructorYet: "Bu davlatlardan hozircha o‘qituvchi yo‘q. Tanlasangiz, o‘xshash o‘qituvchilarni ko‘rsatamiz.",
+    viewDetails: "Batafsil",
+    sortNote: "Eng mos kelganlari birinchi.",
+    nationwide: "Jadvalga qarab butun mamlakat bo‘ylab",
     backHome: "Bosh sahifaga",
     loading: "Yuklanmoqda…",
     call: "Qoʻngʻiroq qilish {phone}",

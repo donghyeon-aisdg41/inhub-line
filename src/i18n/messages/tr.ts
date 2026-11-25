@@ -6,7 +6,7 @@ const tr: Messages = {
     title: "InHub | Asian Hub göçmen eğitmenleri",
     description: "Asian Hub'ın göçmen eğitmenlerini derse ihtiyaç duyan okul, kütüphane ve kurumlarla buluşturuyoruz.",
   },
-  nav: { home: "InHub ana sayfa", findInstructor: "Eğitmen bul", findJobs: "İş bul", admin: "Yönetici", language: "Dil" },
+  nav: { home: "InHub ana sayfa", findInstructor: "Eğitmenlere göz at", findJobs: "İş bul", admin: "Yönetici", language: "Dil" },
   footer: {
     operatedBy: "Asian Hub tarafından işletilir",
     intro: "Ders ile ilgili sorularınız için bize telefon, e-posta veya KakaoTalk kanalından ulaşabilirsiniz.",
@@ -16,6 +16,11 @@ const tr: Messages = {
   },
   kakao: { chat: "KakaoTalk ile sor", channel: "KakaoTalk kanalı {channel}", search: "KakaoTalk'ta ‘아시안허브’ diye aratın" },
   common: {
+    registeredOnly: "Yalnızca Asian Hub’a kayıtlı eğitmenler başvurabilir. İlk kez geliyorsanız önce bize ulaşın.",
+    noInstructorYet: "Bu ülkelerden henüz eğitmen yok. Seçerseniz benzer eğitmenleri gösteririz.",
+    viewDetails: "Ayrıntıları gör",
+    sortNote: "En çok eşleşen önce.",
+    nationwide: "Programa göre ülke genelinde",
     backHome: "Ana sayfaya dön",
     loading: "Yükleniyor…",
     call: "Ara: {phone}",

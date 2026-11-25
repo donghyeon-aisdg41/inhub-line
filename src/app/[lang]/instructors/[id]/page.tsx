@@ -105,7 +105,7 @@ async function InstructorDetail({ id, query }: { id: string; query: Record<strin
           <TagRow label={t.fields} values={names(o.fields, instructor.fields)} />
           <TagRow label={t.formats} values={names(o.formats, instructor.class_formats)} />
           <TagRow label={t.targets} values={names(o.targets, instructor.targets)} />
-          <TagRow label={t.regions} values={names(o.regions, instructor.regions)} />
+          <TagRow label={t.regions} values={[...names(o.regions, instructor.regions), ...(instructor.nationwide ? [m.common.nationwide] : [])]} />
         </dl>
       </Card>
 

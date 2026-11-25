@@ -6,7 +6,7 @@ const vi: Messages = {
     title: "InHub | Kết nối giảng viên di trú Asian Hub",
     description: "Chúng tôi kết nối giảng viên di trú của Asian Hub với trường học, thư viện và cơ quan cần lớp học.",
   },
-  nav: { home: "Trang chủ InHub", findInstructor: "Tìm giảng viên", findJobs: "Tìm việc", admin: "Quản trị", language: "Ngôn ngữ" },
+  nav: { home: "Trang chủ InHub", findInstructor: "Xem giảng viên", findJobs: "Tìm việc", admin: "Quản trị", language: "Ngôn ngữ" },
   footer: {
     operatedBy: "Vận hành bởi Asian Hub",
     intro: "Nếu có thắc mắc về lớp học, hãy liên hệ qua điện thoại, email hoặc kênh KakaoTalk.",
@@ -16,6 +16,11 @@ const vi: Messages = {
   },
   kakao: { chat: "Hỏi qua KakaoTalk", channel: "Kênh KakaoTalk {channel}", search: "Tìm ‘아시안허브’ trên KakaoTalk" },
   common: {
+    registeredOnly: "Chỉ giảng viên đã đăng ký với Asian Hub mới có thể ứng tuyển. Nếu là lần đầu, vui lòng liên hệ trước.",
+    noInstructorYet: "Chưa có giảng viên từ các nước này. Nếu chọn, chúng tôi sẽ giới thiệu giảng viên tương tự.",
+    viewDetails: "Xem chi tiết",
+    sortNote: "Sắp xếp theo mức độ phù hợp.",
+    nationwide: "Toàn quốc, tùy lịch trình",
     backHome: "Về trang chủ",
     loading: "Đang tải…",
     call: "Gọi {phone}",

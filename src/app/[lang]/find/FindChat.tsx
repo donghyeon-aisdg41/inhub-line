@@ -43,7 +43,7 @@ type Labels = Record<string, string>;
 const name = (l: Labels, v: string | null) => (v ? (l[v] ?? v) : "");
 const names = (l: Labels, values: string[]) => values.map((v) => name(l, v)).join(", ");
 
-function buildQuestions(m: Messages, intlLocale: string): Question[] {
+function buildQuestions(m: Messages, intlLocale: string, available: string[]): Question[] {
   const o = m.options;
   const f = m.find;
   return [
@@ -58,7 +58,7 @@ function buildQuestions(m: Messages, intlLocale: string): Question[] {
     answered: (a) => a.country !== null,
     summary: (a) => name(o.countries, a.country),
     input: (a, answer) => (
-      <SinglePick options={COUNTRIES} labels={o.countries} value={a.country} columns={3} onPick={(country) => answer({ country })} />
+      <CountryPick available={available} value={a.country} onPick={(country) => answer({ country })} />
     ),
   },
   {
@@ -105,10 +105,10 @@ function buildQuestions(m: Messages, intlLocale: string): Question[] {
   ];
 }
 
-export default function FindChat({ initial }: { initial: FindAnswers }) {
+export default function FindChat({ initial, countries }: { initial: FindAnswers; countries: string[] }) {
   const { locale, m } = useI18n();
   const f = m.find;
-  const QUESTIONS = buildQuestions(m, INTL_LOCALE[locale]);
+  const QUESTIONS = buildQuestions(m, INTL_LOCALE[locale], countries);
   const [answers, setAnswers] = useState(initial);
   // 수정 중인 질문 번호. 없으면 아직 답하지 않은 첫 질문을 묻는다.
   const [editing, setEditing] = useState<number | null>(null);
@@ -305,6 +305,22 @@ function SinglePick({
   );
 }
 
+/** 나라 고르기: 강사가 있는 나라를 먼저, 아직 없는 나라는 아래에 안내와 함께 */
+function CountryPick({ available, value, onPick }: { available: string[]; value: string | null; onPick: (value: string) => void }) {
+  const { m } = useI18n();
+  const has = COUNTRIES.filter((c) => available.includes(c.value));
+  const rest = COUNTRIES.filter((c) => !available.includes(c.value));
+  const props = { labels: m.options.countries, value, columns: 3 as const, onPick };
+  if (has.length === 0 || rest.length === 0) return <SinglePick options={COUNTRIES} {...props} />;
+  return (
+    <div className="flex flex-col gap-3">
+      <SinglePick options={has} {...props} />
+      <p className="mt-1 text-sm text-ink-muted">{m.common.noInstructorYet}</p>
+      <SinglePick options={rest} {...props} />
+    </div>
+  );
+}
+
 /** 여러 개 고르기: 고른 뒤 '선택 완료' */
 function MultiPick({
   options,
@@ -420,8 +436,11 @@ function DateInput({ initial, onDone }: { initial: FindAnswers; onDone: Answer }
 function BudgetInput({ initial, onDone }: { initial: FindAnswers; onDone: Answer }) {
   const { m } = useI18n();
   const [material, setMaterial] = useState(initial.material);
+  const [budget, setBudget] = useState(initial.budget);
+  // 금액 → 재료비 포함 여부 → 다음. (금액을 누르자마자 넘어가면 재료비를 놓치기 쉽다)
   return (
     <div className="flex flex-col gap-3">
+      <SinglePick options={BUDGET_RANGES} labels={m.options.budgets} value={budget} onPick={setBudget} />
       <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl bg-canvas px-4 py-2 text-sm">
         <input
           type="checkbox"
@@ -431,7 +450,9 @@ function BudgetInput({ initial, onDone }: { initial: FindAnswers; onDone: Answer
         />
         {m.find.material}
       </label>
-      <SinglePick options={BUDGET_RANGES} labels={m.options.budgets} value={initial.budget} onPick={(budget) => onDone({ budget, material })} />
+      <Button type="button" size="lg" full disabled={!budget} onClick={() => onDone({ budget, material })}>
+        {m.find.next}
+      </Button>
     </div>
   );
 }

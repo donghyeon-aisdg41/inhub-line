@@ -6,7 +6,7 @@ const ky: Messages = {
     title: "InHub | Asian Hub мигрант мугалимдери",
     description: "Биз Asian Hub мигрант мугалимдерин сабак керек мектептер, китепканалар жана мекемелер менен байланыштырабыз.",
   },
-  nav: { home: "InHub башкы бет", findInstructor: "Мугалим издөө", findJobs: "Жумуш издөө", admin: "Админ", language: "Тил" },
+  nav: { home: "InHub башкы бет", findInstructor: "Мугалимдер", findJobs: "Жумуш издөө", admin: "Админ", language: "Тил" },
   footer: {
     operatedBy: "Asian Hub башкарат",
     intro: "Сабак боюнча суроолор болсо, телефон, электрондук почта же KakaoTalk каналы аркылуу кайрылыңыз.",
@@ -16,6 +16,11 @@ const ky: Messages = {
   },
   kakao: { chat: "KakaoTalk аркылуу суроо", channel: "KakaoTalk каналы {channel}", search: "KakaoTalk'тан ‘아시안허브’ деп издеңиз" },
   common: {
+    registeredOnly: "Asian Hub’да катталган мугалимдер гана арыз бере алат. Биринчи жолу болсо, адегенде байланышыңыз.",
+    noInstructorYet: "Бул өлкөлөрдөн азырынча мугалим жок. Тандасаңыз, окшош мугалимдерди көрсөтөбүз.",
+    viewDetails: "Толук көрүү",
+    sortNote: "Эң дал келгендери биринчи.",
+    nationwide: "Графикке жараша бүт өлкө боюнча",
     backHome: "Башкы бетке",
     loading: "Жүктөлүүдө…",
     call: "Чалуу {phone}",

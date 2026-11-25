@@ -12,6 +12,8 @@ export type InstructorProfile = {
   class_formats: string[];
   targets: string[];
   regions: string[];
+  /** 수업 가능 지역이 아니어도 일정에 따라 전국 가능 */
+  nationwide: boolean;
   career: string | null;
   certificates: string | null;
   photo_path: string | null;

@@ -6,7 +6,7 @@ const fil: Messages = {
     title: "InHub | Mga migranteng instruktor ng Asian Hub",
     description: "Ikinokonekta namin ang mga migranteng instruktor ng Asian Hub sa mga paaralan, aklatan at organisasyong nangangailangan ng klase.",
   },
-  nav: { home: "Home ng InHub", findInstructor: "Maghanap ng instruktor", findJobs: "Maghanap ng trabaho", admin: "Admin", language: "Wika" },
+  nav: { home: "Home ng InHub", findInstructor: "Mga instruktor", findJobs: "Mga trabaho", admin: "Admin", language: "Wika" },
   footer: {
     operatedBy: "Pinapatakbo ng Asian Hub",
     intro: "Para sa tanong tungkol sa klase, makipag-ugnayan sa amin sa telepono, email o KakaoTalk channel.",
@@ -16,6 +16,11 @@ const fil: Messages = {
   },
   kakao: { chat: "Magtanong sa KakaoTalk", channel: "KakaoTalk channel {channel}", search: "Hanapin ang ‘아시안허브’ sa KakaoTalk" },
   common: {
+    registeredOnly: "Mga gurong nakarehistro sa Asian Hub lamang ang puwedeng mag-apply. Kung unang beses, makipag-ugnayan muna.",
+    noInstructorYet: "Wala pang guro mula sa mga bansang ito. Kung pipiliin, ipapakita namin ang mga katulad na guro.",
+    viewDetails: "Tingnan ang detalye",
+    sortNote: "Pinakatugma muna.",
+    nationwide: "Buong bansa, depende sa iskedyul",
     backHome: "Bumalik sa home",
     loading: "Naglo-load…",
     call: "Tumawag {phone}",

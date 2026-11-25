@@ -6,7 +6,7 @@ const mn: Messages = {
     title: "InHub | Asian Hub-ийн цагаач багш нар",
     description: "Бид Asian Hub-ийн цагаач багш нарыг хичээл хэрэгтэй сургууль, номын сан, байгууллагатай холбодог.",
   },
-  nav: { home: "InHub нүүр", findInstructor: "Багш хайх", findJobs: "Ажил хайх", admin: "Админ", language: "Хэл" },
+  nav: { home: "InHub нүүр", findInstructor: "Багш нарыг үзэх", findJobs: "Ажил хайх", admin: "Админ", language: "Хэл" },
   footer: {
     operatedBy: "Asian Hub ажиллуулдаг",
     intro: "Хичээлийн талаар утас, имэйл эсвэл KakaoTalk сувгаар чөлөөтэй холбогдоорой.",
@@ -16,6 +16,11 @@ const mn: Messages = {
   },
   kakao: { chat: "KakaoTalk-аар асуух", channel: "KakaoTalk суваг {channel}", search: "KakaoTalk-аас ‘아시안허브’ гэж хайна уу" },
   common: {
+    registeredOnly: "Зөвхөн Asian Hub-д бүртгэлтэй багш өргөдөл гаргах боломжтой. Анх удаа бол эхлээд холбогдоно уу.",
+    noInstructorYet: "Эдгээр улсаас одоогоор багш алга. Сонговол төстэй багшийг харуулна.",
+    viewDetails: "Дэлгэрэнгүй",
+    sortNote: "Нөхцөлд хамгийн их тохирсноор эрэмбэлсэн.",
+    nationwide: "Хуваариас хамаарч улс даяар",
     backHome: "Нүүр хуудас руу",
     loading: "Ачаалж байна…",
     call: "Залгах {phone}",

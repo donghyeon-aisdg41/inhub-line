@@ -6,7 +6,7 @@ const bn: Messages = {
     title: "InHub | Asian Hub-এর অভিবাসী প্রশিক্ষক",
     description: "আমরা Asian Hub-এর অভিবাসী প্রশিক্ষকদের ক্লাস প্রয়োজন এমন স্কুল, লাইব্রেরি ও প্রতিষ্ঠানের সঙ্গে যুক্ত করি।",
   },
-  nav: { home: "InHub হোম", findInstructor: "প্রশিক্ষক খুঁজুন", findJobs: "কাজ খুঁজুন", admin: "অ্যাডমিন", language: "ভাষা" },
+  nav: { home: "InHub হোম", findInstructor: "প্রশিক্ষক দেখুন", findJobs: "কাজ খুঁজুন", admin: "অ্যাডমিন", language: "ভাষা" },
   footer: {
     operatedBy: "পরিচালনায় Asian Hub",
     intro: "ক্লাস নিয়ে প্রশ্ন থাকলে ফোন, ইমেইল বা KakaoTalk চ্যানেলে যোগাযোগ করুন।",
@@ -16,6 +16,11 @@ const bn: Messages = {
   },
   kakao: { chat: "KakaoTalk-এ জিজ্ঞাসা করুন", channel: "KakaoTalk চ্যানেল {channel}", search: "KakaoTalk-এ ‘아시안허브’ খুঁজুন" },
   common: {
+    registeredOnly: "শুধু Asian Hub-এ নিবন্ধিত প্রশিক্ষকরা আবেদন করতে পারেন। প্রথমবার হলে আগে যোগাযোগ করুন।",
+    noInstructorYet: "এই দেশগুলোর প্রশিক্ষক এখনো নেই। বেছে নিলে কাছাকাছি প্রশিক্ষক দেখানো হবে।",
+    viewDetails: "বিস্তারিত দেখুন",
+    sortNote: "সবচেয়ে বেশি মিল আগে।",
+    nationwide: "সময়সূচি অনুযায়ী সারা দেশে",
     backHome: "হোমে ফিরুন",
     loading: "লোড হচ্ছে…",
     call: "কল করুন {phone}",

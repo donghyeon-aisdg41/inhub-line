@@ -6,7 +6,7 @@ const my: Messages = {
     title: "InHub | Asian Hub ၏ ရွှေ့ပြောင်းနေထိုင်သူ ဆရာများ",
     description: "Asian Hub ၏ ရွှေ့ပြောင်းနေထိုင်သူ ဆရာများကို အတန်းလိုအပ်သော ကျောင်း၊ စာကြည့်တိုက်နှင့် အဖွဲ့အစည်းများနှင့် ချိတ်ဆက်ပေးပါသည်။",
   },
-  nav: { home: "InHub ပင်မစာမျက်နှာ", findInstructor: "ဆရာ ရှာရန်", findJobs: "အလုပ် ရှာရန်", admin: "စီမံသူ", language: "ဘာသာစကား" },
+  nav: { home: "InHub ပင်မစာမျက်နှာ", findInstructor: "ဆရာများ ကြည့်ရန်", findJobs: "အလုပ် ရှာရန်", admin: "စီမံသူ", language: "ဘာသာစကား" },
   footer: {
     operatedBy: "Asian Hub မှ လုပ်ဆောင်သည်",
     intro: "အတန်းနှင့်ပတ်သက်၍ မေးလိုပါက ဖုန်း၊ အီးမေးလ် သို့မဟုတ် KakaoTalk ချန်နယ်မှ ဆက်သွယ်ပါ။",
@@ -16,6 +16,11 @@ const my: Messages = {
   },
   kakao: { chat: "KakaoTalk ဖြင့် မေးရန်", channel: "KakaoTalk ချန်နယ် {channel}", search: "KakaoTalk တွင် ‘아시안허브’ ဟု ရှာပါ" },
   common: {
+    registeredOnly: "Asian Hub တွင် မှတ်ပုံတင်ထားသော ဆရာများသာ လျှောက်ထားနိုင်ပါသည်။ ပထမဆုံးအကြိမ်ဆိုလျှင် အရင်ဆက်သွယ်ပါ။",
+    noInstructorYet: "ဤနိုင်ငံများမှ ဆရာ မရှိသေးပါ။ ရွေးလျှင် ဆင်တူသော ဆရာများကို ပြပေးပါမည်။",
+    viewDetails: "အသေးစိတ်ကြည့်ရန်",
+    sortNote: "ကိုက်ညီမှု အများဆုံးမှ စတင်ပြသထားသည်။",
+    nationwide: "အချိန်ဇယားပေါ်မူတည်၍ တစ်နိုင်ငံလုံး",
     backHome: "ပင်မစာမျက်နှာသို့",
     loading: "ဖွင့်နေသည်…",
     call: "ဖုန်းခေါ်ရန် {phone}",
