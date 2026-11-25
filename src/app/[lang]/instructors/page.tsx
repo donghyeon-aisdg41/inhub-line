@@ -14,7 +14,7 @@ import { getI18n } from "@/i18n/server";
 import { cn } from "@/lib/cn";
 import { COUNTRIES, FIELDS, REGIONS, TARGETS, type Option } from "@/lib/constants/options";
 import { listBrowseInstructors } from "@/lib/data/browse";
-import { FIELD_ICONS, flagEmoji } from "@/lib/flags";
+import { FIELD_ICONS } from "@/lib/flags";
 
 type Key = "field" | "country" | "target" | "region";
 type Filter = Partial<Record<Key, string>>;
@@ -101,7 +101,6 @@ async function Browse({ filter }: { filter: Filter }) {
                   <li key={o.value}>
                     <Chip href={hrefWith(filter, g.key, o.value)} active={filter[g.key] === o.value}>
                       {g.key === "field" && <span aria-hidden>{FIELD_ICONS[o.value]} </span>}
-                      {g.key === "country" && <span aria-hidden>{flagEmoji(o.value)} </span>}
                       {optionName(labels, o.value)}
                     </Chip>
                   </li>
