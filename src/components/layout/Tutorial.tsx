@@ -7,11 +7,12 @@
 // - 메인 화면의 <TutorialAutoOpen /> 이 '아직 안 본 사람'에게 띄운다 (이 기기의 localStorage 에 기억)
 // - 하단 '사용 방법 보기'(<TutorialOpenButton />)로 2)·3)을 다시 볼 수 있다
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { CountryArt } from "@/components/instructor/CountryArt";
 import { useI18n } from "@/i18n/client";
 import { LOCALE_NAMES, optionName, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import { COUNTRIES, FIELDS } from "@/lib/constants/options";
-import { FIELD_ICONS, flagEmoji } from "@/lib/flags";
+import { FIELD_ICONS } from "@/lib/flags";
 
 const SEEN_KEY = "inhub-tutorial-seen";
 const LANG_KEY = "inhub-language-chosen";
@@ -166,9 +167,6 @@ function LanguageStep({ onSameLanguage, onLeave }: { onSameLanguage: () => void;
                 onClick={() => choose(lang)}
                 className="flex min-h-14 w-full items-center gap-2 rounded-xl border border-line px-3 py-2 text-start hover:border-green"
               >
-                <span aria-hidden className="text-2xl">
-                  {flagEmoji(c.code)}
-                </span>
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate text-sm font-bold">{c.name}</span>
                   <span className="truncate text-xs text-ink-muted" lang={lang}>
@@ -766,9 +764,11 @@ function Browse() {
         </div>
       ))}
       <div className="col-span-4 mt-2 flex gap-2">
-        {["🇻🇳", "🇲🇳", "🇺🇿"].map((flag) => (
-          <div key={flag} className="flex flex-1 flex-col gap-1 rounded-xl bg-raised p-2">
-            <span className="flex aspect-square items-center justify-center rounded-lg bg-canvas text-2xl">{flag}</span>
+        {["VN", "MN", "UZ"].map((code) => (
+          <div key={code} className="flex flex-1 flex-col gap-1 rounded-xl bg-raised p-2">
+            <span className="relative aspect-square overflow-hidden rounded-lg bg-canvas">
+              <CountryArt country={code} name={code} />
+            </span>
             <span className="h-1.5 w-3/4 rounded-full bg-line" />
           </div>
         ))}
