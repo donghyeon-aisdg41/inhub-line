@@ -1,12 +1,11 @@
 "use client";
 
-// 둘러보기용 강사 카드 (세로형): 큰 사진 + 국기·나라 → 이름 → 한 줄 소개 → 분야 칩. 메인 추천 줄과 강사 둘러보기 페이지에서 쓴다.
+// 둘러보기용 강사 카드 (세로형): 큰 사진(없으면 나라 그림) + 나라 → 이름 → 한 줄 소개 → 분야 칩. 메인 추천 줄과 강사 둘러보기 페이지에서 쓴다.
 import Image from "next/image";
 import { useI18n } from "@/i18n/client";
 import { fmt, optionName } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import type { BrowseInstructor } from "@/lib/data/browse";
-import { flagEmoji } from "@/lib/flags";
 import { CountryArt } from "@/components/instructor/CountryArt";
 import { photoUrl } from "@/lib/photos";
 
@@ -32,7 +31,7 @@ export function InstructorTile({ instructor: i }: { instructor: BrowseInstructor
           <CountryArt country={i.nationality} name={i.nickname} className="transition-transform duration-300 group-hover:scale-105" />
         )}
         <span className="absolute start-2 top-2 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-white">
-          {flagEmoji(i.nationality)} {optionName(m.options.countries, i.nationality)}
+          {optionName(m.options.countries, i.nationality)}
         </span>
         {i.activityCount > 0 && (
           <span className="absolute start-2 bottom-2 rounded-full bg-green px-2.5 py-1 text-xs font-bold text-on-brand">
