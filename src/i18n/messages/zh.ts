@@ -42,9 +42,9 @@ const zh: Messages = {
     find: {
       label: "机构 · 学校",
       title: "寻找",
-      titleEm: "讲师与课程",
+      titleEm: "合适的讲师",
       description: "回答几个问题，获得讲师推荐",
-      cta: "找讲师与课程",
+      cta: "寻找合适的讲师",
     },
     jobs: {
       label: "移民讲师",

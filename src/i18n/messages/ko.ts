@@ -70,10 +70,10 @@ const ko = {
     entriesLabel: "이용하실 분을 골라 주세요",
     find: {
       label: "기관·학교",
-      title: "강사·수업",
+      title: "맞춤 강사",
       titleEm: "찾기",
-      description: "몇 가지 질문에 답하고 맞춤 강사 추천받기",
-      cta: "강사·수업 찾기",
+      description: "몇 가지 질문에 답하면 딱 맞는 강사를 추천해 드려요",
+      cta: "맞춤 강사 찾기",
     },
     jobs: {
       label: "이주민 강사",

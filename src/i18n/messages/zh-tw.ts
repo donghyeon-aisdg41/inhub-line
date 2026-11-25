@@ -42,9 +42,9 @@ const zhTw: Messages = {
     find: {
       label: "機構 · 學校",
       title: "尋找",
-      titleEm: "講師與課程",
+      titleEm: "合適的講師",
       description: "回答幾個問題，獲得講師推薦",
-      cta: "找講師與課程",
+      cta: "尋找合適的講師",
     },
     jobs: {
       label: "移民講師",
