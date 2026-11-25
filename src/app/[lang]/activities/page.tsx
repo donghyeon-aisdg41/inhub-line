@@ -87,8 +87,8 @@ async function Activities({ selected }: { selected?: string }) {
 
       <KoreanContentNote />
 
-      {/* 휴대폰은 한 줄에 하나, 넓은 화면은 두 개씩 나란히 */}
-      <ul className="grid gap-10 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10">
+      {/* 휴대폰·컴퓨터 모두 2칸 바둑판 */}
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10">
         {shown.map((a) => (
           <li key={a.id}>
             <ActivityCard activity={a} showInstructor={!current} />
