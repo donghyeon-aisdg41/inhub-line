@@ -41,10 +41,10 @@ const ja: Messages = {
     entriesLabel: "ご利用の方を選んでください",
     find: {
       label: "機関 · 学校",
-      title: "講師・授業を",
+      title: "ぴったりの講師を",
       titleEm: "探す",
       description: "いくつかの質問に答えて、おすすめの講師を受け取る",
-      cta: "講師・授業を探す",
+      cta: "ぴったりの講師を探す",
     },
     jobs: {
       label: "移住者講師",
