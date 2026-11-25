@@ -15,7 +15,7 @@ import { getI18n } from "@/i18n/server";
 import { listPublicActivities } from "@/lib/data/activities";
 import { getPublicInstructor } from "@/lib/data/public-instructors";
 import { answersToQuery, isComplete, parseAnswers } from "@/lib/find-answers";
-import { nameInitial } from "@/lib/initial";
+import { CountryArt } from "@/components/instructor/CountryArt";
 import { photoUrl } from "@/lib/photos";
 import ShareProfile from "./ShareProfile";
 
@@ -73,9 +73,7 @@ async function InstructorDetail({ id, query }: { id: string; query: Record<strin
               priority
             />
           ) : (
-            <span className="flex size-full items-center justify-center text-5xl font-bold text-ink-muted">
-              {nameInitial(instructor.nickname)}
-            </span>
+            <CountryArt country={instructor.nationality} name={instructor.nickname} />
           )}
         </div>
         <div className="flex flex-col gap-1">

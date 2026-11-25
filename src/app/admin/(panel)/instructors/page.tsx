@@ -1,5 +1,5 @@
 // 강사 프로필 목록: 공개 여부·보관함으로 걸러 보기, 검색, 공개/비공개 바로 바꾸기
-import { nameInitial } from "@/lib/initial";
+import { CountryArt } from "@/components/instructor/CountryArt";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -90,9 +90,7 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
                     {src ? (
                       <Image src={src} alt="" fill sizes="64px" className="object-cover" />
                     ) : (
-                      <span className="flex size-full items-center justify-center text-xl font-bold text-ink-muted">
-                        {nameInitial(instructor.nickname)}
-                      </span>
+                      <CountryArt country={instructor.nationality} name={instructor.nickname} />
                     )}
                   </div>
                   <div className="flex min-w-0 flex-col gap-1">

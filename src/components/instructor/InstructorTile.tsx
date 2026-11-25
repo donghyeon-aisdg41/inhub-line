@@ -7,7 +7,7 @@ import { fmt, optionName } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import type { BrowseInstructor } from "@/lib/data/browse";
 import { flagEmoji } from "@/lib/flags";
-import { nameInitial } from "@/lib/initial";
+import { CountryArt } from "@/components/instructor/CountryArt";
 import { photoUrl } from "@/lib/photos";
 
 export function InstructorTile({ instructor: i }: { instructor: BrowseInstructor }) {
@@ -29,9 +29,7 @@ export function InstructorTile({ instructor: i }: { instructor: BrowseInstructor
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <span className="flex size-full items-center justify-center text-5xl font-bold text-ink-muted">
-            {nameInitial(i.nickname)}
-          </span>
+          <CountryArt country={i.nationality} name={i.nickname} className="transition-transform duration-300 group-hover:scale-105" />
         )}
         <span className="absolute start-2 top-2 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-white">
           {flagEmoji(i.nationality)} {optionName(m.options.countries, i.nationality)}

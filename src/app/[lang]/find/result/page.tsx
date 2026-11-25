@@ -15,7 +15,7 @@ import { getI18n } from "@/i18n/server";
 import { SITE_CONTACT } from "@/lib/constants/site";
 import { listPublicInstructors, type PublicInstructor } from "@/lib/data/public-instructors";
 import { answersToQuery, isComplete, parseAnswers, type FindAnswers } from "@/lib/find-answers";
-import { nameInitial } from "@/lib/initial";
+import { CountryArt } from "@/components/instructor/CountryArt";
 import { photoUrl } from "@/lib/photos";
 import { recommend, type Match } from "@/lib/recommend";
 
@@ -134,9 +134,7 @@ function InstructorCard({ match, query, m }: { match: Match<PublicInstructor>; q
         {src ? (
           <Image src={src} alt={fmt(r.photoAlt, { name: i.nickname })} fill sizes="80px" className="object-cover" />
         ) : (
-          <span className="flex size-full items-center justify-center text-2xl font-bold text-ink-muted">
-            {nameInitial(i.nickname)}
-          </span>
+          <CountryArt country={i.nationality} name={i.nickname} />
         )}
       </div>
       <div className="flex min-w-0 flex-col gap-1.5">
