@@ -8,7 +8,7 @@ const en: Messages = {
   },
   nav: {
     home: "InHub home",
-    findInstructor: "Find instructors",
+    findInstructor: "Browse instructors",
     findJobs: "Find jobs",
     admin: "Admin",
     language: "Language",
@@ -26,6 +26,11 @@ const en: Messages = {
     search: "Search ‘아시안허브’ in KakaoTalk",
   },
   common: {
+    registeredOnly: "Only instructors registered with Asian Hub can apply. If you are new, please contact us first.",
+    noInstructorYet: "No instructors from these countries yet. If you choose one, we’ll show similar instructors.",
+    viewDetails: "View details",
+    sortNote: "Best matches first.",
+    nationwide: "Nationwide, depending on schedule",
     backHome: "Back to home",
     loading: "Loading…",
     call: "Call {phone}",

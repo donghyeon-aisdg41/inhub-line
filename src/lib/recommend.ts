@@ -19,6 +19,7 @@ export type Candidate = {
   fields: string[];
   targets: string[];
   regions: string[];
+  nationwide?: boolean;
   class_formats: string[];
 };
 
@@ -32,6 +33,8 @@ export type Match<T extends Candidate> = {
     targets: string[];
     classFormat: boolean;
     region: boolean;
+    /** 그 지역이 수업 가능 지역은 아니지만 일정에 따라 갈 수 있음 */
+    nationwide: boolean;
   };
 };
 
@@ -55,13 +58,14 @@ function evaluate<T extends Candidate>(answers: Answers, instructor: T, settings
     targets: answers.targets.filter((t) => instructor.targets.includes(t)),
     classFormat: answers.classFormat !== null && instructor.class_formats.includes(answers.classFormat),
     region: answers.region !== null && instructor.regions.includes(answers.region),
+    nationwide: answers.region !== null && !instructor.regions.includes(answers.region) && Boolean(instructor.nationwide),
   };
   const score =
     (matched.country ? w.country : 0) +
     matched.fields.length * w.field +
     matched.targets.length * w.target +
     (matched.classFormat ? w.classFormat : 0) +
-    (matched.region ? w.region : 0);
+    (matched.region ? w.region : matched.nationwide ? w.region / 2 : 0);
   return { instructor, score, matched };
 }
 

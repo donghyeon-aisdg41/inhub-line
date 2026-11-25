@@ -6,7 +6,7 @@ const ms: Messages = {
     title: "InHub | Pengajar migran Asian Hub",
     description: "Kami menghubungkan pengajar migran Asian Hub dengan sekolah, perpustakaan dan organisasi yang memerlukan kelas.",
   },
-  nav: { home: "Laman utama InHub", findInstructor: "Cari pengajar", findJobs: "Cari kerja", admin: "Pentadbir", language: "Bahasa" },
+  nav: { home: "Laman utama InHub", findInstructor: "Lihat pengajar", findJobs: "Cari kerja", admin: "Pentadbir", language: "Bahasa" },
   footer: {
     operatedBy: "Dikendalikan oleh Asian Hub",
     intro: "Untuk pertanyaan tentang kelas, hubungi kami melalui telefon, e-mel atau saluran KakaoTalk.",
@@ -16,6 +16,11 @@ const ms: Messages = {
   },
   kakao: { chat: "Tanya melalui KakaoTalk", channel: "Saluran KakaoTalk {channel}", search: "Cari ‘아시안허브’ di KakaoTalk" },
   common: {
+    registeredOnly: "Hanya pengajar yang berdaftar dengan Asian Hub boleh memohon. Jika kali pertama, sila hubungi kami dahulu.",
+    noInstructorYet: "Belum ada pengajar dari negara ini. Jika dipilih, kami akan tunjukkan pengajar yang serupa.",
+    viewDetails: "Lihat butiran",
+    sortNote: "Paling sepadan dahulu.",
+    nationwide: "Seluruh negara, bergantung pada jadual",
     backHome: "Kembali ke laman utama",
     loading: "Memuatkan…",
     call: "Hubungi {phone}",

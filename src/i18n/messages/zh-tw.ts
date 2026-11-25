@@ -6,7 +6,7 @@ const zhTw: Messages = {
     title: "InHub | Asian Hub 移民講師媒合",
     description: "我們為需要課程的學校、圖書館和機構媒合 Asian Hub 的移民講師。",
   },
-  nav: { home: "InHub 首頁", findInstructor: "找講師", findJobs: "找工作", admin: "管理員", language: "語言" },
+  nav: { home: "InHub 首頁", findInstructor: "瀏覽講師", findJobs: "找工作", admin: "管理員", language: "語言" },
   footer: {
     operatedBy: "營運 · Asian Hub",
     intro: "課程諮詢請透過電話、電子郵件或 KakaoTalk 頻道隨時聯絡我們。",
@@ -16,6 +16,11 @@ const zhTw: Messages = {
   },
   kakao: { chat: "透過 KakaoTalk 諮詢", channel: "KakaoTalk 頻道 {channel}", search: "請在 KakaoTalk 搜尋「아시안허브」" },
   common: {
+    registeredOnly: "只有在 Asian Hub 登記的講師才能應徵。第一次請先聯絡我們。",
+    noInstructorYet: "這些國家目前沒有講師。選擇後會為您推薦相近的講師。",
+    viewDetails: "查看詳情",
+    sortNote: "依符合條件的程度排序。",
+    nationwide: "視行程可前往全國",
     backHome: "回到首頁",
     loading: "載入中…",
     call: "撥打 {phone}",

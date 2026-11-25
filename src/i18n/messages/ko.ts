@@ -24,7 +24,7 @@ const ko = {
   },
   nav: {
     home: "InHub 처음 화면",
-    findInstructor: "강사 찾기",
+    findInstructor: "강사 둘러보기",
     findJobs: "일자리 찾기",
     admin: "관리자",
     language: "언어",
@@ -42,6 +42,11 @@ const ko = {
     search: "카카오톡에서 ‘아시안허브’를 검색해 주세요",
   },
   common: {
+    registeredOnly: "아시안허브에 등록된 강사만 지원할 수 있어요. 처음이라면 먼저 연락해 주세요.",
+    noInstructorYet: "아직 등록된 강사가 없는 나라예요. 고르면 비슷한 강사를 보여드려요.",
+    viewDetails: "자세히 보기",
+    sortNote: "조건이 많이 맞는 순서예요.",
+    nationwide: "일정에 따라 전국 가능",
     backHome: "처음 화면으로",
     loading: "불러오는 중…",
     call: "전화하기 {phone}",

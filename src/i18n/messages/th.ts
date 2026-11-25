@@ -6,7 +6,7 @@ const th: Messages = {
     title: "InHub | วิทยากรผู้ย้ายถิ่นของ Asian Hub",
     description: "เราเชื่อมวิทยากรผู้ย้ายถิ่นของ Asian Hub กับโรงเรียน ห้องสมุด และหน่วยงานที่ต้องการชั้นเรียน",
   },
-  nav: { home: "หน้าแรก InHub", findInstructor: "หาวิทยากร", findJobs: "หางาน", admin: "ผู้ดูแล", language: "ภาษา" },
+  nav: { home: "หน้าแรก InHub", findInstructor: "ดูวิทยากร", findJobs: "หางาน", admin: "ผู้ดูแล", language: "ภาษา" },
   footer: {
     operatedBy: "ดำเนินการโดย Asian Hub",
     intro: "สอบถามเรื่องชั้นเรียนได้ทางโทรศัพท์ อีเมล หรือช่อง KakaoTalk",
@@ -16,6 +16,11 @@ const th: Messages = {
   },
   kakao: { chat: "สอบถามทาง KakaoTalk", channel: "ช่อง KakaoTalk {channel}", search: "ค้นหา ‘아시안허브’ ใน KakaoTalk" },
   common: {
+    registeredOnly: "เฉพาะผู้สอนที่ลงทะเบียนกับ Asian Hub เท่านั้นที่สมัครได้ หากเป็นครั้งแรก โปรดติดต่อก่อน",
+    noInstructorYet: "ยังไม่มีผู้สอนจากประเทศเหล่านี้ หากเลือก เราจะแสดงผู้สอนที่ใกล้เคียง",
+    viewDetails: "ดูรายละเอียด",
+    sortNote: "เรียงตามความตรงเงื่อนไข",
+    nationwide: "ทั่วประเทศ ขึ้นอยู่กับตารางเวลา",
     backHome: "กลับหน้าแรก",
     loading: "กำลังโหลด…",
     call: "โทร {phone}",

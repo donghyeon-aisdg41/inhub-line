@@ -27,6 +27,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/[lang]/jobs
       <section className="flex flex-col gap-1.5">
         <h1 className="text-2xl font-extrabold">{m.jobs.title}</h1>
         <p className="text-base text-ink-muted">{m.jobs.intro}</p>
+        <p className="text-sm text-ink-muted">{m.common.registeredOnly}</p>
       </section>
 
       {/* 주소의 검색 조건(searchParams)은 접속할 때마다 달라서 Suspense 안에서 그린다 (Next.js 16) */}

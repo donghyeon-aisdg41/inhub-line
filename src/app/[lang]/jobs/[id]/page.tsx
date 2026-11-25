@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { KakaoContact } from "@/components/layout/KakaoContact";
 import { KoreanContentNote } from "@/components/layout/KoreanContentNote";
 import { ButtonLink } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
@@ -96,6 +97,13 @@ async function JobDetail({ id }: { id: string }) {
           <p className="rounded-2xl bg-surface p-5 text-base leading-relaxed whitespace-pre-line" lang="ko">
             {job.description}
           </p>
+        </section>
+      )}
+
+      {!job.closed && (
+        <section className="flex flex-col gap-3 rounded-2xl bg-brand-soft p-5">
+          <p className="text-base font-medium">{m.common.registeredOnly}</p>
+          <KakaoContact />
         </section>
       )}
 

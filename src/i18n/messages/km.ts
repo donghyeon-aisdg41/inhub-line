@@ -6,7 +6,7 @@ const km: Messages = {
     title: "InHub | គ្រូជនអន្តោប្រវេសន៍របស់ Asian Hub",
     description: "យើងភ្ជាប់គ្រូជនអន្តោប្រវេសន៍របស់ Asian Hub ជាមួយសាលារៀន បណ្ណាល័យ និងស្ថាប័នដែលត្រូវការថ្នាក់រៀន។",
   },
-  nav: { home: "ទំព័រដើម InHub", findInstructor: "រកគ្រូ", findJobs: "រកការងារ", admin: "អ្នកគ្រប់គ្រង", language: "ភាសា" },
+  nav: { home: "ទំព័រដើម InHub", findInstructor: "មើលគ្រូ", findJobs: "រកការងារ", admin: "អ្នកគ្រប់គ្រង", language: "ភាសា" },
   footer: {
     operatedBy: "ដំណើរការដោយ Asian Hub",
     intro: "សម្រាប់សំណួរអំពីថ្នាក់រៀន សូមទាក់ទងយើងតាមទូរស័ព្ទ អ៊ីមែល ឬឆានែល KakaoTalk។",
@@ -16,6 +16,11 @@ const km: Messages = {
   },
   kakao: { chat: "សួរតាម KakaoTalk", channel: "ឆានែល KakaoTalk {channel}", search: "ស្វែងរក ‘아시안허브’ ក្នុង KakaoTalk" },
   common: {
+    registeredOnly: "មានតែគ្រូដែលបានចុះឈ្មោះជាមួយ Asian Hub ប៉ុណ្ណោះអាចដាក់ពាក្យបាន។ បើលើកដំបូង សូមទាក់ទងមុន។",
+    noInstructorYet: "មិនទាន់មានគ្រូពីប្រទេសទាំងនេះទេ។ បើជ្រើស យើងនឹងបង្ហាញគ្រូស្រដៀងគ្នា។",
+    viewDetails: "មើលលម្អិត",
+    sortNote: "តម្រៀបតាមភាពត្រូវគ្នា។",
+    nationwide: "ទូទាំងប្រទេស អាស្រ័យលើកាលវិភាគ",
     backHome: "ត្រឡប់ទៅទំព័រដើម",
     loading: "កំពុងផ្ទុក…",
     call: "ហៅទូរស័ព្ទ {phone}",

@@ -75,10 +75,20 @@ async function Browse({ filter }: { filter: Filter }) {
       (!filter.field || i.fields.includes(filter.field)) &&
       (!filter.country || i.nationality === filter.country) &&
       (!filter.target || i.targets.includes(filter.target)) &&
-      (!filter.region || i.regions.includes(filter.region)),
+      (!filter.region || i.regions.includes(filter.region) || i.nationwide),
   );
-  // 나라 버튼은 강사가 있는 나라만
-  const countries = new Set(all.map((i) => i.nationality));
+  // 그 지역 강사를 먼저, '일정에 따라 전국 가능' 강사를 뒤에
+  const local = (i: (typeof all)[number]) => !filter.region || i.regions.includes(filter.region);
+  shown.sort((a, b) => Number(local(b)) - Number(local(a)));
+  const someNationwide = shown.some((i) => !local(i));
+  // 강사가 한 명도 없는 조건은 버튼을 숨긴다 (눌러도 0명이라 헷갈린다). 지금 고른 조건은 남긴다.
+  const anyNationwide = all.some((i) => i.nationwide);
+  const used: Record<Key, Set<string>> = {
+    field: new Set(all.flatMap((i) => i.fields)),
+    country: new Set(all.map((i) => i.nationality)),
+    target: new Set(all.flatMap((i) => i.targets)),
+    region: new Set(anyNationwide ? REGIONS.map((r) => r.value) : all.flatMap((i) => i.regions)),
+  };
   const any = Object.values(filter).some(Boolean);
 
   return (
@@ -86,7 +96,7 @@ async function Browse({ filter }: { filter: Filter }) {
       <div className="flex flex-col gap-3">
         {GROUPS.map((g) => {
           const labels: Record<string, string> = m.options[g.labels];
-          const options = g.key === "country" ? g.options.filter((o) => countries.has(o.value)) : g.options;
+          const options = g.options.filter((o) => used[g.key].has(o.value) || filter[g.key] === o.value);
           if (options.length === 0) return null;
           return (
             <nav key={g.key} aria-label={t.filters[g.key]} className="flex items-center gap-2">
@@ -128,6 +138,11 @@ async function Browse({ filter }: { filter: Filter }) {
       ) : (
         <>
           <KoreanContentNote />
+          {someNationwide && (
+            <p className="rounded-xl bg-brand-soft px-4 py-3 text-sm text-ink">
+              {optionName(m.options.regions, filter.region)} — {m.common.nationwide}
+            </p>
+          )}
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {shown.map((i) => (
               <li key={i.id}>

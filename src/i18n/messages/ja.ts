@@ -6,7 +6,7 @@ const ja: Messages = {
     title: "InHub | Asian Hub 移住者講師マッチング",
     description: "Asian Hub の移住者講師と、授業を必要とする学校・図書館・機関をおつなぎします。",
   },
-  nav: { home: "InHub トップ", findInstructor: "講師を探す", findJobs: "仕事を探す", admin: "管理者", language: "言語" },
+  nav: { home: "InHub トップ", findInstructor: "講師を見る", findJobs: "仕事を探す", admin: "管理者", language: "言語" },
   footer: {
     operatedBy: "運営 · Asian Hub",
     intro: "授業のお問い合わせは、電話・メール・KakaoTalk チャンネルからお気軽にどうぞ。",
@@ -16,6 +16,11 @@ const ja: Messages = {
   },
   kakao: { chat: "KakaoTalk で問い合わせる", channel: "KakaoTalk チャンネル {channel}", search: "KakaoTalk で「아시안허브」を検索してください" },
   common: {
+    registeredOnly: "応募できるのは Asian Hub に登録された講師だけです。初めての方は先にご連絡ください。",
+    noInstructorYet: "まだ講師がいない国です。選ぶと、近い条件の講師を表示します。",
+    viewDetails: "詳しく見る",
+    sortNote: "条件に多く合う順です。",
+    nationwide: "日程により全国対応",
     backHome: "トップへ戻る",
     loading: "読み込み中…",
     call: "電話する {phone}",

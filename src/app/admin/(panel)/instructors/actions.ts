@@ -29,6 +29,7 @@ export type InstructorValues = {
   class_formats: string[];
   targets: string[];
   regions: string[];
+  nationwide: boolean;
   career: string;
   certificates: string;
   photo_path: string;
@@ -61,6 +62,7 @@ function readValues(formData: FormData): InstructorValues {
     class_formats: pick("class_formats", CLASS_FORMATS),
     targets: pick("targets", TARGETS),
     regions: pick("regions", REGIONS),
+    nationwide: formData.get("nationwide") === "on",
     career: text("career"),
     certificates: text("certificates"),
     photo_path: text("photo_path"),
@@ -134,6 +136,7 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
     class_formats: values.class_formats,
     targets: values.targets,
     regions: values.regions,
+    nationwide: values.nationwide,
     career: values.career || null,
     certificates: values.certificates || null,
     photo_path: values.photo_path || null,

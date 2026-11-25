@@ -27,6 +27,7 @@ function toValues(instructor?: InstructorProfile | null, prefill?: InstructorPre
     class_formats: instructor?.class_formats ?? [],
     targets: instructor?.targets ?? [],
     regions: instructor?.regions ?? [],
+    nationwide: instructor?.nationwide ?? false,
     career: instructor?.career ?? "",
     certificates: instructor?.certificates ?? "",
     photo_path: instructor?.photo_path ?? "",
@@ -121,6 +122,16 @@ export default function InstructorForm({
         </Field>
         <Field label="수업 가능 지역">
           <ChoiceGroup name="regions" options={REGIONS} multiple columns={3} defaultValue={v.regions} legend="수업 가능 지역" />
+          <Checkbox
+            name="nationwide"
+            defaultChecked={v.nationwide}
+            label={
+              <>
+                <span className="font-bold">일정에 따라 전국 가능</span>
+                <span className="block text-sm text-ink-muted">체크하면 다른 지역으로 찾아도 목록 뒤쪽에 나와요.</span>
+              </>
+            }
+          />
         </Field>
       </Card>
 

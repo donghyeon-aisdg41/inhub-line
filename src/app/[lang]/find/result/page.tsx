@@ -98,6 +98,7 @@ async function Result({ answers }: { answers: FindAnswers }) {
       )}
 
       {matches.length > 0 && <KoreanContentNote />}
+      {matches.length > 1 && <p className="-mb-3 text-sm text-ink-muted">{m.common.sortNote}</p>}
 
       {matches.length > 0 && (
         <ul className="flex flex-col gap-3">
@@ -117,12 +118,15 @@ function InstructorCard({ match, query, m }: { match: Match<PublicInstructor>; q
   const o = m.options;
   const r = m.result;
   const src = photoUrl(i.photo_path);
+  // 조건이 같은 강사끼리도 구분되게 경력을 두 줄까지 보여 준다
+  const career = (i.career ?? "").split(/\r?\n/).map((c) => c.trim()).filter(Boolean).slice(0, 2);
   const reasons = [
     matched.country && fmt(r.reasonCountry, { country: optionName(o.countries, i.nationality) }),
     ...matched.fields.map((f) => optionName(o.fields, f)),
     ...matched.targets.map((t) => optionName(o.targets, t)),
     matched.classFormat && i.class_formats.length > 0 && r.reasonFormat,
     matched.region && r.reasonRegion,
+    matched.nationwide && m.common.nationwide,
   ].filter(Boolean) as string[];
 
   return (
@@ -152,9 +156,21 @@ function InstructorCard({ match, query, m }: { match: Match<PublicInstructor>; q
             ))}
           </div>
         )}
+        {career.length > 0 && (
+          <ul className="flex flex-col gap-0.5 text-xs text-ink-muted" lang="ko">
+            {career.map((c) => (
+              <li key={c} className="truncate">
+                · {c}
+              </li>
+            ))}
+          </ul>
+        )}
         {i.class_formats.length > 0 && (
           <p className="text-xs text-ink-muted">{fmt(r.classFormats, { list: optionNames(o.formats, i.class_formats) })}</p>
         )}
+        <span className="mt-1 flex min-h-10 w-fit items-center rounded-lg bg-brand px-4 text-sm font-bold text-on-brand">
+          {m.common.viewDetails}
+        </span>
       </div>
     </Link>
   );
