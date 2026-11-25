@@ -9,7 +9,7 @@ import { getI18n } from "@/i18n/server";
 import { FIELDS } from "@/lib/constants/options";
 import { listPublicActivities } from "@/lib/data/activities";
 import { listBrowseInstructors } from "@/lib/data/browse";
-import { FIELD_ICONS, flagEmoji } from "@/lib/flags";
+import { FIELD_ICONS } from "@/lib/flags";
 import { photoUrl } from "@/lib/photos";
 
 /** 1) 수업 분야 버튼 (데이터 없이 바로 그린다) */
@@ -67,9 +67,6 @@ export async function InstructorRows() {
                 href={`/instructors?country=${code}`}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-bold whitespace-nowrap hover:border-green"
               >
-                <span aria-hidden className="text-lg">
-                  {flagEmoji(code)}
-                </span>
                 {optionName(m.options.countries, code)}
                 <span className="font-medium text-ink-muted">{fmt(t.countryCount, { n: count })}</span>
               </Link>
@@ -116,7 +113,7 @@ export async function ActivityRow() {
                 {a.title}
               </p>
               <p className="truncate text-sm text-ink-muted">
-                {flagEmoji(a.instructor.nationality)} {a.instructor.nickname}
+                {optionName(m.options.countries, a.instructor.nationality)} · {a.instructor.nickname}
                 {a.region && ` · ${optionName(m.options.regions, a.region)}`}
               </p>
             </Link>
