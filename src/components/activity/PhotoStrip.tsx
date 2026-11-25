@@ -1,6 +1,7 @@
 "use client";
 
-// 활동 사진 3칸 미리보기. 누르면 사진을 크게 보는 창이 열리고, 옆으로 넘겨 볼 수 있다.
+// 활동 사진 미리보기 (최대 3칸). 누르면 사진을 크게 보는 창이 열리고, 옆으로 넘겨 볼 수 있다.
+// 사진 수에 맞춰 칸을 나눈다: 1장이면 카드 폭을 꽉 채우는 큰 사진(4:3), 2장이면 2칸, 3장 이상이면 3칸.
 import Image from "next/image";
 import { useRef } from "react";
 import { useI18n } from "@/i18n/client";
@@ -14,6 +15,8 @@ export function PhotoStrip({ paths, title }: { paths: string[]; title: string })
   const scroller = useRef<HTMLDivElement>(null);
   const preview = paths.slice(0, 3);
   const more = paths.length - preview.length;
+  const single = preview.length === 1;
+  const cols = ["grid-cols-1", "grid-cols-2", "grid-cols-3"][preview.length - 1] ?? "grid-cols-3";
 
   function open(index: number) {
     dialog.current?.showModal();
@@ -23,16 +26,16 @@ export function PhotoStrip({ paths, title }: { paths: string[]; title: string })
 
   return (
     <>
-      <div className="grid grid-cols-3 gap-1 overflow-hidden rounded-2xl">
+      <div className={`grid ${cols} gap-1 overflow-hidden rounded-2xl`}>
         {preview.map((p, index) => (
           <button
             key={p}
             type="button"
             onClick={() => open(index)}
-            className="relative aspect-square bg-canvas focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+            className={`relative ${single ? "aspect-[4/3]" : "aspect-square"} bg-canvas focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand`}
             aria-label={fmt(t.photoView, { title, n: index + 1 })}
           >
-            <Image src={photoUrl(p)!} alt="" fill sizes="(min-width: 640px) 200px, 33vw" className="object-cover" />
+            <Image src={photoUrl(p)!} alt="" fill sizes={single ? "(min-width: 640px) 560px, 100vw" : "(min-width: 640px) 200px, 33vw"} className="object-cover" />
             {index === preview.length - 1 && more > 0 && (
               <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-lg font-bold text-white">
                 +{more}

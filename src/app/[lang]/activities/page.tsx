@@ -87,7 +87,8 @@ async function Activities({ selected }: { selected?: string }) {
 
       <KoreanContentNote />
 
-      <ul className="flex flex-col gap-10">
+      {/* 휴대폰은 한 줄에 하나, 넓은 화면은 두 개씩 나란히 */}
+      <ul className="grid gap-10 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10">
         {shown.map((a) => (
           <li key={a.id}>
             <ActivityCard activity={a} showInstructor={!current} />
