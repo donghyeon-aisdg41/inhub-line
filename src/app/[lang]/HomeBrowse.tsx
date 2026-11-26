@@ -17,7 +17,8 @@ export async function FieldGrid() {
   const { m } = await getI18n();
   return (
     <Section title={m.home.browse.fieldsTitle}>
-      <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+      {/* 휴대폰은 4칸씩, 넓은 화면은 '강사 전체 보기'까지 모두 한 줄 (강사가 없는 분야는 숨겨서 개수가 바뀌어도 같은 폭으로) */}
+      <ul className="grid grid-cols-4 gap-2 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none">
         {FIELDS.map((f) => (
           <li key={f.value}>
             <Link
@@ -27,7 +28,7 @@ export async function FieldGrid() {
               <span aria-hidden className="flex size-14 items-center justify-center rounded-2xl bg-surface text-3xl">
                 {FIELD_ICONS[f.value]}
               </span>
-              <span className="text-[13px] leading-tight font-medium break-keep">{optionName(m.options.fields, f.value)}</span>
+              <span className="text-[13px] leading-tight font-medium break-keep sm:text-xs lg:text-[13px]">{optionName(m.options.fields, f.value)}</span>
             </Link>
           </li>
         ))}
@@ -39,7 +40,7 @@ export async function FieldGrid() {
             <span aria-hidden className="flex size-14 items-center justify-center rounded-2xl bg-surface text-2xl font-bold text-green">
               ›
             </span>
-            <span className="text-[13px] leading-tight font-medium break-keep">{m.home.browse.browseAll}</span>
+            <span className="text-[13px] leading-tight font-medium break-keep sm:text-xs lg:text-[13px]">{m.home.browse.browseAll}</span>
           </Link>
         </li>
       </ul>
