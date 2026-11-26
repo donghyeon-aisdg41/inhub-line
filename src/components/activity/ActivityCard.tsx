@@ -1,4 +1,4 @@
-// 활동 사진 카드: 사진 3칸 + 수업 제목 + 장소·지역·날짜 + (있으면) 기관 후기
+// 활동 사진 카드: 대표 사진 + 수업 제목 + 장소·지역·날짜 + (있으면) 기관 후기
 // 강사 상세 화면과 '수업 현장' 페이지에서 같이 쓴다.
 "use client";
 
@@ -30,7 +30,7 @@ export function ActivityCard({ activity: a, showInstructor = false }: { activity
               <CountryArt country={a.instructor.nationality} name={a.instructor.nickname} />
             )}
           </span>
-          <span className="text-sm">
+          <span className="min-w-0 text-xs sm:text-sm">
             <b>{a.instructor.nickname}</b>
             <span className="ms-1.5 text-ink-muted">{optionName(m.options.countries, a.instructor.nationality)}</span>
           </span>
@@ -40,16 +40,16 @@ export function ActivityCard({ activity: a, showInstructor = false }: { activity
       <PhotoStrip paths={a.photo_paths} title={a.title} />
 
       <div className="flex flex-col gap-1">
-        <h3 className="text-lg leading-snug font-bold" lang="ko">
+        <h3 className="text-[15px] leading-snug font-bold sm:text-lg" lang="ko">
           {a.title}
         </h3>
-        {meta && <p className="text-sm text-ink-muted">{meta}</p>}
+        {meta && <p className="text-xs text-ink-muted sm:text-sm">{meta}</p>}
       </div>
 
       {a.review && (
-        <blockquote lang="ko" className="rounded-xl border-s-4 border-brand bg-surface px-4 py-3">
-          <p className="text-base leading-relaxed">“{a.review}”</p>
-          {a.review_by && <footer className="mt-1 text-sm text-ink-muted">— {a.review_by}</footer>}
+        <blockquote lang="ko" className="rounded-xl border-s-4 border-brand bg-surface px-3 py-2.5 sm:px-4 sm:py-3">
+          <p className="text-sm leading-relaxed sm:text-base">“{a.review}”</p>
+          {a.review_by && <footer className="mt-1 text-xs text-ink-muted sm:text-sm">— {a.review_by}</footer>}
         </blockquote>
       )}
     </article>

@@ -137,7 +137,8 @@ async function InstructorDetail({ id, query }: { id: string; query: Record<strin
               {t.otherActivities}
             </Link>
           </div>
-          <ul className="flex flex-col gap-8">
+          {/* 휴대폰·컴퓨터 모두 2칸 바둑판 */}
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-8">
             {activities.map((a) => (
               <li key={a.id}>
                 <ActivityCard activity={a} />

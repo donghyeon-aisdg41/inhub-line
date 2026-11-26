@@ -1,6 +1,7 @@
 "use client";
 
-// 활동 사진 3칸 미리보기. 누르면 사진을 크게 보는 창이 열리고, 옆으로 넘겨 볼 수 있다.
+// 활동 사진 미리보기: 대표 사진 1장(4:3) + 여러 장이면 '+남은 장 수'. 누르면 사진을 크게 보는 창이 열리고, 옆으로 넘겨 볼 수 있다.
+// 활동 목록이 2칸 바둑판이라, 사진을 여러 칸으로 나누면 너무 작아져서 대표 사진 하나만 보여 준다.
 import Image from "next/image";
 import { useRef } from "react";
 import { useI18n } from "@/i18n/client";
@@ -12,8 +13,7 @@ export function PhotoStrip({ paths, title }: { paths: string[]; title: string })
   const t = m.activities;
   const dialog = useRef<HTMLDialogElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
-  const preview = paths.slice(0, 3);
-  const more = paths.length - preview.length;
+  const more = paths.length - 1;
 
   function open(index: number) {
     dialog.current?.showModal();
@@ -23,24 +23,18 @@ export function PhotoStrip({ paths, title }: { paths: string[]; title: string })
 
   return (
     <>
-      <div className="grid grid-cols-3 gap-1 overflow-hidden rounded-2xl">
-        {preview.map((p, index) => (
-          <button
-            key={p}
-            type="button"
-            onClick={() => open(index)}
-            className="relative aspect-square bg-canvas focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
-            aria-label={fmt(t.photoView, { title, n: index + 1 })}
-          >
-            <Image src={photoUrl(p)!} alt="" fill sizes="(min-width: 640px) 200px, 33vw" className="object-cover" />
-            {index === preview.length - 1 && more > 0 && (
-              <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-lg font-bold text-white">
-                +{more}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
+      {/* 대표 사진 1장을 크게. 여러 장이면 모서리에 '+남은 장 수'를 보여 주고, 누르면 전부 넘겨 본다 */}
+      <button
+        type="button"
+        onClick={() => open(0)}
+        className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        aria-label={fmt(t.photoView, { title, n: 1 })}
+      >
+        <Image src={photoUrl(paths[0])!} alt="" fill sizes="(min-width: 640px) 300px, 50vw" className="object-cover" />
+        {more > 0 && (
+          <span className="absolute end-2 bottom-2 rounded-full bg-black/65 px-2.5 py-1 text-sm font-bold text-white">+{more}</span>
+        )}
+      </button>
 
       <dialog
         ref={dialog}
