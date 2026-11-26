@@ -51,16 +51,3 @@ export async function getPublicInstructor(id: string): Promise<PublicInstructor 
   if (error) throw new Error(`강사 프로필을 불러오지 못했어요: ${error.message}`);
   return data as unknown as PublicInstructor | null;
 }
-
-/** 일자리 지원 폼의 이름 선택칸용: 공개된 강사의 이름·국적만 (이름 가나다순) */
-export async function listInstructorNamesForApply(): Promise<{ id: string; nickname: string; nationality: string }[]> {
-  await connection();
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("instructor_profiles")
-    .select("id, nickname, nationality")
-    .eq("is_public", true);
-  // 못 읽어도 지원은 할 수 있게 빈 목록 (그러면 폼은 '직접 쓰기'로 시작한다)
-  if (error) return [];
-  return data.sort((a, b) => a.nickname.localeCompare(b.nickname, "ko"));
-}

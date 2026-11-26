@@ -12,14 +12,16 @@ import { Card } from "@/components/ui/Card";
 import { ChoiceGroup, Checkbox } from "@/components/ui/Choice";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { CLASS_FORMATS, COUNTRIES, FIELDS, REGIONS, TARGETS } from "@/lib/constants/options";
+import { formatPhone } from "@/lib/phone";
 import type { InstructorProfile } from "@/types/database";
 
 /** 새 프로필을 지원자 정보로 시작할 때 채울 값 */
-export type InstructorPrefill = { nickname: string; nationality: string | null };
+export type InstructorPrefill = { nickname: string; nationality: string | null; phone?: string | null };
 
-function toValues(instructor?: InstructorProfile | null, prefill?: InstructorPrefill): InstructorValues {
+function toValues(instructor?: InstructorProfile | null, prefill?: InstructorPrefill, phone?: string | null): InstructorValues {
   return {
     nickname: instructor?.nickname ?? prefill?.nickname ?? "",
+    phone: formatPhone(phone ?? prefill?.phone ?? ""),
     intro: instructor?.intro ?? "",
     keywords: instructor?.keywords.join(", ") ?? "",
     nationality: instructor?.nationality ?? prefill?.nationality ?? "",
@@ -37,17 +39,20 @@ function toValues(instructor?: InstructorProfile | null, prefill?: InstructorPre
 
 export default function InstructorForm({
   instructor,
+  phone,
   prefill,
   applicationId,
 }: {
   instructor?: InstructorProfile | null;
+  /** 관리자 전용 표에 저장된 강사 전화번호 */
+  phone?: string | null;
   prefill?: InstructorPrefill;
   /** 이 지원에서 왔으면 저장 후 그 지원과 연결한다 */
   applicationId?: string;
 }) {
   const [state, formAction, pending] = useActionState<InstructorFormState, FormData>(saveInstructor, {});
   // 저장에 실패하면 방금 입력한 값을 다시 채워 준다
-  const v = state.values ?? toValues(instructor, prefill);
+  const v = state.values ?? toValues(instructor, prefill, phone);
   const attempt = state.attempt ?? 0;
 
   // 오류가 난 칸을 고치기 시작하면 그 칸의 오류 문구는 바로 숨긴다
@@ -73,6 +78,23 @@ export default function InstructorForm({
 
         <Field label="닉네임" htmlFor="nickname" required hint="사이트에 보이는 이름이에요." error={e.nickname}>
           <Input id="nickname" name="nickname" defaultValue={v.nickname} maxLength={50} aria-invalid={!!e.nickname} />
+        </Field>
+
+        <Field
+          label="전화번호 (관리자만 봐요)"
+          htmlFor="phone"
+          hint="사이트에는 보이지 않아요. 강사가 일자리에 지원할 때 이 번호를 쓰면 이 프로필로 확인돼요. 비워 두면 이 강사는 지원할 수 없어요."
+          error={e.phone}
+        >
+          <Input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="numeric"
+            placeholder="010-1234-5678"
+            defaultValue={v.phone}
+            aria-invalid={!!e.phone}
+          />
         </Field>
 
         <Field
