@@ -616,9 +616,6 @@ function MockHome() {
       <span className="absolute flex items-center justify-center rounded-md bg-green/15 text-[11px] font-bold text-green" style={{ left: 174, top: 9, width: 70, height: 26 }}>
         {m.nav.findInstructor}
       </span>
-      <span className="absolute text-[11px] text-ink-muted" style={{ left: 252, top: 15 }}>
-        {m.nav.findJobs}
-      </span>
       <span className="absolute flex items-center justify-center text-ink" style={{ left: 316, top: 7, width: 36, height: 30 }}>
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
           <circle cx="12" cy="12" r="9" />
@@ -717,7 +714,6 @@ function Welcome() {
         </span>
         <span className="flex items-center gap-2 text-[10px] text-ink-muted">
           <span>{m.nav.findInstructor}</span>
-          <span>{m.nav.findJobs}</span>
           <span className="relative flex size-8 items-center justify-center rounded-full bg-green/15 text-ink">
             {/* 반짝이는 동그라미: 여기를 누르세요 */}
             <span aria-hidden className="absolute inset-0 animate-ping rounded-full ring-2 ring-green" />
