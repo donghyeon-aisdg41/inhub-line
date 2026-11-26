@@ -124,3 +124,8 @@ body:lang(ja),
 body:lang(zh) {
   word-break: normal;
 }
+
+/* 메인 화면에서는 위쪽 메뉴의 '일자리 찾기'를 숨긴다 (아래 큰 버튼과 겹침). 처음 그릴 때부터 숨겨지게 CSS 로 한다 */
+body:has(main[data-page="home"]) .nav-jobs {
+  display: none;
+}

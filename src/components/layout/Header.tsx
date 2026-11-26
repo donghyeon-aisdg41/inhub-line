@@ -4,7 +4,7 @@
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { useI18n } from "@/i18n/client";
-import { LOCALE_NAMES, LOCALES, splitLocale, type Locale } from "@/i18n/config";
+import { LOCALE_NAMES, LOCALES, isLocale, splitLocale, type Locale } from "@/i18n/config";
 import Link from "@/i18n/Link";
 import { cn } from "@/lib/cn";
 
@@ -38,9 +38,12 @@ function NavLinks({ pathname }: { pathname: string | null }) {
   const isAdmin = pathname?.startsWith("/admin") ?? false;
   // '/en/jobs' → '/jobs' 로 바꿔서 어느 구역인지 본다
   const path = pathname === null ? null : splitLocale(pathname).path;
+  // 메인: '/' 또는 '/ko' 처럼 언어만 있는 주소
+  const isHome = path === "/" || (path !== null && isLocale(path.slice(1)));
   return (
     <nav className="flex min-w-0 items-center gap-0.5 sm:gap-3">
-      {NAV.map((item) => {
+      {/* 메인에는 '일자리 찾기' 큰 버튼이 있어서 위쪽 메뉴에서는 뺀다 (다른 화면에서는 보인다) */}
+      {NAV.filter((item) => !(isHome && item.href === "/jobs")).map((item) => {
         const active = path !== null && item.match.some((p) => path === p || path.startsWith(`${p}/`));
         return (
           <Link
@@ -50,6 +53,8 @@ function NavLinks({ pathname }: { pathname: string | null }) {
             className={cn(
               "px-2 py-2 text-sm font-medium whitespace-nowrap text-ink-muted transition-colors sm:px-3 sm:text-[15px]",
               item.hover,
+              // 주소를 아직 모르는 첫 화면에서는 CSS 로 숨긴다 (globals.css 의 .nav-jobs). 처음부터 안 보이게.
+              path === null && item.href === "/jobs" && "nav-jobs",
               active && cn("font-bold", item.on),
             )}
           >

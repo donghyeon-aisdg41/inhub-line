@@ -19,7 +19,7 @@ export default async function Home() {
   const h = m.home;
 
   return (
-    <main className="flex flex-1 flex-col">
+    <main data-page="home" className="flex flex-1 flex-col">
       {/* 처음 온 사람에게 사용 방법 안내 */}
       <TutorialAutoOpen />
       {/* 끝까지 내렸을 때 한 번에 맨 위로 */}
