@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { PHOTO_BUCKET, isValidPhotoPath } from "@/lib/photos";
 import { addNote } from "@/lib/data/notes";
 import { createClient } from "@/lib/supabase/server";
+import { isValidPhone, normalizePhone } from "@/lib/phone";
 import { isUuid } from "@/lib/validation";
 import {
   CLASS_FORMATS,
@@ -22,6 +23,7 @@ const INSTRUCTORS_TAG = "instructors";
 
 export type InstructorValues = {
   nickname: string;
+  phone: string; // 관리자 전용 (instructor_contacts)
   intro: string;
   keywords: string; // 쉼표로 구분한 글자
   nationality: string;
@@ -55,6 +57,7 @@ function readValues(formData: FormData): InstructorValues {
   };
   return {
     nickname: text("nickname"),
+    phone: text("phone"),
     intro: text("intro"),
     keywords: text("keywords"),
     nationality: text("nationality"),
@@ -117,6 +120,8 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
   else if (keywords.some((k) => k.length > KEYWORD_MAX_LENGTH))
     fieldErrors.keywords = `키워드 하나는 ${KEYWORD_MAX_LENGTH}자까지 쓸 수 있어요.`;
   if (values.photo_path && !isValidPhotoPath(values.photo_path)) fieldErrors.photo_path = "사진을 다시 올려 주세요.";
+  const phone = normalizePhone(values.phone);
+  if (phone && !isValidPhone(phone)) fieldErrors.phone = "전화번호를 다시 확인해 주세요. 예) 010-1234-5678";
 
   if (values.is_public) {
     const missing = missingForPublish(values);
@@ -147,6 +152,18 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
   const applicationId = String(formData.get("application_id") ?? "");
   const supabase = await createClient();
   let savedId = id;
+  let phoneSaved = true;
+
+  // 같은 전화번호가 다른 강사에게 있으면 저장하지 않는다 (지원할 때 누구인지 헷갈리므로)
+  if (phone) {
+    const { data: taken } = await supabase
+      .from("instructor_contacts")
+      .select("instructor_id")
+      .eq("phone", phone)
+      .neq("instructor_id", id || "00000000-0000-0000-0000-000000000000")
+      .maybeSingle();
+    if (taken) return { error: "입력한 내용을 확인해 주세요.", fieldErrors: { phone: "이 번호는 이미 다른 강사 프로필에 있어요." }, values };
+  }
 
   if (id) {
     const { data: before } = await supabase
@@ -158,6 +175,7 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
     if (before?.archived_at) row.is_public = false;
     const { error } = await supabase.from("instructor_profiles").update(row).eq("id", id);
     if (error) return { error: `저장하지 못했어요: ${error.message}`, values };
+    phoneSaved = await savePhone(supabase, id, phone);
 
     // 사진을 바꾸거나 지웠으면 예전 사진 파일 정리
     if (before?.photo_path && before.photo_path !== row.photo_path) {
@@ -167,6 +185,7 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
     const { data, error } = await supabase.from("instructor_profiles").insert(row).select("id").single();
     if (error) return { error: `저장하지 못했어요: ${error.message}`, values };
     savedId = data.id;
+    phoneSaved = await savePhone(supabase, savedId, phone);
 
     if (isUuid(applicationId)) {
       const { error: linkError } = await supabase
@@ -177,14 +196,25 @@ async function trySaveInstructor(formData: FormData): Promise<InstructorFormStat
       if (!linkError) {
         await addNote(supabase, { application_id: applicationId }, "status", `강사 프로필 연결: ${values.nickname} (새로 만듦)`, admin.email);
         updateTag(INSTRUCTORS_TAG);
-        redirect(`/admin/applications/${applicationId}?linked=1`);
+        redirect(`/admin/applications/${applicationId}?linked=1${phoneSaved ? "" : "&phoneError=1"}`);
       }
     }
   }
 
   updateTag(INSTRUCTORS_TAG);
   // 저장한 뒤에도 같은 화면에 머물러서 이어서 고칠 수 있게 한다
-  redirect(`/admin/instructors/${savedId}?saved=1`);
+  redirect(`/admin/instructors/${savedId}?saved=1${phoneSaved ? "" : "&phoneError=1"}`);
+}
+
+/** 강사 전화번호를 관리자 전용 표에 저장 (비우면 지운다). 표가 아직 없는 등 실패하면 false */
+async function savePhone(supabase: Awaited<ReturnType<typeof createClient>>, instructorId: string, phone: string) {
+  const { error } = phone
+    ? await supabase
+        .from("instructor_contacts")
+        .upsert({ instructor_id: instructorId, phone, updated_at: new Date().toISOString() })
+    : await supabase.from("instructor_contacts").delete().eq("instructor_id", instructorId);
+  if (error) console.error("강사 전화번호 저장 실패", error);
+  return !error;
 }
 
 /** 보관함에 넣기 (삭제 대신). 보관하면 사이트에서 숨기고, 목록·강사 고르기에서도 빠진다. */

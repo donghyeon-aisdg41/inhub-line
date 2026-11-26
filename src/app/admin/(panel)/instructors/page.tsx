@@ -13,7 +13,7 @@ import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { COUNTRIES, FIELDS, labelOf } from "@/lib/constants/options";
 import { parsePage, parseSearch } from "@/lib/data/admin-list";
-import { listInstructorsForAdmin, type VisibilityFilter } from "@/lib/data/instructors";
+import { listInstructorIdsWithPhone, listInstructorsForAdmin, type VisibilityFilter } from "@/lib/data/instructors";
 import { photoUrl } from "@/lib/photos";
 import { isUuid } from "@/lib/validation";
 
@@ -36,6 +36,8 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
   const archivedView = show === "archived";
 
   const result = await listInstructorsForAdmin({ show, q, page });
+  // 전화번호가 없는 강사는 일자리에 지원할 수 없어서 목록에 표시한다
+  const withPhone = await listInstructorIdsWithPhone(result.rows.map((r) => r.id));
   const query = { show: show === "all" ? null : show, q, page: page > 1 ? String(page) : null };
   const back = hrefWith(BASE, query, { page: query.page });
   const missingId = isUuid(params.mid) ? params.mid : null;
@@ -97,6 +99,11 @@ export default async function AdminInstructorsPage({ searchParams }: PageProps<"
                     <p className="flex items-center gap-2">
                       <span className="truncate text-lg font-bold">{instructor.nickname}</span>
                       <span className="shrink-0 text-sm text-ink-muted">{labelOf(COUNTRIES, instructor.nationality)}</span>
+                      {withPhone && !withPhone.has(instructor.id) && (
+                        <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-bold text-accent" title="전화번호를 넣어야 일자리에 지원할 수 있어요">
+                          번호 없음
+                        </span>
+                      )}
                     </p>
                     {instructor.intro && <p className="truncate text-sm text-ink-muted">{instructor.intro}</p>}
                     <div className="flex flex-wrap gap-1">

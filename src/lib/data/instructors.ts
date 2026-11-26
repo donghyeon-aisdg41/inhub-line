@@ -41,3 +41,23 @@ export async function getInstructorForAdmin(id: string) {
   if (error) throw new Error(`강사 프로필을 불러오지 못했어요: ${error.message}`);
   return data as InstructorProfile | null;
 }
+
+/** 강사 전화번호 (관리자 전용 표 instructor_contacts). 표가 아직 없거나 못 읽으면 null */
+export async function getInstructorPhoneForAdmin(id: string): Promise<string | null> {
+  await requireAdmin();
+  if (!isUuid(id)) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("instructor_contacts").select("phone").eq("instructor_id", id).maybeSingle();
+  if (error) return null;
+  return data?.phone ?? null;
+}
+
+/** 전화번호가 등록된 강사 id 모음 (목록에서 '번호 없음' 표시용). 표가 아직 없으면 null */
+export async function listInstructorIdsWithPhone(ids: string[]): Promise<Set<string> | null> {
+  await requireAdmin();
+  if (ids.length === 0) return new Set();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("instructor_contacts").select("instructor_id").in("instructor_id", ids);
+  if (error) return null;
+  return new Set(data.map((row) => row.instructor_id as string));
+}

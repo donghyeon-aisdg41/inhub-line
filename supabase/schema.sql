@@ -318,17 +318,14 @@ create policy "관리자: 강의 요청 전체 관리" on public.lecture_request
   with check (public.is_admin());
 
 -- 6-4. applications: 방문자는 공개·마감 전 공고에 '접수' 상태로 등록만
---      지원 폼에서 이름을 강사 프로필 목록에서 고르면, 그 프로필(공개된 것만)을 연결해서 등록할 수 있다
+--      등록된 강사 전화번호로만 지원할 수 있다 (instructor_id 는 12번의 트리거가 전화번호로 찾아 채운다)
 drop policy if exists "방문자: 지원 등록" on public.applications;
 create policy "방문자: 지원 등록" on public.applications
   for insert to anon, authenticated
   with check (
     status = 'received'
     and admin_memo is null
-    and (
-      instructor_id is null
-      or exists (select 1 from public.instructor_profiles i where i.id = instructor_id and i.is_public)
-    )
+    and instructor_id is not null
     and exists (
       select 1 from public.job_posts p
       where p.id = job_post_id
@@ -490,6 +487,61 @@ create policy "방문자: 강의 요청 등록" on public.lecture_requests
 -- ------------------------------------------------------------
 alter table public.instructor_profiles
   add column if not exists nationwide boolean not null default false;
+
+
+-- ------------------------------------------------------------
+-- 12. 일자리 지원: 전화번호로 등록된 강사 확인 (로그인 대신)
+--     강사 전화번호는 관리자 전용 표에 두고, 지원서가 들어오면 DB 안에서 비교해 연결한다.
+--     이미 만든 DB에는 supabase/instructor-phone.sql 만 실행하면 된다.
+-- ------------------------------------------------------------
+-- 1) 강사 연락처 (관리자 전용)
+create table if not exists public.instructor_contacts (
+  instructor_id  uuid primary key references public.instructor_profiles (id) on delete cascade,
+  phone          text not null unique check (phone ~ '^[0-9]{9,11}$'), -- 숫자만 저장
+  updated_at     timestamptz not null default now()
+);
+
+alter table public.instructor_contacts enable row level security;
+revoke all on public.instructor_contacts from anon;
+grant select, insert, update, delete on public.instructor_contacts to authenticated;
+
+drop policy if exists "관리자: 강사 연락처 전체 관리" on public.instructor_contacts;
+create policy "관리자: 강사 연락처 전체 관리" on public.instructor_contacts
+  for all to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- 2) 지원서가 들어올 때 전화번호로 강사 찾기 (보관함에 넣은 강사는 제외)
+create or replace function public.link_application_instructor()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  found record;
+begin
+  select p.id, p.nickname, p.nationality into found
+  from public.instructor_contacts c
+  join public.instructor_profiles p on p.id = c.instructor_id
+  where c.phone = new.applicant_phone
+    and p.archived_at is null
+  limit 1;
+
+  new.instructor_id := found.id;  -- 못 찾으면 null → 아래 보안 규칙에서 거부
+  if found.id is not null then
+    new.applicant_name := found.nickname;
+    new.nationality := found.nationality;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.link_application_instructor() from public, anon, authenticated;
+
+drop trigger if exists applications_link_instructor on public.applications;
+create trigger applications_link_instructor
+  before insert on public.applications
+  for each row execute function public.link_application_instructor();
 
 
 -- ============================================================

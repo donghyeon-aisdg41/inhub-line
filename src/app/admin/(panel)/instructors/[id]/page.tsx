@@ -8,15 +8,15 @@ import ActivityList from "./activities/ActivityList";
 import { ConfirmForm } from "@/components/admin/ConfirmForm";
 import { Notice } from "@/components/ui/Notice";
 import { cn } from "@/lib/cn";
-import { getInstructorForAdmin } from "@/lib/data/instructors";
+import { getInstructorForAdmin, getInstructorPhoneForAdmin } from "@/lib/data/instructors";
 import { formatDateTime } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "강사 프로필 수정" };
 
 export default async function EditInstructorPage({ params, searchParams }: PageProps<"/admin/instructors/[id]">) {
   const { id } = await params;
-  const { missing, activity, tab, saved, restored } = await searchParams;
-  const instructor = await getInstructorForAdmin(id);
+  const { missing, activity, tab, saved, restored, phoneError } = await searchParams;
+  const [instructor, phone] = await Promise.all([getInstructorForAdmin(id), getInstructorPhoneForAdmin(id)]);
   if (!instructor) notFound();
 
   const activitiesTab = tab === "activities";
@@ -53,6 +53,9 @@ export default async function EditInstructorPage({ params, searchParams }: PageP
       </div>
 
       {saved === "1" && <Notice>저장했어요.</Notice>}
+      {phoneError === "1" && (
+        <Notice tone="warning">전화번호는 저장하지 못했어요. DB 설정(supabase/instructor-phone.sql)을 실행했는지 확인해 주세요.</Notice>
+      )}
       {restored === "1" && <Notice>보관함에서 꺼냈어요. 지금은 비공개예요.</Notice>}
       {archived && (
         <Notice tone="warning">
@@ -86,7 +89,7 @@ export default async function EditInstructorPage({ params, searchParams }: PageP
         <ActivityList instructorId={instructor.id} notice={typeof activity === "string" ? activity : undefined} />
       ) : (
         <>
-          <InstructorForm instructor={instructor} />
+          <InstructorForm instructor={instructor} phone={phone} />
 
           <div className="mt-6 border-t border-line pt-6">
             {archived ? (

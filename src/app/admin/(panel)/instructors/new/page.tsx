@@ -26,7 +26,7 @@ export default async function NewInstructorPage({ searchParams }: PageProps<"/ad
         </p>
       </div>
       <InstructorForm
-        prefill={app ? { nickname: app.applicant_name, nationality: app.nationality } : undefined}
+        prefill={app ? { nickname: app.applicant_name, nationality: app.nationality, phone: app.applicant_phone } : undefined}
         applicationId={app?.id}
       />
     </main>
