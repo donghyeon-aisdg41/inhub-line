@@ -9,6 +9,9 @@ import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { SITE_CONTACT } from "@/lib/constants/site";
 
+/** ABOUT 주요 사업 4칸 아이콘 (이주민 전문가 양성, 문화다양성 교육, 통·번역, 콘텐츠·출판 순서) */
+const ABOUT_ICONS = ["🎓", "🌏", "💬", "📚"];
+
 const ENTRANCES = [
   { href: "/find", key: "find", tone: "bg-green", ctaTone: "text-green", tilt: "-2.4deg" },
   { href: "/jobs", key: "jobs", tone: "bg-orange", ctaTone: "text-orange", tilt: "2.4deg" },
@@ -87,21 +90,23 @@ export default async function Home() {
         <section className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6" aria-labelledby="about-title">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-bold text-ink-muted">ABOUT</span>
-            <h2 id="about-title" className="text-xl font-extrabold">
+            <h2 id="about-title" className="text-2xl font-extrabold tracking-tight">
               {h.aboutTitle}
             </h2>
-            <p className="text-[15px] leading-relaxed whitespace-pre-line text-ink-muted">
-              {h.aboutBody}
-              {"\n\n"}
-              {/* 마지막 한 줄(슬로건)만 진하게. 같은 문단 안에 두어서 다른 문단과 간격이 같다. */}
-              <strong className="font-bold text-ink">{h.aboutTagline}</strong>
-            </p>
+            {/* 슬로건: 제목 바로 아래 따옴표 + 굵은 글씨 (제목보다 작게 해서 구분) */}
+            <p className="mt-2 text-[17px] leading-snug font-bold break-keep text-ink">“{h.aboutTagline}”</p>
+            <p className="text-[15px] leading-relaxed break-keep text-ink-muted">{h.aboutBody}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {h.aboutTiles.map((t) => (
-              <div key={t.title} className="flex flex-col gap-1 rounded-[10px] bg-raised p-4">
-                <b>{t.title}</b>
-                <span className="text-sm text-ink-muted">{t.body}</span>
+            {h.aboutTiles.map((t, index) => (
+              <div key={t.title} className="flex gap-3 rounded-[10px] bg-raised p-4">
+                <span aria-hidden className="text-2xl leading-none">
+                  {ABOUT_ICONS[index]}
+                </span>
+                <div className="flex flex-col gap-1">
+                  <b>{t.title}</b>
+                  <span className="text-sm break-keep text-ink-muted">{t.body}</span>
+                </div>
               </div>
             ))}
           </div>
