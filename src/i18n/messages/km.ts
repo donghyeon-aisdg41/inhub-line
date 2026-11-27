@@ -163,6 +163,7 @@ const km: Messages = {
     share: "ចែករំលែកប្រវត្តិរូប",
     shareCard: "ចែករំលែកជារូបកាត",
     copyLink: "ចម្លងតំណ",
+    cardSaved: "បានរក្សាទុករូបកាត។ សូមចែករំលែកក្នុង KakaoTalk ឬកម្មវិធីផ្សេងទៀត។",
     copied: "បានចម្លងតំណ",
     makingCard: "កំពុងបង្កើតរូបកាត…",
     notFoundTitle: "រកមិនឃើញព័ត៌មានគ្រូ",

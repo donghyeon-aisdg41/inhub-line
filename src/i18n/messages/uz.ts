@@ -163,6 +163,7 @@ const uz: Messages = {
     share: "Profilni ulashish",
     shareCard: "Karta rasmi sifatida ulashish",
     copyLink: "Havolani nusxalash",
+    cardSaved: "Karta rasmi saqlandi. Uni KakaoTalk yoki boshqa ilovalarda ulashing.",
     copied: "Havola nusxalandi",
     makingCard: "Karta rasmi tayyorlanmoqda…",
     notFoundTitle: "Oʻqituvchi topilmadi",

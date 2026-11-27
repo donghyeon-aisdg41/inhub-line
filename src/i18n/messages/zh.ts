@@ -163,6 +163,7 @@ const zh: Messages = {
     share: "分享资料",
     shareCard: "以卡片图片分享",
     copyLink: "复制链接",
+    cardSaved: "已保存名片图片。可以发到 KakaoTalk 等应用分享。",
     copied: "已复制链接",
     makingCard: "正在生成卡片图片…",
     notFoundTitle: "找不到讲师信息",

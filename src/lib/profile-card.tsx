@@ -30,15 +30,14 @@ const C = {
 };
 
 /** 카드에 쓸 글자들을 정리 (칩은 최대 7개) */
-function cardText(i: PublicInstructor, activityCount: number) {
+function cardText(i: PublicInstructor) {
   const country = labelOf(COUNTRIES, i.nationality);
   const keywords = i.keywords.slice(0, 4).map((k) => `#${k}`);
   const fields = i.fields.slice(0, 7 - keywords.length).map((f) => labelOf(FIELDS, f));
   const regions = i.regions.map((r) => labelOf(REGIONS, r));
   const regionText = regions.length > 2 ? `${regions.slice(0, 2).join(", ")} 외 ${regions.length - 2}곳` : regions.join(", ");
-  const stats = [activityCount > 0 && `수업 현장 ${activityCount}회`, regionText && `수업 가능 지역 ${regionText}`].filter(
-    Boolean,
-  ) as string[];
+  // 수업 현장 횟수는 카드에 넣지 않는다 (지역만)
+  const stats = [regionText && `수업 가능 지역 ${regionText}`].filter(Boolean) as string[];
   const intro = i.intro && i.intro.length > 70 ? `${i.intro.slice(0, 68)}…` : (i.intro ?? "");
   return { country, keywords, fields, stats, intro, initial: nameInitial(i.nickname) };
 }
@@ -116,16 +115,14 @@ function Logo({ src, height }: { src: string | null; height: number }) {
 
 export async function renderProfileCard({
   instructor: i,
-  activityCount,
   profileUrl,
   variant,
 }: {
   instructor: PublicInstructor;
-  activityCount: number;
   profileUrl: string;
   variant: "portrait" | "landscape";
 }) {
-  const t = cardText(i, activityCount);
+  const t = cardText(i);
   const origin = new URL(profileUrl).origin;
   const allText = [
     i.nickname,
