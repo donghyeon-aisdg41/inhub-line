@@ -9,9 +9,6 @@ import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { SITE_CONTACT } from "@/lib/constants/site";
 
-/** ABOUT 주요 사업 4칸 아이콘 (이주민 전문가 양성, 문화다양성 교육, 통·번역, 콘텐츠·출판 순서) */
-const ABOUT_ICONS = ["🎓", "🌏", "💬", "📚"];
-
 const ENTRANCES = [
   { href: "/find", key: "find", tone: "bg-green", ctaTone: "text-green", tilt: "-2.4deg" },
   { href: "/jobs", key: "jobs", tone: "bg-orange", ctaTone: "text-orange", tilt: "2.4deg" },
@@ -98,15 +95,10 @@ export default async function Home() {
             <p className="text-[15px] leading-relaxed break-keep text-ink-muted">{h.aboutBody}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {h.aboutTiles.map((t, index) => (
-              <div key={t.title} className="flex gap-3 rounded-[10px] bg-raised p-4">
-                <span aria-hidden className="text-2xl leading-none">
-                  {ABOUT_ICONS[index]}
-                </span>
-                <div className="flex flex-col gap-1">
-                  <b>{t.title}</b>
-                  <span className="text-sm break-keep text-ink-muted">{t.body}</span>
-                </div>
+            {h.aboutTiles.map((t) => (
+              <div key={t.title} className="flex flex-col gap-1 rounded-[10px] bg-raised p-4">
+                <b>{t.title}</b>
+                <span className="text-sm break-keep text-ink-muted">{t.body}</span>
               </div>
             ))}
           </div>
