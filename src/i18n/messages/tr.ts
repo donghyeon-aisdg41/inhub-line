@@ -163,6 +163,7 @@ const tr: Messages = {
     share: "Profili paylaş",
     shareCard: "Kart görseli olarak paylaş",
     copyLink: "Bağlantıyı kopyala",
+    cardSaved: "Kart görseli kaydedildi. KakaoTalk veya başka uygulamalarda paylaşabilirsiniz.",
     copied: "Bağlantı kopyalandı",
     makingCard: "Kart görseli hazırlanıyor…",
     notFoundTitle: "Eğitmen bulunamadı",

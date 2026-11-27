@@ -192,6 +192,7 @@ const ko = {
     share: "프로필 공유",
     shareCard: "카드 이미지로 공유",
     copyLink: "링크 복사",
+    cardSaved: "카드 이미지를 저장했어요. 카카오톡 등에 올려 공유해 보세요.",
     copied: "링크를 복사했어요",
     makingCard: "카드 이미지를 만드는 중…",
     notFoundTitle: "강사 정보를 찾을 수 없어요",

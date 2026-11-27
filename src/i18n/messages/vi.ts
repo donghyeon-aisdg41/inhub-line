@@ -163,6 +163,7 @@ const vi: Messages = {
     share: "Chia sẻ hồ sơ",
     shareCard: "Chia sẻ bằng ảnh thẻ",
     copyLink: "Sao chép liên kết",
+    cardSaved: "Đã lưu ảnh thẻ. Hãy chia sẻ qua KakaoTalk hoặc ứng dụng khác.",
     copied: "Đã sao chép liên kết",
     makingCard: "Đang tạo ảnh thẻ…",
     notFoundTitle: "Không tìm thấy thông tin giảng viên",

@@ -163,6 +163,7 @@ const th: Messages = {
     share: "แชร์โปรไฟล์",
     shareCard: "แชร์เป็นรูปการ์ด",
     copyLink: "คัดลอกลิงก์",
+    cardSaved: "บันทึกรูปการ์ดแล้ว ลองแชร์ใน KakaoTalk หรือแอปอื่นได้เลย",
     copied: "คัดลอกลิงก์แล้ว",
     makingCard: "กำลังสร้างรูปการ์ด…",
     notFoundTitle: "ไม่พบข้อมูลวิทยากร",

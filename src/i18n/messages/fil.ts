@@ -163,6 +163,7 @@ const fil: Messages = {
     share: "I-share ang profile",
     shareCard: "I-share bilang card image",
     copyLink: "Kopyahin ang link",
+    cardSaved: "Na-save ang card image. Ibahagi ito sa KakaoTalk o ibang app.",
     copied: "Nakopya ang link",
     makingCard: "Ginagawa ang card image…",
     notFoundTitle: "Hindi makita ang instruktor",

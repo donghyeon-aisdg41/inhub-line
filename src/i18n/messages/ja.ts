@@ -163,6 +163,7 @@ const ja: Messages = {
     share: "プロフィールを共有",
     shareCard: "カード画像で共有",
     copyLink: "リンクをコピー",
+    cardSaved: "カード画像を保存しました。カカオトークなどで共有してみてください。",
     copied: "リンクをコピーしました",
     makingCard: "カード画像を作成中…",
     notFoundTitle: "講師情報が見つかりません",

@@ -163,6 +163,7 @@ const zhTw: Messages = {
     share: "分享個人檔案",
     shareCard: "以卡片圖片分享",
     copyLink: "複製連結",
+    cardSaved: "已儲存名片圖片。可以傳到 KakaoTalk 等應用程式分享。",
     copied: "已複製連結",
     makingCard: "正在產生卡片圖片…",
     notFoundTitle: "找不到講師資訊",

@@ -163,6 +163,7 @@ const ms: Messages = {
     share: "Kongsi profil",
     shareCard: "Kongsi sebagai gambar kad",
     copyLink: "Salin pautan",
+    cardSaved: "Imej kad disimpan. Kongsikan di KakaoTalk atau aplikasi lain.",
     copied: "Pautan disalin",
     makingCard: "Menyediakan gambar kad…",
     notFoundTitle: "Maklumat pengajar tidak dijumpai",

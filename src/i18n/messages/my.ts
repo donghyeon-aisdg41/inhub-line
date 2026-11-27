@@ -163,6 +163,7 @@ const my: Messages = {
     share: "ပရိုဖိုင် မျှဝေရန်",
     shareCard: "ကတ်ပုံဖြင့် မျှဝေရန်",
     copyLink: "လင့်ခ် ကူးရန်",
+    cardSaved: "ကတ်ပုံကို သိမ်းပြီးပါပြီ။ KakaoTalk စသည်တွင် မျှဝေပါ။",
     copied: "လင့်ခ် ကူးပြီးပါပြီ",
     makingCard: "ကတ်ပုံ ပြုလုပ်နေသည်…",
     notFoundTitle: "ဆရာ အချက်အလက် မတွေ့ပါ",

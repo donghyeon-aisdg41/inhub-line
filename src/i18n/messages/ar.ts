@@ -163,6 +163,7 @@ const ar: Messages = {
     share: "مشاركة الملف",
     shareCard: "مشاركة كصورة بطاقة",
     copyLink: "نسخ الرابط",
+    cardSaved: "تم حفظ صورة البطاقة. شاركها عبر KakaoTalk أو تطبيقات أخرى.",
     copied: "تم نسخ الرابط",
     makingCard: "جارٍ إنشاء صورة البطاقة…",
     notFoundTitle: "لم يُعثر على معلومات المدرّس",

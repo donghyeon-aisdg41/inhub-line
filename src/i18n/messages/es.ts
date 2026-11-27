@@ -163,6 +163,7 @@ const es: Messages = {
     share: "Compartir perfil",
     shareCard: "Compartir como tarjeta",
     copyLink: "Copiar enlace",
+    cardSaved: "Imagen de la tarjeta guardada. Compártela en KakaoTalk u otras apps.",
     copied: "Enlace copiado",
     makingCard: "Creando la tarjeta…",
     notFoundTitle: "No se encontró al instructor",

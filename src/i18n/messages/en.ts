@@ -176,6 +176,7 @@ const en: Messages = {
     share: "Share profile",
     shareCard: "Share as card image",
     copyLink: "Copy link",
+    cardSaved: "Card image saved. Share it on KakaoTalk or other apps.",
     copied: "Link copied",
     makingCard: "Making the card image…",
     notFoundTitle: "Instructor not found",
