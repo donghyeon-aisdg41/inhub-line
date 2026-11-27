@@ -119,14 +119,11 @@ export async function renderProfileCard({
   activityCount,
   profileUrl,
   variant,
-  style = "light",
 }: {
   instructor: PublicInstructor;
   activityCount: number;
   profileUrl: string;
   variant: "portrait" | "landscape";
-  /** 카드 모양 시안 (light: 밝은 인허브, navy: 남색 표지) */
-  style?: "light" | "navy";
 }) {
   const t = cardText(i, activityCount);
   const origin = new URL(profileUrl).origin;
@@ -214,7 +211,7 @@ export async function renderProfileCard({
               <Chip text={t.country} tone="navy" size={26} />
             </div>
             <div style={{ display: "flex", fontSize: 62, fontWeight: 700, lineHeight: 1.1, letterSpacing: -1 }}>{i.nickname}</div>
-            {t.intro && <div style={{ display: "flex", fontSize: 28, lineHeight: 1.45, color: C.muted }}>{t.intro}</div>}
+            {t.intro && <div style={{ display: "flex", fontSize: 28, lineHeight: 1.45, color: C.muted, wordBreak: "keep-all" }}>{t.intro}</div>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: "auto" }}>
               {t.fields.slice(0, 3).map((f) => (
                 <Chip key={f} text={f} tone="pink" size={22} />
@@ -227,41 +224,7 @@ export async function renderProfileCard({
     );
   }
 
-  if (style === "navy") {
-    // 시안 B: 위쪽은 남색 표지(메인 '맞춤 강사 찾기' 카드 색), 아래는 흰 바탕
-    return new ImageResponse(
-      (
-        <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: C.surface, fontFamily: "Noto Sans KR", color: C.ink }}>
-          <div style={{ display: "flex", flexDirection: "column", background: C.navy, padding: "56px 64px 60px", gap: 34, borderRadius: "0 0 56px 56px" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <div style={{ display: "flex", padding: "12px 22px", borderRadius: 22, background: "#ffffff" }}>
-                <Logo src={logo} height={46} />
-              </div>
-              <div style={{ display: "flex", fontSize: 26, color: "#ffffffcc" }}>아시안허브 이주민 강사</div>
-            </div>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 40 }}>
-              {photoBox(380, 460, 40, 180)}
-              <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 18, paddingBottom: 8 }}>
-                <div style={{ display: "flex", alignSelf: "flex-start", padding: "10px 26px", borderRadius: 999, background: C.hub, color: "#ffffff", fontSize: 30, fontWeight: 700 }}>
-                  {t.country}
-                </div>
-                <div style={{ display: "flex", fontSize: i.nickname.length > 6 ? 62 : 76, fontWeight: 700, lineHeight: 1.15, color: "#ffffff", letterSpacing: -2, wordBreak: "keep-all" }}>{i.nickname}</div>
-              </div>
-            </div>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "44px 64px 0", gap: 24 }}>
-            {t.intro && <div style={{ display: "flex", fontSize: 38, lineHeight: 1.45, fontWeight: 700 }}>{t.intro}</div>}
-            {t.stats.length > 0 && <div style={{ display: "flex", fontSize: 28, color: C.muted }}>{t.stats.join("  ·  ")}</div>}
-            {chips(30)}
-          </div>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "flex-end", padding: "0 64px 48px" }}>{qrBlock}</div>
-        </div>
-      ),
-      { ...PORTRAIT, fonts },
-    );
-  }
-
-  // 시안 A: 밝은 인허브 (사이트 메인과 같은 연회색 바탕 + 흰 카드)
+  // 세로 카드: 밝은 인허브 (사이트 메인과 같은 연회색 바탕 + 흰 카드)
   return new ImageResponse(
     (
       <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: C.canvas, fontFamily: "Noto Sans KR", color: C.ink, padding: "48px 56px 44px", gap: 30 }}>
@@ -279,7 +242,7 @@ export async function renderProfileCard({
           </div>
           <div style={{ display: "flex", flexDirection: "column", padding: "0 12px", gap: 18 }}>
             <div style={{ display: "flex", fontSize: 84, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, wordBreak: "keep-all" }}>{i.nickname}</div>
-            {t.intro && <div style={{ display: "flex", fontSize: 34, lineHeight: 1.45, color: C.muted }}>{t.intro}</div>}
+            {t.intro && <div style={{ display: "flex", fontSize: 34, lineHeight: 1.45, color: C.muted, wordBreak: "keep-all" }}>{t.intro}</div>}
             {chips(27)}
             {t.stats.length > 0 && <div style={{ display: "flex", fontSize: 26, color: C.muted, marginTop: 4 }}>{t.stats.join("  ·  ")}</div>}
           </div>
