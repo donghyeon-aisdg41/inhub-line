@@ -78,8 +78,11 @@ async function tryApply(formData: FormData): Promise<ApplyFormState> {
     if (isCooldownError(error)) {
       return { error: E.cooldown, values: v };
     }
-    // 보안 규칙(RLS) 거부: 공고는 열려 있으니 등록된 강사 번호가 아닌 것
-    if (error.code === "42501") {
+    // 등록된 강사 번호가 아닌 것 (공고는 위에서 열려 있는 걸 확인함)
+    // - 42501: 보안 규칙 거부 (보통 방문자)
+    // - 23502: 이름 칸이 비어 저장 거부. 관리자로 로그인한 채 지원하면 보안 규칙은 통과하지만,
+    //          등록 안 된 번호라 DB 가 이름을 채우지 못해서 이 오류가 난다
+    if (error.code === "42501" || error.code === "23502") {
       return { error: E.notRegistered, fieldErrors: { applicant_phone: E.notRegistered }, values: v };
     }
     console.error("지원 저장 실패", error);
