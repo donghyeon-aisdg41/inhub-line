@@ -66,7 +66,7 @@ export default function PhotoUpload({ defaultPath, error }: { defaultPath?: stri
             </button>
           )}
         </div>
-        <p className="text-sm text-ink-muted">jpg·png·webp, 5MB 이하. 얼굴이 잘 보이는 정사각형 사진이 좋아요.</p>
+        <p className="text-sm text-ink-muted">jpg·png·webp (5MB가 넘으면 자동으로 줄여서 올려요). 얼굴이 잘 보이는 정사각형 사진이 좋아요.</p>
         {(message || error) && (
           <p className="text-sm font-medium text-danger" role="alert">
             {message ?? error}

@@ -102,7 +102,7 @@ export default function ActivityPhotos({ defaultPaths, error }: { defaultPaths: 
       />
 
       <p className="text-sm text-ink-muted">
-        jpg·png·webp, 한 장에 5MB 이하, {ACTIVITY_PHOTO_LIMIT}장까지. 여러 장을 한 번에 고를 수 있어요.
+        jpg·png·webp, 5MB가 넘는 사진은 자동으로 줄여서 올려요. {ACTIVITY_PHOTO_LIMIT}장까지. 여러 장을 한 번에 고를 수 있어요.
       </p>
       {(message || error) && (
         <p className="text-sm font-medium text-danger" role="alert">
