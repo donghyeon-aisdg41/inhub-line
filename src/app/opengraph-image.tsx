@@ -28,7 +28,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", fontSize: 120, fontWeight: 700, marginTop: 40 }}><span>In</span><span style={{ color: "#e04b83" }}>Hub</span></div>
         <div style={{ fontSize: 40, marginTop: 12, opacity: 0.9 }}>
-          Asian Hub · Migrant instructors for schools &amp; libraries
+          AsianHub · Migrant instructors for schools &amp; libraries
         </div>
       </div>
     ),
