@@ -1,6 +1,6 @@
 // 아시안허브 연락처 (대표님 확인, 2026-11-21)
 export const SITE_CONTACT = {
-  orgName: "아시안허브",
+  orgName: "(주)아시안허브",
   phone: "02-6713-3028",
   email: "edu@asianhub.kr",
   /** 카카오톡 채널 이름 (카카오톡에서 검색하는 이름) */

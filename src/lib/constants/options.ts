@@ -27,7 +27,7 @@ export const labelOf = (options: readonly Option[], value: string | null | undef
 // ─────────────────────────────────────────────
 export const FIELDS = [
   { value: "multicultural_education", label: "다문화 이해교육" },
-  { value: "culture_experience", label: "다문화체험수업" },
+  { value: "culture_experience", label: "다문화 체험수업" },
   { value: "booth_experience", label: "현장부스체험" },
   { value: "large_lecture", label: "강당대규모강연" },
   { value: "book_concert", label: "북콘서트" },

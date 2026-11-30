@@ -61,7 +61,7 @@ export default function ActivityForm({
       <Card className="flex flex-col gap-6">
         <h2 className="text-lg font-bold">수업 내용</h2>
 
-        <Field label="어떤 수업이었나요?" htmlFor="title" required hint="예) 베트남 전통놀이 체험 수업" error={e.title}>
+        <Field label="어떤 수업이었나요?" htmlFor="title" required hint="예) 다문화 체험수업, 작가와의 만남" error={e.title}>
           <Input id="title" name="title" defaultValue={v.title} maxLength={80} aria-invalid={!!e.title} />
         </Field>
 
